@@ -1,0 +1,25 @@
+site_name: minia — Documentation
+site_url: https://Pommovore.github.io/minia/
+repo_url: https://github.com/Pommovore/minia
+repo_name: Pommovore/minia
+
+theme:
+  name: material
+  language: fr
+  features:
+    - navigation.sections
+    - content.code.copy
+    - search.highlight
+
+nav:
+  - Accueil: index.md
+  - Études fonctionnelles:
+      - Serveur IA, WEB & Torrent: Etudes fonctionnelles/Serveur IA & WEB & Torrent.md
+  - Installation:
+      - P1 Réglages BIOS: Installation/P1 Réglages BIOS.md
+      - P2 Halogen-flash-server: Installation/P2 Halogen-flash-server.md
+      - P3 Open WebUI: Installation/P3 Open WebUI - chat conversationnel.md
+      - P4 n8n et Home Assistant: Installation/P4 n8n  et  Home Assistant.md
+      - P5 Serveurs WEB & Torrent: Installation/P5 serveurs WEB & Torrent.md
+  - Maintenance:
+      - P1 Maintenir Fedora: Maintenance/P1 Maintenir Fedora.md
