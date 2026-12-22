@@ -1,123 +1,181 @@
+## I. Installation
+
 Voici un guide complet et détaillé pour mettre en place une infrastructure sécurisée sur **Fedora Server** avec **Podman**. Chaque étape est décomposée et accompagnée d'une explication du _pourquoi_ de chaque réglage.
 
 Sur Fedora Server, la méthode la plus propre et native pour gérer des conteneurs au démarrage du PC est d'utiliser **Podman + `podman-compose`** (très proche de Docker Compose, donc plus facile à lire et à maintenir au début).
-### Vue d'ensemble de l'architecture
 
-Créer deux « bulles » (conteneurs et réseaux) totalement étanches sur le Bosgame M5 :
+### I.0 Vue d'ensemble de l'architecture
 
-1. **La bulle Web (`stack-web`)** : **Caddy** (le gardien à l'entrée qui gère le HTTPS) + **CrowdSec** (le vigile qui lit les logs et bloque les attaques) + le serveur web.
+Créez une « bulle » (conteneurs et réseau) totalement étanche sur le Bosgame M5 :
 
-2. **La bulle Torrent (`stack-torrent`)** : **Gluetun** (un tunnel VPN WireGuard) + **qBittorrent** (qui passe _exclusivement_ par ce tunnel).
+- **La bulle Web (`stack-web`)** : **Caddy** (le gardien à l'entrée qui gère le HTTPS) + **CrowdSec** (le vigile qui lit les logs et bloque les attaques) + le serveur web.
 
-Le serveur IA (`halogen-flash-server`) restera complètement à l'écart, dans son propre coin, sans aucun lien réseau avec ces deux bulles.
-### Étape 1 : Préparer Fedora Server et un utilisateur dédié
+Le serveur IA (`halogen-flash-server`) restera complètement à l'écart, dans son propre coin, sans aucun lien réseau avec cette bulle. _(Pour la bulle Torrent, voir [P7 Serveur Torrent](P7%20Serveur%20Torrent.md).)_
 
-Créer la structure de dossiers dans `/home/apps`
+### I.1 Étape 1 : Préparer Fedora Server et un utilisateur dédié
 
-Ne **jamais** faire tourner les services web ou torrent en tant que `root` (l'administrateur suprême). Utiliser un utilisateur standard appelé `apps`. Si un pirate parvient à compromettre le site web, il sera bloqué dans cet utilisateur sans pouvoir toucher au système.
+Créez la structure de dossiers dans `/home/apps`
 
-Se connecter en SSH sur le Fedora Server et lancer ces commandes :
+Ne faites **jamais** tourner les services web en tant que `root` (l'administrateur suprême). Utilisez un utilisateur standard appelé `apps`. Si un pirate parvient à compromettre le site web, il sera bloqué dans cet utilisateur sans pouvoir toucher au système.
+
+1. **Créer les dossiers** (connecté en SSH sous le compte `apps`) :
 
 ```shell
 # À faire depuis le compte 'apps' :
-mkdir -p ~/stacks/{web,torrent}
-mkdir -p ~/stacks/web/{caddy_data,caddy_config,crowdsec_db,crowdsec_config,site}
-mkdir -p ~/stacks/torrent/{gluetun,qbittorrent,downloads}
+mkdir -p ~/stacks/web/{caddy_data,caddy_config,crowdsec_db,crowdsec_config/acquis.d,site}
 ```
 
-_Vérification :_ saisir `ls -la ~/stacks/web ~/stacks/torrent` — tous les sous-dossiers créés doivent apparaître et appartenir à l'utilisateur `apps`.
+_Vérification :_ saisissez `ls -la ~/stacks/web` — tous les sous-dossiers créés doivent apparaître et appartenir à l'utilisateur `apps`.
 
-### Étape 2 : La bulle Torrent (Gluetun + qBittorrent)
+2. **Autoriser les ports privilégiés (`80` et `443`) pour Podman en mode _rootless_** (depuis le compte administrateur `jack` avec `sudo`) :
 
-**Le concept clé :** qBittorrent n'aura **pas de carte réseau à lui**. Il sera branché directement sur le conteneur **Gluetun** (qui gère le VPN). Si le VPN tombe en panne, qBittorrent n'a plus d'Internet du tout : c'est un _kill-switch_ physique impossible à contourner.
-
-Créer le fichier `~/stacks/torrent/compose.yml` :
-
-```
-services:
-  gluetun:
-    image: qmcgaw/gluetun:latest
-    container_name: gluetun
-    # Droits minimaux nécessaires uniquement pour créer le tunnel VPN (tun)
-    cap_add:
-      - NET_ADMIN
-    devices:
-      - /dev/net/tun:/dev/net/tun
-    ports:
-      # Exposer l'interface web de qBittorrent UNIQUEMENT sur le réseau local (localhost/LAN)
-      # Remplacer 127.0.0.1 par l'IP locale du serveur (ex: 192.168.1.50) pour y accéder depuis un autre PC
-      - "127.0.0.1:8080:8080"
-    environment:
-      - VPN_SERVICE_PROVIDER=custom # Ou protonvpn, mullvad, airvpn, etc.
-      - VPN_TYPE=wireguard
-      # En cas d'utilisation d'un fournisseur connu (ex: ProtonVPN), renseigner ses variables dédiées.
-      # Sinon en mode 'custom', placer le fichier wg0.conf dans ./gluetun/wireguard/
-      - WIREGUARD_PRIVATE_KEY=CLE_PRIVEE_WIREGUARD
-      - WIREGUARD_ADDRESSES=10.x.x.x/32
-      # Empêcher les fuites DNS hors du VPN
-      - DNS_KEEP_NAMESERVER=off
-      - TZ=Europe/Paris
-    volumes:
-      # Le ":Z" à la fin est vital sur Fedora : il indique à SELinux d'autoriser ce conteneur à lire ce dossier
-      - ./gluetun:/gluetun:Z
-    restart: unless-stopped
-
-  qbittorrent:
-    image: lscr.io/linuxserver/qbittorrent:latest
-    container_name: qbittorrent
-    # LA LIGNE MAGIQUE : qBittorrent partage le réseau de Gluetun
-    network_mode: "service:gluetun"
-    depends_on:
-      - gluetun
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Europe/Paris
-      - WEBUI_PORT=8080
-    volumes:
-      - ./qbittorrent:/config:Z
-      - ./downloads:/downloads:Z
-    restart: unless-stopped
-```
-
-**Points de sécurité expliqués :**
-
-- **`127.0.0.1:8080:8080`** : le `127.0.0.1` empêche tout le monde (même sur le Wi-Fi) d'ouvrir l'interface web de qBittorrent, sauf depuis la machine elle-même (ou via un tunnel SSH/VPN privé). Pour y accéder depuis le PC principal sur le réseau local, remplacer `127.0.0.1` par l'adresse IP locale du Bosgame M5 (par exemple `192.168.1.50`), mais **ne jamais ouvrir le port 8080 sur la box Internet**.
-
-- **Le suffixe `:Z`** : Fedora utilise **SELinux**, un bouclier très puissant. Sans `:Z`, le conteneur se verra refuser l'accès à ses propres dossiers de configuration.
-
-_Pour lancer la bulle :_
+Linux bloque par défaut l'écoute sur les ports inférieurs à `1024` pour un utilisateur standard. Exécutez ces commandes **avant** de démarrer Caddy :
 
 ```shell
-cd ~/stacks/torrent
-podman-compose up -d
+echo "net.ipv4.ip_unprivileged_port_start=80" | sudo tee /etc/sysctl.d/99-podman-ports.conf
+sudo sysctl -p /etc/sysctl.d/99-podman-ports.conf
 ```
 
-_Vérification :_ lancer `podman exec -it gluetun wget -qO- [https://ipinfo.io/ip](https://ipinfo.io/ip)`. L'adresse IP affichée doit être celle du fournisseur VPN, **pas** celle de la box Internet.
+_Vérification :_ `sysctl net.ipv4.ip_unprivileged_port_start` doit renvoyer `net.ipv4.ip_unprivileged_port_start = 80`.
 
-### Étape 3 : La bulle Web (Caddy + CrowdSec)
+3. **Activer le redémarrage automatique des conteneurs au reboot du serveur** :
+
+En mode _rootless_, `restart: unless-stopped` ne relance pas les conteneurs après un redémarrage tant que `apps` n'a pas de session active :
+
+```shell
+# Depuis jack (sudo) :
+sudo loginctl enable-linger apps
+
+# Depuis apps :
+systemctl --user enable --now podman-restart.service
+```
+
+### I.2 Étape 2 : La bulle Web (Caddy + CrowdSec)
 
 **Le concept clé :**
 
 - **Caddy** reçoit les connexions HTTPS (port 443) et HTTP (port 80). Il obtient et renouvelle tout seul les certificats SSL (Let's Encrypt).
 - **CrowdSec** est le vigile : il surveille en temps réel le fichier de logs de Caddy. Si quelqu'un essaie de scanner le serveur, de tester des mots de passe ou d'exploiter une faille, CrowdSec le détecte et le bloque automatiquement.
 
-#### 3.1. Créer le fichier de configuration de Caddy (`~/stacks/web/Caddyfile`)
+#### I.2.1 Création de l'image **`localhost/caddy-crowdsec:latest`**
 
-Créer un fichier nommé `Caddyfile` dans `~/stacks/web/` :
+##### I.2.1.1 Pourquoi créer cette image personnalisée ?
 
-Extrait de code
+L'image officielle de Caddy (`docker.io/library/caddy:2-alpine`) est minimaliste : elle **ne contient pas** le module _bouncer_ nécessaire pour dialoguer avec CrowdSec. Sans cette compilation personnalisée, Caddy refuse de démarrer et affiche l'erreur :
+
+`unrecognized global option: crowdsec`
+
+  
+
+Créer `localhost/caddy-crowdsec:latest` permet donc d'obtenir un binaire Caddy enrichi du plugin `caddy-crowdsec-bouncer`.
+
+  
+
+##### I.2.1.2 Les fichiers impliqués (dans `/home/apps/stacks/web/`)
+
+- **`Containerfile`** : c'est la recette de construction en deux étapes (_multi-stage build_) :
+    
+    Dockerfile
+    
+    ```dockerfile
+    # Étape 1 : on utilise une image de compilation pour fabriquer un Caddy sur mesure
+    FROM docker.io/library/caddy:builder AS builder
+    
+    RUN xcaddy build \
+        --with github.com/hslatman/caddy-crowdsec-bouncer/http
+    
+    # Étape 2 : on repart d'une image Alpine légère et on y copie uniquement le binaire compilé
+    FROM docker.io/library/caddy:2-alpine
+    
+    COPY --from=builder /usr/bin/caddy /usr/bin/caddy
+    ```
+    
+- **`compose.yml`** : il indique à `podman-compose` de construire cette image et de l'utiliser pour le service **`caddy`** (et non `crowdsec`) :
+    
+    ```
+    services:
+      caddy:
+        build:
+          context: .
+          dockerfile: Containerfile
+        image: localhost/caddy-crowdsec:latest
+        container_name: caddy
+        environment:
+          - CROWDSEC_API_KEY=${CROWDSEC_API_KEY}
+    ```
+    
+- **`.env`** : contient la clé API générée par CrowdSec pour que le module intégré à Caddy puisse s'authentifier :
+    
+    Extrait de code
+    
+    ```
+    CROWDSEC_API_KEY=ta_cle_api_ici
+    ```
+    
+
+##### I.2.1.3 Les commandes essentielles
+
+- **Construire (ou mettre à jour) l'image manuellement :**
+    
+    Bash
+    
+    ```shell
+    cd ~/stacks/web
+    podman build -t localhost/caddy-crowdsec:latest -f Containerfile .
+    ```
+    
+- **Vérifier que l'image existe bien en local :**
+    
+    Bash
+    
+    ```shell
+    podman images localhost/caddy-crowdsec
+    ```
+    
+- **Lancer / recréer le conteneur Caddy avec cette image :**
+    
+    Bash
+    
+    ```shell
+    cd ~/stacks/web
+    podman-compose up -d --force-recreate caddy
+    ```
+    
+- **Vérifier que Caddy utilise bien la bonne image et qu'il dialogue avec CrowdSec :**
+    
+    Bash
+    
+    ```shell
+    podman ps --filter name=caddy
+    podman exec crowdsec cscli bouncers list
+    ```
+    
+
+_(À noter pour la maintenance future : contrairement à l'image officielle qui se met à jour avec un simple `podman-compose pull`, cette image locale se met à jour en relançant la commande `podman build --no-cache -t localhost/caddy-crowdsec:latest -f Containerfile .` puis `podman-compose up -d --force-recreate caddy`.)_
+
+#### I.2.2 Créer le fichier de configuration de Caddy (`~/stacks/web/Caddyfile`)
 
 ```
 # Remplacer mondomaine.fr par le vrai nom de domaine
-mondomaine.fr {
-    # Activer les logs au format JSON pour que CrowdSec puisse les lire facilement
+{
+    crowdsec {
+        api_url http://crowdsec:8080
+        api_key {env.CROWDSEC_API_KEY}
+        ticker_interval 15s
+    }
+}
+
+mondomaine.fr  {
+    # Logs JSON avec rotation pour CrowdSec
     log {
-        output file /var/log/caddy/access.log
+        output file /var/log/caddy/access.log {
+            roll_size 10mb
+            roll_keep 5
+        }
         format json
     }
 
-    # En-têtes de sécurité HTTP basiques
+    # En-têtes de sécurité HTTP
     header {
         X-Content-Type-Options "nosniff"
         X-Frame-Options "DENY"
@@ -125,59 +183,150 @@ mondomaine.fr {
         -Server
     }
 
-    # Servir un site statique présent dans le dossier ./site
-    root * /srv/site
-    file_server
+    # Vérification CrowdSec puis serveur de fichiers statiques
+    route {
+        crowdsec
+        root * /srv/site
+        file_server
+    }
 }
 ```
-#### 3.2. Créer le fichier `~/stacks/web/compose.yml`
 
-```
+#### I.2.3 Créer le fichier `~/stacks/web/compose.yml`
+
+```yaml
+# "services" liste tous les conteneurs (applications) qui vont tourner ensemble.
 services:
+
+  # =========================================================================
+  # SERVICE 1 : CADDY (Le serveur web / reverse proxy)
+  # =========================================================================
   caddy:
-    image: docker.io/library/caddy:2-alpine
+    # L'image est reconstruite pour utiliser Crowdsec
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: localhost/caddy-crowdsec:latest
+    # Un nom lisible pour repérer le conteneur dans "podman ps" ou les logs.
     container_name: caddy
-    # Empêcher le conteneur d'écrire dans son propre système (seuls les volumes montés sont modifiables)
+
+    environment:
+      # clé obtenue via 'podman exec crowdsec cscli bouncers add caddy-bouncer'
+      - CROWDSEC_API_KEY=${CROWDSEC_API_KEY}
+
+    # SÉCURITÉ : Le système interne du conteneur est en lecture seule.
+    # Même si un attaquant rentre dans Caddy, il ne peut rien modifier ni installer.
+    # Seuls les volumes montés sans ":ro" ci-dessous restent modifiables.
     read_only: true
-    # Empêcher le processus d'obtenir plus de droits que prévu
+
+    # SÉCURITÉ : Empêche tout programme dans le conteneur d'obtenir des droits
+    # supérieurs (comme devenir root).
     security_opt:
       - no-new-privileges:true
+
+    # PORTS : Fait le lien entre la machine hôte (à gauche) et le conteneur (à droite).
+    # Syntaxe : "PORT_SUR_FEDORA:PORT_DANS_CADDY"
+    # Note : ip_unprivileged_port_start=80 étant déjà réglé sur Fedora,
+    # il est possible de remplacer par "80:80" et "443:443".
     ports:
-      # Sur un utilisateur non-root, impossible d'écouter directement sur 80/443 sans réglage système.
-      # Utiliser donc 8080/8443 en interne (voir étape 4 pour le routage).
-      - "8080:80"
-      - "8443:443"
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+
+    # VOLUMES (La clé de la PERSISTANCE !)
+    # Par défaut, un conteneur est jetable : quand on le supprime/met à jour,
+    # tout ce qu'il a créé à l'intérieur disparaît.
+    # Les volumes relient un dossier/volume du serveur Fedora (à gauche)
+    # à un dossier à l'intérieur du conteneur (à droite).
+    #
+    # Options à la fin :
+    #   :ro = Read Only (lecture seule : le conteneur peut lire, pas modifier)
+    #   :Z  = Indispensable sur Fedora (SELinux) pour autoriser le conteneur
+    #         à accéder aux fichiers de l'hôte.
     volumes:
+      # 1. Bind mount (fichier) : la config Caddy est sur Fedora (./Caddyfile).
+      #    Elle se modifie depuis le terminal et Caddy la lit en lecture seule (:ro).
       - ./Caddyfile:/etc/caddy/Caddyfile:ro,Z
+
+      # 2. Bind mount (dossier) : les pages HTML/CSS sont dans ./site sur Fedora.
+      #    Lecture seule (:ro) pour que le serveur web ne puisse pas altérer le site.
       - ./site:/srv/site:ro,Z
+
+      # 3. Bind mount (persistance critique) : Caddy y stocke les certificats SSL
+      #    (Let's Encrypt). Sans ça, à chaque redémarrage il redemanderait un certificat
+      #    et la limite de Let's Encrypt finirait par être atteinte.
       - ./caddy_data:/data:Z
+
+      # 4. Bind mount (persistance) : Configuration interne générée par Caddy.
       - ./caddy_config:/config:Z
-      # Dossier partagé pour les logs lus par CrowdSec
+
+      # 5. Volume nommé (partagé entre deux conteneurs) :
+      #    Caddy n'utilise pas un dossier "./..." mais un volume géré par Podman
+      #    appelé "caddy_logs" (déclaré tout en bas du fichier).
+      #    Il écrit ses journaux d'accès ici.
       - caddy_logs:/var/log/caddy:Z
+
+    # Connecte Caddy au réseau virtuel interne "web_net" pour parler à CrowdSec.
     networks:
       - web_net
+
+    # Redémarre automatiquement le conteneur s'il plante ou si le serveur reboot
+    # (sauf s'il a été arrêté volontairement avec "podman stop").
     restart: unless-stopped
 
+  # =========================================================================
+  # SERVICE 2 : CROWDSEC (Le gardien de sécurité)
+  # =========================================================================
   crowdsec:
     image: docker.io/crowdsecurity/crowdsec:latest
     container_name: crowdsec
+
+    # Variables d'environnement : permettent de configurer le conteneur au démarrage.
     environment:
+      # Quelles règles de détection télécharger (logs Caddy + failles web courantes).
       - COLLECTIONS=crowdsecurity/caddy crowdsecurity/http-cve
+      # Fuseau horaire pour que les heures des alertes correspondent à la France.
       - TZ=Europe/Paris
+
     volumes:
+      # Bind mount (persistance critique) : La base de données SQLite de CrowdSec
+      # (historique des alertes, IP bannies, décisions). Sans ça, il repart à zéro
+      # à chaque mise à jour de l'image.
       - ./crowdsec_db:/var/lib/crowdsec/data:Z
+
+      # Bind mount (persistance) : les fichiers de config CrowdSec, les règles
+      # et les clés API des bouncers créés avec "cscli".
       - ./crowdsec_config:/etc/crowdsec:Z
-      # CrowdSec lit les logs de Caddy en LECTURE SEULE (:ro)
+
+      # Volume nommé partagé : C'est exactement le même volume "caddy_logs"
+      # dans lequel Caddy écrit !
+      # CrowdSec le monte en LECTURE SEULE (:ro) : il lit les logs pour repérer
+      # les attaques, mais ne peut jamais les modifier ou les effacer.
       - caddy_logs:/var/log/caddy:ro,Z
+
     networks:
       - web_net
+
     restart: unless-stopped
 
+# =========================================================================
+# RÉSEAU VIRTUEL
+# =========================================================================
 networks:
+  # Crée un réseau privé virtuel nommé "web_net".
+  # Les conteneurs qui y sont branchés peuvent se contacter par leur nom
+  # (ex: "http://crowdsec:8080") sans rien exposer sur le réseau local 192.168.1.x.
   web_net:
     driver: bridge
 
+# =========================================================================
+# VOLUMES NOMMÉS (gérés par Podman)
+# =========================================================================
 volumes:
+  # Déclare le volume nommé "caddy_logs" utilisé par Caddy et CrowdSec.
+  # Contrairement à un dossier "./...", c'est Podman qui gère son emplacement
+  # sur le disque (en rootless : ~/.local/share/containers/storage/volumes/).
+  # Il est persistant et survit même si les deux conteneurs sont supprimés.
   caddy_logs:
 ```
 
@@ -186,57 +335,262 @@ _Notes importantes :_
 - **`read_only: true` et `:ro`** : Caddy n'a pas le droit de modifier son propre code ni les fichiers du site web (`./site:/srv/site:ro,Z`). Même si une faille était trouvée, un attaquant ne pourrait pas y déposer de virus ou modifier la page d'accueil.
     
 - **`no-new-privileges:true`** : bloque toute tentative d'élévation de privilèges à l'intérieur du conteneur.
-    
 
-_Pour lancer la bulle :_
+#### I.2.4 Configurer l'acquisition des logs CrowdSec et le site de test
+
+1. **Indiquez à CrowdSec de lire les logs de Caddy** en créant `~/stacks/web/crowdsec_config/acquis.d/caddy.yaml` :
+
+```yaml
+filenames:
+  - /var/log/caddy/*.log
+labels:
+  type: caddy
+```
+
+2. **Créez une page d'accueil minimale** dans `~/stacks/web/site/index.html` pour tester le serveur :
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>MiniIA</title></head>
+<body><h1>Serveur Web opérationnel</h1></body>
+</html>
+```
+
+#### I.2.5 Démarrer la bulle et générer la clé API CrowdSec
+
+Caddy a besoin de la clé `CROWDSEC_API_KEY` dans `.env` pour démarrer : lancez donc **CrowdSec en premier** pour générer cette clé.
 
 ```shell
 cd ~/stacks/web
+
+# 1. Démarrer CrowdSec seul pour initialiser l'API
+podman-compose up -d crowdsec
+
+# 2. Générer la clé API pour le bouncer Caddy
+podman exec crowdsec cscli bouncers add caddy-bouncer
+```
+
+Copiez la clé affichée dans `~/stacks/web/.env` :
+
+```shell
+CROWDSEC_API_KEY=coller_la_cle_generee_ici
+```
+
+Puis démarrez l'ensemble de la bulle :
+
+```shell
 podman-compose up -d
 ```
 
-_Vérification :_ saisir `podman ps` — les deux conteneurs (`caddy` et `crowdsec`) doivent afficher le statut `Up`. Puis lancer `podman exec -it crowdsec cscli collections list` pour vérifier que la collection `crowdsecurity/caddy` est bien chargée.
+_Vérification :_ saisissez `podman ps` — les deux conteneurs (`caddy` et `crowdsec`) doivent afficher le statut `Up`. Puis lancez `podman exec -it crowdsec cscli collections list` pour vérifier que la collection `crowdsecurity/caddy` est bien chargée.
 
-### Étape 4 : Le pare-feu Fedora (`firewalld`) et les ports privilégiés
+### I.3 Étape 3 : Le pare-feu Fedora (`firewalld`)
 
-Par sécurité sous Linux, un utilisateur normal (`apps`) n'a pas le droit d'ouvrir les ports 80 et 443 (inférieurs à 1024). Plutôt que de lui donner des droits `root`, demander simplement au pare-feu de Fedora de rediriger discrètement le port 80 vers 8080 et le port 443 vers 8443.
-
-Lancer ces commandes depuis le compte administrateur (`sudo`) :
+Ouvrez les ports HTTP (`80/tcp`) et HTTPS (`443/tcp` et `443/udp` pour HTTP/3) dans le pare-feu Fedora depuis le compte administrateur (`jack` avec `sudo`) :
 
 ```shell
-# Rediriger le trafic entrant 80 -> 8080 et 443 -> 8443
-sudo firewall-cmd --permanent --add-forward-port=port=80:proto=tcp:toport=8080
-sudo firewall-cmd --permanent --add-forward-port=port=443:proto=tcp:toport=8443
-
 # Ouvrir les ports 80 et 443 dans le pare-feu
 sudo firewall-cmd --permanent --add-service=http
 sudo firewall-cmd --permanent --add-service=https
+sudo firewall-cmd --permanent --add-port=443/udp
 
 # Appliquer les changements
 sudo firewall-cmd --reload
 ```
 
-_Vérification :_ lancer `sudo firewall-cmd --list-all` — `http https` doit apparaître dans `services` et les deux redirections dans `forward-ports`.
+_Vérification :_ lancez `sudo firewall-cmd --list-all` — `http https` doit apparaître dans `services` et `443/udp` dans `ports`.
 
-### Étape 5 : Activer le blocage automatique de CrowdSec
+### I.4 Étape 4 : Vérifier la détection et le blocage CrowdSec
 
-Avec la configuration ci-dessus, CrowdSec **détecte** les attaques et les enregistre. Pour qu'il **bloque** concrètement les adresses IP malveillantes, la méthode la plus simple sur Fedora est d'installer le _bouncer_ pare-feu directement sur l'hôte :
+Avec cette configuration, CrowdSec **détecte** les attaques dans `/var/log/caddy/access.log` et le module intégré à Caddy (`caddy-crowdsec-bouncer`) **bloque** directement les IP malveillantes en renvoyant une erreur `403 Forbidden`.
+
+_Vérification :_ après avoir visité le site une ou deux fois, saisissez :
 
 ```shell
-# Depuis le compte administrateur (sudo) :
-sudo dnf install -y crowdsec-firewall-bouncer-nftables
+podman exec -it crowdsec cscli bouncers list
+podman exec -it crowdsec cscli metrics
 ```
 
-Une fois installé, il se connecte automatiquement à l'API locale de CrowdSec (si besoin, il est possible de générer une clé d'API depuis le conteneur avec `podman exec -it crowdsec cscli bouncers add fedora-host`).
+Le bouncer `caddy-bouncer` doit apparaître comme actif, et des statistiques de lecture du fichier `/var/log/caddy/access.log` doivent s'afficher.
 
-_Vérification :_ saisir `podman exec -it crowdsec cscli metrics` — des statistiques de lecture du fichier `/var/log/caddy/access.log` doivent apparaître (après avoir visité le site une ou deux fois).
+### I.5 Résumé des réflexes à garder
 
-### Résumé des réflexes à garder
-
-1. **Ne jamais rediriger le port 22 (SSH) ni le port 8080 (qBittorrent) sur la box Internet.** Utiliser uniquement les ports 80 et 443 si le site doit être public.
+1. **Ne redirigez jamais le port 22 (SSH) sur la box Internet.** Utilisez uniquement les ports 80 et 443 si le site doit être public.
 2. **Pour mettre à jour les conteneurs** (toutes les semaines ou tous les mois) :
     ```shell
-    cd ~/stacks/web && podman-compose pull && podman-compose up -d
-    cd ~/stacks/torrent && podman-compose pull && podman-compose up -d
+    cd ~/stacks/web
+    podman-compose pull crowdsec
+    podman build --no-cache -t localhost/caddy-crowdsec:latest -f Containerfile .
+    podman-compose up -d --force-recreate
     ```
-3. **Pour vérifier les logs en cas de souci** : `podman logs caddy` ou `podman logs gluetun`.
+3. **Pour vérifier les logs en cas de souci** : `podman logs caddy` ou `podman logs crowdsec`.
+
+---
+
+## II. Configuration de la Livebox et du serveur
+
+Pour ouvrir et rediriger uniquement les ports **80** et **443** vers **`miniia`** (`192.168.1.46`), il faut intervenir à deux endroits : **sur la Livebox** (pour que le trafic venu d'Internet arrive jusqu'à `miniia`) et **sur Fedora** (`firewalld`, pour que le serveur accepte ce trafic).
+
+### II.1 Fixer l'IP locale de `miniia` et rediriger les ports 80/443 sur la Livebox
+
+1. **Connectez-vous à l'interface d'administration de la Livebox** : ouvrez un navigateur sur le réseau local et allez sur [http://192.168.1.1](http://192.168.1.1). Utilisez le mot de passe administrateur (souvent indiqué sur l'étiquette au dos ou sous la Livebox s'il n'a pas été modifié). _Vérification :_ le tableau de bord de la Livebox s'affiche.
+    
+2. **Fixez l'adresse IP `192.168.1.46` (bail DHCP statique)** _(Indispensable pour que la Livebox ne donne pas une autre IP à `miniia` après une coupure de courant)._
+    
+    - Allez dans **Mes équipements** (ou **Réseau → DHCP** selon le modèle de Livebox).
+        
+    - Sélectionnez **`miniia`**, activez l'option d'**IP fixe / bail statique** et vérifiez qu'il est bien associé à **`192.168.1.46`**, puis enregistrez.
+        
+    - _Vérification :_ `miniia` apparaît avec la mention IP statique / fixe dans la liste DHCP.
+        
+3. **Créez les règles de redirection (NAT/PAT)**
+    
+    - Allez dans **Réseau → NAT/PAT** (sur certaines Livebox récentes : **Paramètres avancés → NAT/PAT**).
+        
+    - Créez une première règle pour **HTTP** :
+        
+        - **Application / Service :** HTTP (ou `caddy-http`)
+            
+        - **Port interne :** `80`
+            
+        - **Port externe :** `80`
+            
+        - **Protocole :** `TCP`
+            
+        - **Équipement / IP de destination :** `miniia` (`192.168.1.46`)
+            
+    - Créez une seconde règle pour **HTTPS** :
+        
+        - **Application / Service :** HTTPS (ou `caddy-https`)
+            
+        - **Port interne :** `443`
+            
+        - **Port externe :** `443`
+            
+        - **Protocole :** `TCP`
+            
+        - **Équipement / IP de destination :** `miniia` (`192.168.1.46`)
+            
+    - Cliquez sur **Ajouter / Enregistrer** pour chaque règle.
+        
+    - _Vérification :_ le tableau NAT/PAT affiche bien ces **deux seules lignes** pointant vers `miniia` (`192.168.1.46`), et aucun autre port (`22`, `9090`, `3000`, `8731`) n'y figure.
+        
+
+### II.2 Vérifier `firewalld` et les ports privilégiés sur Fedora
+
+Si les étapes **I.1** et **I.3** ont déjà été appliquées, vérifiez simplement depuis `jack` que le pare-feu et le paramètre système sont bien actifs :
+
+```shell
+sudo firewall-cmd --list-services
+sysctl net.ipv4.ip_unprivileged_port_start
+```
+
+La sortie doit afficher **`http`** et **`https`** dans la liste des services autorisés, et **`net.ipv4.ip_unprivileged_port_start = 80`**.
+
+### II.3 Tester que la redirection fonctionne (une fois Caddy démarré)
+
+Depuis un **Pixel 8 en 4G/5G** (Wi-Fi désactivé et Tailscale coupé), ouvrez [https://mondomaine.fr](https://mondomaine.fr) (en remplaçant par le vrai nom de domaine) dans le navigateur : si la page répond avec un certificat HTTPS valide, c'est que la chaîne **Livebox → `firewalld` → Caddy** fonctionne correctement.
+
+### II.4 Explications détaillées
+Pour visualiser l'architecture mise en place sur `miniia`, la meilleure analogie est celle d'un **immeuble de bureaux avec un accueil et un service de sécurité**.
+
+#### II.4.1 Le schéma global
+
+```
+Internet / Wi-Fi local
+         │
+         ▼  (Ports 80 et 443)
+┌────────────────────────────────────────────────────────┐
+│  Serveur Fedora (miniia - 192.168.1.46)                │
+│                                                        │
+│  ┌────────────────── Réseau privé : web_net ────────┐  │
+│  │                                                  │  │
+│  │   ┌───────────────────────┐   1. Écrit les logs  │  │
+│  │   │        CADDY          │ ──────────────────┐  │  │
+│  │   │  (L'agent d'accueil)  │                   ▼  │  │
+│  │   │  + module "Bouncer"   │             [caddy_logs]
+│  │   └───────────────────────┘             (volume) │  │
+│  │      ▲     │      ▲                           │  │  │
+│  │      │     │      │ 3. Vérifie qui est banni  │  │  │
+│  │      │     │      └─────────────────┐   2. Lit les  │
+│  │      │     │ (Sert index.html)      │      logs  │  │
+│  │      │     ▼                        ▼         ▼  │  │
+│  │      │  [./site]           ┌──────────────────┐  │  │
+│  │      │  (les pages)        │    CROWDSEC      │  │  │
+│  │      │                     │  (Le cerveau /   │  │  │
+│  │      │                     │   détective)     │  │  │
+│  │      │                     └──────────────────┘  │  │
+│  └──────┼───────────────────────────────────────────┘  │
+└─────────┼──────────────────────────────────────────────┘
+          │
+          ▼
+   Navigateur du visiteur (200 OK ou 403 Bloqué)
+```
+
+#### II.4.2 Les briques Podman (images, conteneurs, réseaux, volumes)
+
+- **L'image** est la _recette_ (ou le modèle figé). On a dû créer une image locale `localhost/caddy-crowdsec:latest` avec un `Containerfile` parce que l'image officielle de Caddy (`caddy:2-alpine`) ne contient pas le module nécessaire pour parler à CrowdSec.
+    
+- **Le conteneur** est le _programme en cours d'exécution_ créé à partir de cette image. Il est isolé et jetable : si on le supprime pour le mettre à jour, tout ce qu'il a créé à l'intérieur disparaît.
+    
+- **Le réseau virtuel (`web_net`)** est une _ligne téléphonique interne_. Seuls `caddy` et `crowdsec` y sont branchés : `caddy` peut appeler `http://crowdsec:8080` sans que CrowdSec soit exposé sur le réseau Wi-Fi ou sur Internet.
+    
+- **Les volumes (`./site`, `./caddy_data`, `caddy_logs`, etc.)** sont des _tiroirs persistants_ posés sur le disque dur de `miniia`. C'est ce qui survit quand on détruit ou met à jour un conteneur.
+    
+
+#### II.4.3 Le rôle de chaque acteur
+
+- **Caddy (le concierge / serveur web)** C'est la **seule** porte d'entrée ouverte sur les ports `80` (HTTP) et `443` (HTTPS).
+    
+    - Il reçoit les visiteurs.
+        
+    - Il gère automatiquement les certificats HTTPS (le cadenas vert via Let's Encrypt) dès que le domaine pointera vers `miniia`.
+        
+    - Il distribue les fichiers de `./site` (l'`index.html`) — et plus tard, il pourra aussi servir de _reverse proxy_ pour rediriger des sous-domaines vers les autres applications (qBittorrent, etc.).
+        
+- **CrowdSec (le détective de sécurité)** Il ne bloque personne directement et ne reçoit aucun visiteur. Son seul travail est **d'analyser**.
+    
+    - Il lit les journaux d'activité de Caddy pour repérer les comportements suspects (scans de failles, tentatives répétées).
+        
+    - Il croise ça avec la liste noire communautaire (les IP déjà repérées comme malveillantes ailleurs dans le monde).
+        
+    - Il tient à jour une liste de décisions : _« l'IP X est bannie pendant 4 heures »_.
+        
+- **Le Bouncer (`caddy-cs-bouncer`, le vigile intégré à Caddy)** C'est le module compilé dans l'image Caddy.
+    
+    - Il se connecte à CrowdSec grâce à la clé API (`CROWDSEC_API_KEY` stockée dans `.env`).
+        
+    - Il joue le rôle de **bras armé** : c'est lui qui applique concrètement les décisions de CrowdSec en fermant la porte aux IP bannies.
+        
+
+#### II.4.4 Ce qui se passe concrètement quand un visiteur arrive
+
+1. **Enregistrement :** un visiteur ouvre une page. Caddy écrit une ligne JSON (qui, quand, quelle page, quel code HTTP) dans le volume partagé **`caddy_logs`** (`/var/log/caddy/access.log`).
+    
+2. **Analyse :** CrowdSec lit ce même volume **`caddy_logs`** en lecture seule (`:ro`). S'il détecte une attaque, il ajoute l'IP du visiteur dans sa base de données (`./crowdsec_db`) comme « bannie ».
+    
+3. **Synchronisation :** toutes les 15 secondes (`ticker_interval 15s`), le bouncer dans Caddy interroge CrowdSec via le réseau interne `web_net` pour récupérer la liste des IP bannies.
+    
+4. **Décision :**
+    
+    - Si l'IP est **propre** → Caddy laisse passer et renvoie l'`index.html` (`200 OK`).
+        
+    - Si l'IP est **sur la liste** → le bouncer coupe court et renvoie immédiatement une erreur **`403 Forbidden`** (sans même servir la page).
+        
+
+#### II.4.5 Pourquoi on a dû faire toutes ces manipulations ?
+
+Chaque étape corrigée correspondait à un maillon de cette chaîne :
+
+  
+
+- **Conflit de port `8080`** : qBittorrent utilisait déjà ce port, donc on a basculé Caddy sur `80`/`443`.
+    
+- **Image `caddy:2-alpine` vs `localhost/caddy-crowdsec:latest`** : l'image officielle ne contenait pas le vigile (_bouncer_), d'où l'erreur `unrecognized global option: crowdsec`.
+    
+- **`build:` déplacé sous `caddy:`** : le `Containerfile` devait construire Caddy avec le bouncer, pas écraser CrowdSec.
+    
+- **Clé API `.env`** : c'est le badge d'accès qui prouve à CrowdSec que la demande de la liste des bannis vient bien de Caddy.
+    
+- **Erreurs `acme_client` (Let's Encrypt)** : tant que `miniia` est sur le Wi-Fi et que la Livebox ne renvoie pas encore les ports `80`/`443` vers `192.168.1.46`, Caddy ne peut pas prouver à Let's Encrypt qu'il est bien propriétaire de `mondomaine.fr`.

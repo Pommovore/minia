@@ -13,13 +13,13 @@ sudo dnf upgrade --refresh
 - L'option `--refresh` force Fedora à recharger la liste des dépôts avant de chercher les mises à jour.
 - **Vérification :** `dnf` affiche `Complete!` (ou `Nothing to do.` si tout est déjà à jour).
 
-Si le noyau Linux (`kernel`), `linux-firmware` ou `systemd` ont été mis à jour, redémarrer le serveur :
+Si le noyau Linux (`kernel`), `linux-firmware` ou `systemd` ont été mis à jour, redémarrez le serveur :
 
 ```shell
 sudo reboot
 ```
 
-- **Vérification :** une fois reconnecté, lancer `uname -r` pour vérifier la version du noyau actif.
+- **Vérification :** une fois reconnecté, lancez `uname -r` pour vérifier la version du noyau actif.
 
 ---
 ## 2. Activer les mises à jour automatiques de sécurité (recommandé)
@@ -38,7 +38,7 @@ sudo sed -i 's/apply_updates = no/apply_updates = yes/' /etc/dnf/automatic.conf
 sudo systemctl enable --now dnf-automatic.timer
 ```
 
-- **Vérification :** lancer `systemctl list-timers dnf-automatic.timer` — la prochaine exécution programmée doit apparaître.
+- **Vérification :** lancez `systemctl list-timers dnf-automatic.timer` — la prochaine exécution programmée doit apparaître.
 
 ---
 ## 3. Mettre à niveau vers une version majeure (ex. Fedora 44 → 45)
@@ -57,10 +57,10 @@ sudo dnf system-upgrade download --releasever=45
 sudo dnf system-upgrade reboot
 ```
 
-- **Vérification :** après le redémarrage (qui prend généralement quelques minutes), se reconnecter en SSH et lancer `cat /etc/fedora-release` pour confirmer le nouveau numéro de version.
+- **Vérification :** après le redémarrage (qui prend généralement quelques minutes), reconnectez-vous en SSH et lancez `cat /etc/fedora-release` pour confirmer le nouveau numéro de version.
 ### Penser aux conteneurs (Podman)
 
-Les commandes `dnf` mettent à jour **le système Fedora**, pas les images des conteneurs (`halogen-flash-server`, Caddy, CrowdSec, Gluetun, qBittorrent). Pour eux, il faut lancer périodiquement dans chaque dossier de stack :
+Les commandes `dnf` mettent à jour **le système Fedora**, pas les images des conteneurs (`halogen-flash-server`, Caddy, CrowdSec, Gluetun, qBittorrent). Pour eux, lancez périodiquement dans chaque dossier de stack :
 
 ```shell
 podman-compose pull && podman-compose up -d

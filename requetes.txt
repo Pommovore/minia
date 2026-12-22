@@ -1,0 +1,1 @@
+peux tu passer le mode de la 2e personne singulier vers un mode impersonnel à l'impératif pour tous les fichiers .md  dans docs/

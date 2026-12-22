@@ -36,22 +36,22 @@ Les deux sont très légers en RAM comparés à un gros modèle de langage, tour
 Voici le fichier `compose.yml` sécurisé pour faire tourner **n8n** (orchestration des mails, Discord, Instagram, WhatsApp) et **Home Assistant** (supervision de la maison et des caméras), tous deux connectés en circuit fermé au réseau `ai_internal` de `halogen-flash-server`.
 ### Étape 1 : Créer les dossiers de la stack
 
-Se connecter avec l'utilisateur dédié `apps` (`sudo -iu apps`) et créer la structure des dossiers :
+Connectez-vous avec l'utilisateur dédié `apps` (`sudo -iu apps`) et créez la structure des dossiers :
 
 ```shell
 mkdir -p ~/stacks/assistant/{n8n_data,homeassistant_config}
 ```
 
-_Vérification :_ lancer `ls -la ~/stacks/assistant` — `n8n_data` et `homeassistant_config` appartenant à `apps` doivent apparaître.
+_Vérification :_ lancez `ls -la ~/stacks/assistant` — `n8n_data` et `homeassistant_config` appartenant à `apps` doivent apparaître.
 ### Étape 2 : Créer le fichier `~/stacks/assistant/compose.yml`
 
-Ouvrir le fichier avec `nano` :
+Ouvrez le fichier avec `nano` :
 
 ```shell
 nano ~/stacks/assistant/compose.yml
 ```
 
-Coller cette configuration :
+Collez cette configuration :
 
 ```
 services:
@@ -107,10 +107,10 @@ networks:
     driver: bridge
 ```
 
-_Vérification :_ enregistrer avec `Ctrl + O`, `Entrée`, puis quitter avec `Ctrl + X`.
+_Vérification :_ enregistrez avec `Ctrl + O`, `Entrée`, puis quittez avec `Ctrl + X`.
 ### Étape 3 : Lancer la stack et vérifier la connexion à l'IA
 
-S'assurer d'abord que `halogen-flash-server` est bien démarré (c'est lui qui crée le réseau `ai_internal`), puis lancer :
+Assurez-vous d'abord que `halogen-flash-server` est bien démarré (c'est lui qui crée le réseau `ai_internal`), puis lancez :
 
 ```shell
 cd ~/stacks/assistant
@@ -119,8 +119,8 @@ podman-compose up -d
 ```
 
 _Vérification :_
-1. Lancer `podman ps` — `n8n`, `homeassistant` et `halogen-flash-server` doivent être en statut `Up`.
-2. Tester que `n8n` arrive bien à joindre `halogen-flash-server` via le réseau interne (sans passer par Internet ni par le LAN) :
+1. Lancez `podman ps` — `n8n`, `homeassistant` et `halogen-flash-server` doivent être en statut `Up`.
+2. Testez que `n8n` arrive bien à joindre `halogen-flash-server` via le réseau interne (sans passer par Internet ni par le LAN) :
 
     ```shell
     podman exec -it n8n wget -qO- http://halogen-flash-server:8000/v1/models
@@ -131,22 +131,22 @@ _Vérification :_
 
 - **Dans n8n (`http://<IP>:5678`) :**
     
-    - Créer le compte administrateur local.
+    - Créez le compte administrateur local.
         
-    - Ajouter un nœud **OpenAI Chat Model** (ou **Basic LLM Chain**), créer un _Credential_ de type **OpenAI API** :
+    - Ajoutez un nœud **OpenAI Chat Model** (ou **Basic LLM Chain**), créez un _Credential_ de type **OpenAI API** :
         
-        - **API Key :** renseigner n'importe quelle valeur (ex. `local-halogen`).
+        - **API Key :** renseignez n'importe quelle valeur (ex. `local-halogen`).
             
         - **Base URL :** `http://halogen-flash-server:8000/v1`
             
 - **Dans Home Assistant (`http://<IP>:8123`) :**
     
-    - Si Home Assistant doit communiquer avec `n8n` (ex. envoyer une alerte caméra pour que l'IA la résume et la poste sur Discord/WhatsApp), utiliser directement l'adresse interne `http://n8n:5678/webhook/...`.
+    - Si Home Assistant doit communiquer avec `n8n` (ex. envoyer une alerte caméra pour que l'IA la résume et la poste sur Discord/WhatsApp), utilisez directement l'adresse interne `http://n8n:5678/webhook/...`.
         
-    - **Remarque réseau (domotique) :** si certains objets connectés utilisent la découverte automatique locale (mDNS / SSDP / Bluetooth), noter que le mode réseau _bridge_ (isolé) ne la laisse pas passer. Il faudra alors soit ajouter ces appareils par leur adresse IP fixe, soit envisager `network_mode: host` uniquement pour Home Assistant si nécessaire.
+    - **Remarque réseau (domotique) :** si certains objets connectés utilisent la découverte automatique locale (mDNS / SSDP / Bluetooth), notez que le mode réseau _bridge_ (isolé) ne la laisse pas passer. Ajoutez alors ces appareils par leur adresse IP fixe, ou envisagez `network_mode: host` uniquement pour Home Assistant si nécessaire.
         
 
 ### Rappel sécurité important
 
-- **Aucun port ouvert sur la box :** ne rediriger ni le port `5678` (n8n), ni le port `8123` (Home Assistant), ni le port `8000` (IA). Pour y accéder depuis l'extérieur, passer par un VPN privé (**WireGuard** ou **Tailscale**).
-- **Attention aux webhooks publics (WhatsApp / Instagram) :** s'il faut plus tard recevoir des webhooks entrants de Meta, exposer **uniquement** le chemin `/webhook/...` via le reverse proxy **Caddy** (protégé par **CrowdSec**), jamais l'interface d'administration de n8n.
+- **Aucun port ouvert sur la box :** ne redirigez ni le port `5678` (n8n), ni le port `8123` (Home Assistant), ni le port `8000` (IA). Pour y accéder depuis l'extérieur, passez par un VPN privé (**WireGuard** ou **Tailscale**).
+- **Attention aux webhooks publics (WhatsApp / Instagram) :** s'il faut plus tard recevoir des webhooks entrants de Meta, exposez **uniquement** le chemin `/webhook/...` via le reverse proxy **Caddy** (protégé par **CrowdSec**), jamais l'interface d'administration de n8n.
