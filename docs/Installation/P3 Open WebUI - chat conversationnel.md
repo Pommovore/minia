@@ -130,7 +130,7 @@ Avant de lancer Open WebUI, vérifiez que le conteneur IA tourne bien sur le ré
    ```shell
    podman logs -f open-webui
    ```
-3. _Vérification :_ attendez de voir une ligne indiquant que le serveur Uvicorn est démarré sur `http://0.0.0.0:8080`, puis appuyez sur **`Ctrl + C`** pour quitter l'affichage des logs (le conteneur continue de tourner).
+3. _Vérification :_ attendez de voir la ligne `Scheduler worker started` (ou que `Uvicorn` soit prêt), puis appuyez sur **`Ctrl + C`** pour quitter l'affichage des logs (le conteneur continue de tourner). Vous pouvez confirmer qu'il répond avec `curl -I http://127.0.0.1:3000` (`HTTP/1.1 200 OK`).
 
 ### II.6 Premier accès et test depuis le PC (`madgamer2`)
 
