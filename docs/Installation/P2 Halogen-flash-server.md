@@ -2,9 +2,9 @@
 
 Pour installer **`halogen-flash-server`** sur le **Bosgame M5 (Ryzen AI Max+ 395 / Strix Halo, 128 Go)** sous **Fedora Server 45** dans une architecture sécurisée, l'objectif est de le faire tourner :
 
-2. Avec **Podman** (en utilisateur non-privilégié `apps`, comme les autres stacks) pour isoler le serveur IA.
-3. En **réseau strictement interne** (accessible uniquement sur le LAN/VPN ou par les conteneurs `n8n` / `Home Assistant`, jamais exposé sur Internet).
-4. Avec les **permissions GPU AMD (`/dev/dri` et `/dev/kfd`)** et la bonne **limite mémoire GTT** côté Linux.
+1. Avec **Podman** (en utilisateur non-privilégié `apps`, comme les autres stacks) pour isoler le serveur IA.
+2. En **réseau strictement interne** (accessible uniquement sur le LAN/VPN ou par les conteneurs `Open WebUI` / `n8n` / `Home Assistant`, jamais exposé sur Internet).
+3. Avec les **permissions GPU AMD (`/dev/dri` et `/dev/kfd`)** et la bonne **limite mémoire GTT** côté Linux.
 
 Voici la procédure complète étape par étape.
 
@@ -18,8 +18,9 @@ sudo useradd -m -s /bin/bash apps
 # 2. Autoriser les conteneurs de cet utilisateur à rester actifs même après déconnexion
 sudo loginctl enable-linger apps
 
-# 3. Passer sur cet utilisateur pour toute la suite
+# 3. Passer sur cet utilisateur et activer le redémarrage automatique des conteneurs au reboot
 sudo -iu apps
+systemctl --user enable --now podman-restart.service
 ```
 
 Ensuite, installez `podman-compose` (si ce n'est pas déjà fait) depuis un compte admin :
@@ -67,6 +68,9 @@ mkdir -p ~/stacks/ai/models
 
 _Vérification :_ lancez `id apps` — la sortie doit inclure `video` et `render`.
 
+> [!WARNING] Espace disque par défaut sur Fedora Server
+> Par défaut, Fedora Server limite souvent la partition `/` (où se trouve `/home/apps`) à **15 Go** en LVM. Comme le modèle pèse ~110 Go, vérifiez l'espace libre avec `df -h /` avant de lancer le téléchargement. Si vous n'avez que ~15 Go, suivez d'abord l'**Annexe I (Problème d'espace disque)**.
+
 ### Étape 3 : Créer le `compose.yml` pour `halogen-flash-server`
 
 Connectez-vous en tant qu'utilisateur `apps` (`sudo -iu apps`), puis créez le fichier `~/stacks/ai/compose.yml` avec `nano` :
@@ -77,11 +81,14 @@ nano ~/stacks/ai/compose.yml
 
 Collez cette configuration :
 
-```
+```yaml
 services:
   halogen:
     image: ghcr.io/peonist-ai/halogen-flash-server:0.23.9
     container_name: halogen-flash-server
+    security_opt:
+      - seccomp=unconfined
+      - label=disable
     devices:
       - /dev/kfd:/dev/kfd
       - /dev/dri:/dev/dri
@@ -93,8 +100,8 @@ services:
         soft: -1
         hard: -1
     ports:
-      # Port officiel 8731, exposé uniquement en local (remplacer 127.0.0.1 par l'IP LAN si besoin)
-      - "127.0.0.1:8731:8731"
+      # Port officiel 8731, exposé sur l'IP LAN (remplacer par 127.0.0.1 si accès uniquement local/conteneurs)
+      - "192.168.1.46:8731:8731"
     volumes:
       # Lecture-écriture (:Z) obligatoire le temps du téléchargement
       - ./models:/models:Z
@@ -130,17 +137,19 @@ _Vérification :_
     
 3. Une fois prêt, testez l'API compatible OpenAI :
 
-```shell
-    curl http://127.0.0.1:8000/v1/models
-    ```
-    
-    Une réponse JSON listant le modèle actif doit s'afficher.
-```
+   ```shell
+   curl http://192.168.1.46:8731/v1/models
+   ```
+
+   Une réponse JSON listant le modèle actif doit s'afficher.
+
 ### Étape 5 : Relier les autres services en toute sécurité
 
-- **Pour `n8n` et `Home Assistant` (24/7) :** dans leur fichier `compose.yml`, ajoutez simplement `ai_internal` comme réseau externe (`external: true`). Ils pourront ainsi joindre le serveur IA à l'adresse `http://halogen-flash-server:8000/v1` **sans jamais passer par le réseau local ni Internet**.
+- **Pour `Open WebUI`, `n8n` et `Home Assistant` (24/7) :** dans leur fichier `compose.yml`, ajoutez simplement `ai_internal` comme réseau externe (`external: true`). Ils pourront ainsi joindre le serveur IA à l'adresse `http://halogen-flash-server:8731/v1` **sans jamais passer par le réseau local ni Internet**.
     
-- **Pour l'agent de dev (OpenCode / Roo Code depuis un autre PC) :** n'ouvrez **jamais** le port 8000 sur la box Internet. En cas de développement depuis un PC principal sur le réseau local, remplacez `127.0.0.1:8000:8000` par l'IP locale du Bosgame M5 (ou passez par un tunnel SSH : `ssh -L 8000:127.0.0.1:8000 jack@<IP_DU_SERVEUR>`).
+- **Pour l'agent de dev (OpenCode / Roo Code depuis un autre PC) :** n'ouvrez **jamais** le port `8731` sur la box Internet. En cas de développement depuis un PC principal sur le réseau local, utilisez `http://192.168.1.46:8731/v1` (en ayant ouvert `8731/tcp` dans `firewalld`, voir **Annexe III**), ou passez par un tunnel SSH (`ssh -L 8731:127.0.0.1:8731 jack@192.168.1.46`).
+
+*(Une fois le modèle téléchargé, vous pouvez verrouiller le conteneur en mode hors-ligne en suivant les réglages de l'**Annexe II** : passage de `./models:/models:ro,Z` et retrait de `HALOGEN_DOWNLOAD`.)*
 
 ---
 ---
@@ -152,8 +161,8 @@ log de `podman` :
 podman logs -f halogen-flash-server
 ```
 
-```
-alogen: /models has 7.0 GiB free and the download needs about 110.6 GiB more. Nothing was downloaded.
+```text
+halogen: /models has 7.0 GiB free and the download needs about 110.6 GiB more. Nothing was downloaded.
   Free space on the models volume, or mount a larger one, and start again.
 halogen: oom_score_adj 0 -> 500: if the host runs out of memory, the kernel ends this server before the desktop session or the container runtime (HALOGEN_OOM_SCORE_ADJ=0 leaves it)
 ```
@@ -210,15 +219,13 @@ _Vérification :_ l'erreur d'espace disque disparaît et les logs doivent mainte
 
 Si `sudo vgs` ne renvoie rien (ce qui voudrait dire que le disque n'a pas été partitionné en LVM mais en partitions classiques ou Btrfs), vérifiez le résultat de `lsblk -f` et `df -h` pour déterminer la commande exacte adaptée.
 
-## II. Problème de crash
+## II. Problème de crash et verrouillage hors-ligne du modèle
 
-L'utilisateur `apps` est bien configuré (`video` et `render` sont présents). En revanche, le fichier `compose.yml` contient encore **3 choses** qu'il faut ajuster pour corriger le `segfault` dans `libhsa-runtime64.so.1` et verrouiller la configuration maintenant que le modèle est téléchargé :
+L'utilisateur `apps` doit appartenir aux groupes `video` et `render`. Si vous rencontrez un `segfault` dans `libhsa-runtime64.so.1` (ou si vous souhaitez verrouiller la configuration maintenant que le modèle est téléchargé), vérifiez ces **3 points** dans `~/stacks/ai/compose.yml` :
 
-  
-
-1. **Retirez `HSA_OVERRIDE_GFX_VERSION=11.5.1`** : sur un Strix Halo (`gfx1151`), `halogen-flash-server 0.23.9` supporte nativement l'architecture. Forcer `HSA_OVERRIDE_GFX_VERSION` peut perturber `libhsa-runtime64.so.1` et provoquer le crash.
+1. **Vérifiez qu'il n'y a pas de `HSA_OVERRIDE_GFX_VERSION=11.5.1`** : sur un Strix Halo (`gfx1151`), `halogen-flash-server 0.23.9` supporte nativement l'architecture. Forcer `HSA_OVERRIDE_GFX_VERSION` peut perturber `libhsa-runtime64.so.1` et provoquer un crash.
     
-2. **Désactivez `SELinux` uniquement pour ce conteneur** (`label=disable` sous `security_opt:`) : si le problème vient d'un blocage SELinux sur `/dev/kfd`, c'est le correctif direct.
+2. **Désactivez `SELinux` uniquement pour ce conteneur** (`seccomp=unconfined` et `label=disable` sous `security_opt:`, déjà inclus à l'Étape 3) : évite tout blocage SELinux sur `/dev/kfd`.
     
 3. **Verrouillez le modèle déjà téléchargé** : retirez `HALOGEN_DOWNLOAD=...` et passez le volume en lecture seule (`./models:/models:ro,Z`) pour que le conteneur n'ouvre plus aucune connexion vers Internet.
     

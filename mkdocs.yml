@@ -20,6 +20,12 @@ nav:
       - P2 Halogen-flash-server: Installation/P2 Halogen-flash-server.md
       - P3 Open WebUI: Installation/P3 Open WebUI - chat conversationnel.md
       - P4 n8n et Home Assistant: Installation/P4 n8n  et  Home Assistant.md
-      - P5 Serveurs WEB & Torrent: Installation/P5 serveurs WEB & Torrent.md
+      - P5 Serveur WEB: Installation/P5 serveur WEB.md
+      - P6 VPN Tailscale vs WireGuard: Installation/P6 VPN Tailscale vs WireGuard.md
+      - P7 Serveur Torrent: Installation/P7 Serveur Torrent.md
+      - P8 Serveur Git: Installation/P8 serveur Git.md
+      - P9 Hermes: Installation/P9 Hermes.md
   - Maintenance:
+      - P0 Check de l'état du serveur: Maintenance/P0 Check de l'état du serveur.md
       - P1 Maintenir Fedora: Maintenance/P1 Maintenir Fedora.md
+      - P2 Firewall: Maintenance/P2 Firewall.md

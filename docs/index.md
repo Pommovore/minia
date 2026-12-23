@@ -5,5 +5,5 @@ Documentation technique pour le déploiement, la sécurisation et la maintenance
 ## Contenu
 
 - **Études fonctionnelles** : architecture réseau, cloisonnement des services et durcissement du serveur.
-- **Installation** : réglages BIOS, déploiement de `halogen-flash-server`, Open WebUI, n8n, Home Assistant, Caddy, CrowdSec et Gluetun/qBittorrent.
-- **Maintenance** : mises à jour courantes, automatisation des correctifs de sécurité et mise à niveau de Fedora Server.
+- **Installation** : réglages BIOS, déploiement de `halogen-flash-server`, Open WebUI (+ SearXNG), n8n, Home Assistant, Caddy, CrowdSec, Tailscale/WireGuard, Gluetun/qBittorrent, Forgejo et Hermes Agent.
+- **Maintenance** : vérification de l'état du serveur (`P0`), mises à jour et automatisation des correctifs Fedora (`P1`), et configuration du pare-feu `firewalld` (`P2`).

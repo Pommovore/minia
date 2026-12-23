@@ -125,7 +125,7 @@ _Vérification :_ `podman ps` affiche `forgejo` avec le statut `Up`. Appuyez sur
 
 ## IV. Optionnel : Exposer Forgejo en HTTPS via Caddy
 
-Si vous souhaitez accéder à Forgejo via un sous-domaine (ex. `git.mondomaine.fr`) derrière **Caddy** (voir [P5 serveurs WEB & Torrent](Installation/P5%20serveurs%20WEB%20%26%20Torrent.md)) :
+Si vous souhaitez accéder à Forgejo via un sous-domaine (ex. `git.mondomaine.fr`) derrière **Caddy** (voir [P5 serveur WEB](P5%20serveur%20WEB.md)) :
 
 1. Ajoutez un bloc dans `~/stacks/web/Caddyfile` :
    ```caddyfile

@@ -15,8 +15,10 @@ Le serveur héberge plusieurs services en conteneurs Podman (mode _rootless_), c
 | **Open WebUI** (+ SearXNG) | Interface de chat conversationnel connectée à l'IA, avec recherche web privée |
 | **n8n** | Automatisations (mails, Discord, WhatsApp, webhooks) |
 | **Home Assistant** | Domotique auto-hébergée |
+| **Hermes Agent** | Agent IA autonome avec mémoire persistante, _skills_ et passerelle Discord |
 | **Caddy** + **CrowdSec** | Reverse proxy HTTPS et blocage automatique des attaques |
 | **Gluetun** + **qBittorrent** | Torrent sortant exclusivement par VPN WireGuard (_kill-switch_) |
+| **Forgejo** | Serveur Git léger avec interface web et miroirs GitHub |
 | **Tailscale** / **WireGuard** | Accès distant sans exposition de ports sur la box |
 
 L'architecture privilégie la sécurité : aucun port d'administration exposé sur Internet, SELinux actif, conteneurs non-privilégiés en lecture seule quand c'est possible, accès distants uniquement via VPN.
@@ -26,15 +28,21 @@ L'architecture privilégie la sécurité : aucun port d'administration exposé s
 ```
 docs/
 ├── index.md                      Page d'accueil de la documentation
-├── Études fonctionnelles/        Architecture, cloisonnement des services, durcissement
+├── Etudes fonctionnelles/        Architecture, cloisonnement des services, durcissement
 ├── Installation/                 Procédures pas à pas :
 │   ├── P1 Réglages BIOS          Allocation VRAM (GTT), Secure Boot, TDP
 │   ├── P2 Halogen-flash-server   Serveur IA, limite mémoire GPU, annexes (disque, crash, pare-feu)
-│   ├── P3 Open WebUI             Chat conversationnel branché sur l'IA
+│   ├── P3 Open WebUI             Chat conversationnel branché sur l'IA (+ SearXNG)
 │   ├── P4 n8n et Home Assistant  Automatisations et domotique
-│   ├── P5 serveurs WEB & Torrent Caddy, CrowdSec, Gluetun, qBittorrent, firewalld
-│   └── P6 VPN                    Tailscale vs WireGuard, subnet router
-└── Maintenance/                  Mises à jour de Fedora, correctifs automatiques
+│   ├── P5 serveur WEB            Caddy, CrowdSec, Livebox, firewalld
+│   ├── P6 VPN                    Tailscale vs WireGuard, subnet router
+│   ├── P7 Serveur Torrent        Gluetun + qBittorrent (avec ou sans VPN)
+│   ├── P8 serveur Git            Forgejo, reverse proxy Caddy et miroirs GitHub
+│   └── P9 Hermes                 Agent IA autonome, passerelle Discord, comparatif n8n
+└── Maintenance/
+    ├── P0 Check de l'état du serveur  Commandes de diagnostic et santé système/conteneurs
+    ├── P1 Maintenir Fedora            Mises à jour de Fedora, correctifs automatiques
+    └── P2 Firewall                    Services par défaut et règles firewalld
 mkdocs.yml                        Configuration du site (MkDocs Material)
 .github/workflows/ci.yml          Déploiement automatique sur GitHub Pages
 ```
