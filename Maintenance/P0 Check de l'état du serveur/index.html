@@ -1,0 +1,1463 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://Pommovore.github.io/minia/Maintenance/P0%20Check%20de%20l%27%C3%A9tat%20du%20serveur/">
+      
+      
+        <link rel="prev" href="../../Installation/P9%20Hermes/">
+      
+      
+        <link rel="next" href="../P1%20Maintenir%20Fedora/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>P0 Check de l'état du serveur - minia — Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#i-check-express-en-1-minute" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="minia — Documentation" class="md-header__button md-logo" aria-label="minia — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            minia — Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              P0 Check de l'état du serveur
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Pommovore/minia" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Pommovore/minia
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="minia — Documentation" class="md-nav__button md-logo" aria-label="minia — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    minia — Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Pommovore/minia" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Pommovore/minia
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Études fonctionnelles
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Études fonctionnelles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Etudes%20fonctionnelles/Serveur%20IA%20%26%20WEB%20%26%20Torrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serveur IA, WEB & Torrent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Installation/P1%20R%C3%A9glages%20BIOS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 Réglages BIOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Installation/P2%20Halogen-flash-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 Halogen-flash-server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Installation/P3%20Open%20WebUI%20-%20chat%20conversationnel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 Open WebUI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Installation/P4%20n8n%20%20et%20%20Home%20Assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P4 n8n et Home Assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Installation/P5%20serveur%20WEB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P5 Serveur WEB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Installation/P6%20VPN%20Tailscale%20vs%20WireGuard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P6 VPN Tailscale vs WireGuard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Installation/P7%20Serveur%20Torrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P7 Serveur Torrent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Installation/P8%20serveur%20Git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P8 Serveur Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Installation/P9%20Hermes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P9 Hermes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maintenance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 Check de l'état du serveur
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 Check de l'état du serveur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i-check-express-en-1-minute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Check express (en 1 minute)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-sante-du-systeme-fedora-en-tant-que-jack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Santé du système Fedora (en tant que jack)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II. Santé du système Fedora (en tant que jack)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ii1-ressources-memoire-et-espace-disque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.1 Ressources, mémoire et espace disque
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii2-parametres-noyau-gpu-ports-podman-routage-vpn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.2 Paramètres noyau (GPU, ports Podman, routage VPN)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii3-services-systeme-et-persistance-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.3 Services système et persistance apps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii4-pare-feu-firewalld-et-selinux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.4 Pare-feu (firewalld) et SELinux
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-sante-des-conteneurs-podman-en-tant-que-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III. Santé des conteneurs Podman (en tant que apps)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="III. Santé des conteneurs Podman (en tant que apps)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#iii1-etat-global-ressources-et-reseaux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III.1 État global, ressources et réseaux
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iv-verification-service-par-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV. Vérification service par service
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IV. Vérification service par service">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#iv1-serveur-ia-halogen-flash-server-p2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV.1 Serveur IA halogen-flash-server (P2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iv2-open-webui-p3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV.2 Open WebUI (P3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iv3-n8n-et-home-assistant-p4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV.3 n8n et Home Assistant (P4)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iv4-serveur-web-caddy-et-securite-crowdsec-p5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV.4 Serveur Web Caddy et sécurité CrowdSec (P5)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iv5-vpn-tailscale-p6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV.5 VPN Tailscale (P6)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iv6-serveur-torrent-qbittorrent-gluetun-p7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV.6 Serveur Torrent qBittorrent / Gluetun (P7)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iv7-serveur-git-forgejo-p8-si-installe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV.7 Serveur Git Forgejo (P8, si installé)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v-diagnostic-rapide-en-cas-de-probleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V. Diagnostic rapide en cas de problème
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P1%20Maintenir%20Fedora/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 Maintenir Fedora
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P2%20Firewall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 Firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i-check-express-en-1-minute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Check express (en 1 minute)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-sante-du-systeme-fedora-en-tant-que-jack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Santé du système Fedora (en tant que jack)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II. Santé du système Fedora (en tant que jack)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ii1-ressources-memoire-et-espace-disque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.1 Ressources, mémoire et espace disque
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii2-parametres-noyau-gpu-ports-podman-routage-vpn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.2 Paramètres noyau (GPU, ports Podman, routage VPN)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii3-services-systeme-et-persistance-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.3 Services système et persistance apps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii4-pare-feu-firewalld-et-selinux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.4 Pare-feu (firewalld) et SELinux
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-sante-des-conteneurs-podman-en-tant-que-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III. Santé des conteneurs Podman (en tant que apps)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="III. Santé des conteneurs Podman (en tant que apps)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#iii1-etat-global-ressources-et-reseaux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III.1 État global, ressources et réseaux
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iv-verification-service-par-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV. Vérification service par service
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IV. Vérification service par service">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#iv1-serveur-ia-halogen-flash-server-p2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV.1 Serveur IA halogen-flash-server (P2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iv2-open-webui-p3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV.2 Open WebUI (P3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iv3-n8n-et-home-assistant-p4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV.3 n8n et Home Assistant (P4)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iv4-serveur-web-caddy-et-securite-crowdsec-p5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV.4 Serveur Web Caddy et sécurité CrowdSec (P5)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iv5-vpn-tailscale-p6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV.5 VPN Tailscale (P6)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iv6-serveur-torrent-qbittorrent-gluetun-p7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV.6 Serveur Torrent qBittorrent / Gluetun (P7)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iv7-serveur-git-forgejo-p8-si-installe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV.7 Serveur Git Forgejo (P8, si installé)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v-diagnostic-rapide-en-cas-de-probleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V. Diagnostic rapide en cas de problème
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>P0 Check de l'état du serveur</h1>
+
+<p>Ce guide regroupe les commandes essentielles pour vérifier en quelques minutes la bonne santé du serveur <strong><code>miniia</code></strong> (<code>192.168.1.46</code>), de <strong>Fedora Server</strong>, des <strong>conteneurs Podman</strong> et de chaque <strong>service applicatif</strong>.</p>
+<hr />
+<h2 id="i-check-express-en-1-minute">I. Check express (en 1 minute)</h2>
+<p>À lancer depuis <strong><code>jack</code></strong> (système + pare-feu), puis depuis <strong><code>apps</code></strong> (conteneurs + APIs) :</p>
+<pre><code class="language-shell"># 1. En tant que jack : santé système &amp; pare-feu
+uptime &amp;&amp; free -h &amp;&amp; df -h /
+sudo systemctl --failed
+sudo firewall-cmd --list-services &amp;&amp; sudo firewall-cmd --list-ports
+tailscale status
+</code></pre>
+<pre><code class="language-shell"># 2. En tant que apps : conteneurs &amp; endpoints locaux
+sudo -iu apps
+podman ps
+curl -s http://192.168.1.46:8731/health &amp;&amp; echo &quot;&quot;
+curl -I http://127.0.0.1:3000
+curl -I http://127.0.0.1:5678
+curl -I http://127.0.0.1:8123
+curl -I http://192.168.1.46:8080
+</code></pre>
+<p>Si tout est <code>Up</code>, <code>0 loaded units listed</code> et <code>200 OK</code> / JSON valide, le serveur est en bonne santé.</p>
+<hr />
+<h2 id="ii-sante-du-systeme-fedora-en-tant-que-jack">II. Santé du système Fedora (en tant que <code>jack</code>)</h2>
+<h3 id="ii1-ressources-memoire-et-espace-disque">II.1 Ressources, mémoire et espace disque</h3>
+<pre><code class="language-shell">uptime          # Charge moyenne et durée depuis le dernier redémarrage
+free -h         # RAM disponible / utilisée (128 Go total)
+df -h /         # Espace disque disponible sur la partition système
+sudo vgs        # Espace libre restant dans le groupe de volumes LVM
+</code></pre>
+<p><em>Points d'attention :</em>
+- Surveiller <code>Avail</code> sur <code>/</code> (le modèle IA pèse ~110 Go + téléchargements Torrent + données Docker/Podman).
+- Pour vérifier l'espace consommé par les images/volumes Podman (en tant que <code>apps</code>) : <code>podman system df</code>.</p>
+<h3 id="ii2-parametres-noyau-gpu-ports-podman-routage-vpn">II.2 Paramètres noyau (GPU, ports Podman, routage VPN)</h3>
+<pre><code class="language-shell">cat /proc/cmdline | grep ttm.pages_limit          # Doit afficher ttm.pages_limit=28835840 (P2)
+sysctl net.ipv4.ip_unprivileged_port_start        # Doit afficher = 80 (P5)
+sysctl net.ipv4.ip_forward                        # Doit afficher = 1 si Tailscale subnet router actif (P6)
+</code></pre>
+<h3 id="ii3-services-systeme-et-persistance-apps">II.3 Services système et persistance <code>apps</code></h3>
+<pre><code class="language-shell">sudo systemctl --failed                           # Aucun service ne doit être en échec
+sudo systemctl status cockpit.socket --no-pager   # Interface admin Cockpit (port 9090)
+sudo systemctl status tailscaled --no-pager       # VPN Tailscale (P6)
+loginctl show-user apps -p Linger                 # Doit afficher Linger=yes (redémarrage auto sans session)
+</code></pre>
+<h3 id="ii4-pare-feu-firewalld-et-selinux">II.4 Pare-feu (<code>firewalld</code>) et SELinux</h3>
+<pre><code class="language-shell">sudo firewall-cmd --list-all
+sudo firewall-cmd --get-active-zones
+</code></pre>
+<p><em>Valeurs attendues sur <code>miniia</code> :</em>
+- <strong>Services :</strong> <code>cockpit dhcpv6-client http https ssh</code>
+- <strong>Ports :</strong> <code>3000/tcp 5678/tcp 8080/tcp 8123/tcp 8731/tcp 443/udp</code> <em>(+ <code>3001/tcp 2222/tcp</code> si Forgejo P8 est installé)</em>
+- <strong>Zone <code>trusted</code> :</strong> interface <code>tailscale0</code> (si Tailscale P6 est configuré)</p>
+<p>En cas de doute sur un blocage SELinux récent :</p>
+<pre><code class="language-shell">sudo ausearch -m avc -ts recent
+</code></pre>
+<p>En cas d'erreur système depuis le dernier boot :</p>
+<pre><code class="language-shell">sudo journalctl -p err -b --no-pager
+</code></pre>
+<hr />
+<h2 id="iii-sante-des-conteneurs-podman-en-tant-que-apps">III. Santé des conteneurs Podman (en tant que <code>apps</code>)</h2>
+<p>Passez sous l'utilisateur dédié :</p>
+<pre><code class="language-shell">sudo -iu apps
+</code></pre>
+<h3 id="iii1-etat-global-ressources-et-reseaux">III.1 État global, ressources et réseaux</h3>
+<pre><code class="language-shell">podman ps -a                                      # Tous les conteneurs doivent être &quot;Up&quot;
+podman stats --no-stream                          # Consommation CPU / RAM en direct
+podman network ls                                 # Doit lister ai_internal, assistant_net, web_net
+systemctl --user status podman-restart.service    # Service de relance automatique au reboot
+</code></pre>
+<p><em>Conteneurs attendus selon les modules installés :</em>
+- <strong>P2 :</strong> <code>halogen-flash-server</code>
+- <strong>P3 :</strong> <code>open-webui</code> <em>(+ <code>searxng</code> si installé)</em>
+- <strong>P4 :</strong> <code>n8n</code>, <code>homeassistant</code>
+- <strong>P5 :</strong> <code>caddy</code>, <code>crowdsec</code>
+- <strong>P7 :</strong> <code>qbittorrent</code> <em>(+ <code>gluetun</code> si VPN actif)</em>
+- <strong>P8 :</strong> <code>forgejo</code> <em>(si installé)</em></p>
+<hr />
+<h2 id="iv-verification-service-par-service">IV. Vérification service par service</h2>
+<h3 id="iv1-serveur-ia-halogen-flash-server-p2">IV.1 Serveur IA <code>halogen-flash-server</code> (P2)</h3>
+<pre><code class="language-shell">curl -s http://192.168.1.46:8731/health
+curl -s http://192.168.1.46:8731/v1/models
+</code></pre>
+<p><em>Attendu :</em> JSON indiquant la version (<code>0.23.9</code>) et le modèle actif (<code>halogen-qwen3.8-flash-next</code>).</p>
+<h3 id="iv2-open-webui-p3">IV.2 Open WebUI (P3)</h3>
+<pre><code class="language-shell">curl -I http://127.0.0.1:3000
+</code></pre>
+<p><em>Attendu :</em> <code>HTTP/1.1 200 OK</code>.</p>
+<h3 id="iv3-n8n-et-home-assistant-p4">IV.3 <code>n8n</code> et <code>Home Assistant</code> (P4)</h3>
+<pre><code class="language-shell">curl -I http://127.0.0.1:5678
+curl -I http://127.0.0.1:8123
+
+# Vérifier que n8n joint bien l'IA en circuit fermé sur ai_internal :
+podman exec n8n wget -qO- http://halogen-flash-server:8731/v1/models
+</code></pre>
+<p><em>Attendu :</em> réponses HTTP valides et JSON du modèle IA depuis l'intérieur de <code>n8n</code>.</p>
+<h3 id="iv4-serveur-web-caddy-et-securite-crowdsec-p5">IV.4 Serveur Web <code>Caddy</code> et sécurité <code>CrowdSec</code> (P5)</h3>
+<pre><code class="language-shell">podman exec crowdsec cscli bouncers list           # caddy-bouncer doit être présent et actif
+podman exec crowdsec cscli collections list       # crowdsecurity/caddy et http-cve chargées
+podman exec crowdsec cscli metrics                # Lignes lues dans /var/log/caddy/access.log
+podman exec crowdsec cscli decisions list         # IP actuellement bannies (s'il y en a)
+</code></pre>
+<p><em>Test externe :</em> depuis un téléphone en 4G/5G (Wi-Fi et Tailscale coupés), vérifier que <code>https://minimoi.mynetgear.com</code> répond avec un cadenas HTTPS valide.</p>
+<h3 id="iv5-vpn-tailscale-p6">IV.5 VPN <code>Tailscale</code> (P6)</h3>
+<pre><code class="language-shell">tailscale status
+tailscale ip -4
+</code></pre>
+<p><em>Attendu :</em> <code>miniia</code> connecté avec son IP <code>100.x.y.z</code> et route <code>192.168.1.0/24</code> active si configurée en <em>subnet router</em>.</p>
+<h3 id="iv6-serveur-torrent-qbittorrent-gluetun-p7">IV.6 Serveur Torrent <code>qBittorrent</code> / <code>Gluetun</code> (P7)</h3>
+<pre><code class="language-shell">curl -I http://192.168.1.46:8080
+</code></pre>
+<p>Si <code>gluetun</code> est déployé, vérifier que le trafic sort bien par le VPN (et non par l'IP de la box) :</p>
+<pre><code class="language-shell">podman exec gluetun wget -qO- https://ipinfo.io/ip
+</code></pre>
+<h3 id="iv7-serveur-git-forgejo-p8-si-installe">IV.7 Serveur Git <code>Forgejo</code> (P8, si installé)</h3>
+<pre><code class="language-shell">curl -I http://192.168.1.46:3001
+</code></pre>
+<hr />
+<h2 id="v-diagnostic-rapide-en-cas-de-probleme">V. Diagnostic rapide en cas de problème</h2>
+<p>Si un conteneur est en erreur ou redémarre en boucle (<code>Restarting</code> ou <code>Exited</code>) :</p>
+<pre><code class="language-shell">podman logs --tail 50 &lt;nom_du_conteneur&gt;
+</code></pre>
+<p>Exemples : <code>podman logs --tail 50 caddy</code>, <code>podman logs --tail 50 halogen-flash-server</code>, <code>podman logs --tail 50 open-webui</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

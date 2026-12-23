@@ -1,0 +1,1446 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://Pommovore.github.io/minia/Installation/P9%20Hermes/">
+      
+      
+        <link rel="prev" href="../P8%20serveur%20Git/">
+      
+      
+        <link rel="next" href="../../Maintenance/P0%20Check%20de%20l%27%C3%A9tat%20du%20serveur/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>P9 Hermes - minia — Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#i-presentation-de-hermes-agent" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="minia — Documentation" class="md-header__button md-logo" aria-label="minia — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            minia — Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              P9 Hermes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Pommovore/minia" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Pommovore/minia
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="minia — Documentation" class="md-nav__button md-logo" aria-label="minia — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    minia — Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Pommovore/minia" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Pommovore/minia
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Études fonctionnelles
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Études fonctionnelles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Etudes%20fonctionnelles/Serveur%20IA%20%26%20WEB%20%26%20Torrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serveur IA, WEB & Torrent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P1%20R%C3%A9glages%20BIOS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 Réglages BIOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P2%20Halogen-flash-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 Halogen-flash-server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P3%20Open%20WebUI%20-%20chat%20conversationnel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 Open WebUI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P4%20n8n%20%20et%20%20Home%20Assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P4 n8n et Home Assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P5%20serveur%20WEB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P5 Serveur WEB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P6%20VPN%20Tailscale%20vs%20WireGuard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P6 VPN Tailscale vs WireGuard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P7%20Serveur%20Torrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P7 Serveur Torrent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P8%20serveur%20Git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P8 Serveur Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P9 Hermes
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P9 Hermes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i-presentation-de-hermes-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Présentation de Hermes Agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-exemples-concrets-dutilisation-sur-miniia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Exemples concrets d'utilisation sur miniia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-installation-sur-miniia-via-podman-en-tant-que-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III. Installation sur miniia via Podman (en tant que apps)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="III. Installation sur miniia via Podman (en tant que apps)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#iii1-preparer-le-dossier-de-la-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III.1 Préparer le dossier de la stack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iii2-assistant-de-configuration-initial-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III.2 Assistant de configuration initial (setup)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iii3-creer-le-fichier-stackshermescomposeyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III.3 Créer le fichier ~/stacks/hermes/compose.yml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iii4-demarrer-et-verifier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III.4 Démarrer et vérifier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iv-maintenance-et-securite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV. Maintenance et sécurité
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v-integration-avec-un-serveur-discord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V. Intégration avec un serveur Discord
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="V. Intégration avec un serveur Discord">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v1-creer-le-bot-sur-le-portail-discord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V.1 Créer le bot sur le portail Discord
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v2-lier-le-bot-a-hermes-et-securiser-lacces-en-tant-que-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V.2 Lier le bot à Hermes et sécuriser l'accès (en tant que apps)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v3-tester-sur-discord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V.3 Tester sur Discord
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annexe-differences-entre-n8n-p4-et-hermes-agent-p9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annexe : Différences entre n8n (P4) et Hermes Agent (P9)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Annexe : Différences entre n8n (P4) et Hermes Agent (P9)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quand-choisir-lun-lautre-ou-les-deux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quand choisir l'un, l'autre, ou les deux ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maintenance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Maintenance/P0%20Check%20de%20l%27%C3%A9tat%20du%20serveur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 Check de l'état du serveur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Maintenance/P1%20Maintenir%20Fedora/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 Maintenir Fedora
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Maintenance/P2%20Firewall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 Firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i-presentation-de-hermes-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Présentation de Hermes Agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-exemples-concrets-dutilisation-sur-miniia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Exemples concrets d'utilisation sur miniia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-installation-sur-miniia-via-podman-en-tant-que-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III. Installation sur miniia via Podman (en tant que apps)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="III. Installation sur miniia via Podman (en tant que apps)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#iii1-preparer-le-dossier-de-la-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III.1 Préparer le dossier de la stack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iii2-assistant-de-configuration-initial-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III.2 Assistant de configuration initial (setup)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iii3-creer-le-fichier-stackshermescomposeyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III.3 Créer le fichier ~/stacks/hermes/compose.yml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iii4-demarrer-et-verifier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III.4 Démarrer et vérifier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iv-maintenance-et-securite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV. Maintenance et sécurité
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v-integration-avec-un-serveur-discord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V. Intégration avec un serveur Discord
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="V. Intégration avec un serveur Discord">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v1-creer-le-bot-sur-le-portail-discord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V.1 Créer le bot sur le portail Discord
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v2-lier-le-bot-a-hermes-et-securiser-lacces-en-tant-que-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V.2 Lier le bot à Hermes et sécuriser l'accès (en tant que apps)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v3-tester-sur-discord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V.3 Tester sur Discord
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annexe-differences-entre-n8n-p4-et-hermes-agent-p9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annexe : Différences entre n8n (P4) et Hermes Agent (P9)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Annexe : Différences entre n8n (P4) et Hermes Agent (P9)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quand-choisir-lun-lautre-ou-les-deux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quand choisir l'un, l'autre, ou les deux ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>P9 Hermes</h1>
+
+<h2 id="i-presentation-de-hermes-agent">I. Présentation de Hermes Agent</h2>
+<p><strong>Hermes Agent</strong> (<a href="https://hermes-agent.org/fr/">hermes-agent.org/fr</a>) est un agent IA autonome open-source développé par <strong>Nous Research</strong>, gratuit en auto-hébergement (vous ne payez rien pour le logiciel, et <strong>0 € d'API</strong> si vous le branchez sur <code>halogen-flash-server</code> en local).</p>
+<p>Contrairement à une interface de chat classique comme <strong>Open WebUI</strong> (qui répond uniquement quand vous lui parlez), Hermes fonctionne comme un <strong>agent persistant 24/7</strong> :</p>
+<ul>
+<li><strong>Mémoire persistante et apprentissage :</strong> il conserve une mémoire à long terme (faits, préférences, contexte des sessions dans SQLite et fichiers locaux) et crée ses propres <strong>compétences (<em>skills</em>)</strong> réutilisables à partir des tâches qu'il accomplit.</li>
+<li><strong>Passerelle multi-canaux (<em>Gateway</em>) :</strong> vous pouvez discuter avec lui à distance depuis <strong>Telegram, Discord, Slack ou WhatsApp</strong>, ou directement en ligne de commande (<code>hermes chat</code>).</li>
+<li><strong>Exécution d'outils et tâches planifiées (<code>cron</code>) :</strong> il sait exécuter des commandes shell dans son conteneur isolé, lire/écrire des fichiers, faire des recherches web et déclencher des tâches récurrentes automatiquement.</li>
+<li><strong>Compatible LLM local :</strong> il se connecte nativement à n'importe quelle API compatible OpenAI, dont <strong><code>halogen-flash-server</code></strong> sur le réseau privé <code>ai_internal</code> (<code>http://halogen-flash-server:8731/v1</code>).</li>
+</ul>
+<hr />
+<h2 id="ii-exemples-concrets-dutilisation-sur-miniia">II. Exemples concrets d'utilisation sur <code>miniia</code></h2>
+<ol>
+<li><strong>Assistant personnel privé sur Telegram / Discord (connecté à Halogen)</strong></li>
+<li>Depuis votre téléphone en déplacement, vous lui envoyez un message sur Telegram ou Discord : il répond en s'appuyant sur <code>halogen-qwen3.8-flash-next</code>, se souvient de vos projets/préférences d'une semaine sur l'autre, et garde l'ensemble des données et de l'historique sur <code>miniia</code>.</li>
+<li><strong>Veille et synthèses automatisées (<code>cron</code> + <em>skills</em>)</strong></li>
+<li>Vous lui demandez une fois : <em>« Chaque matin à 8h, récupère les actualités de telle source / tel flux RSS, résume les points clés en français et envoie-les-moi sur Discord »</em>. Hermes programme la tâche récurrente, mémorise la procédure sous forme de <em>skill</em> et exécute la veille tout seul.</li>
+</ol>
+<hr />
+<h2 id="iii-installation-sur-miniia-via-podman-en-tant-que-apps">III. Installation sur <code>miniia</code> via Podman (en tant que <code>apps</code>)</h2>
+<p><em>(Prérequis : <code>halogen-flash-server</code> et le réseau <code>ai_internal</code> doivent déjà être actifs — voir <a href="../P2%20Halogen-flash-server/">P2 Halogen-flash-server</a>.)</em></p>
+<h3 id="iii1-preparer-le-dossier-de-la-stack">III.1 Préparer le dossier de la stack</h3>
+<p>Connectez-vous sous l'utilisateur <code>apps</code> (<code>sudo -iu apps</code>) et créez le dossier persistant :</p>
+<pre><code class="language-shell">mkdir -p ~/stacks/hermes/data
+cd ~/stacks/hermes
+podman unshare chown -R 1000:1000 ~/stacks/hermes/data
+</code></pre>
+<p><em>Vérification :</em> <code>ls -la ~/stacks/hermes</code> affiche le dossier <code>data</code>.</p>
+<h3 id="iii2-assistant-de-configuration-initial-setup">III.2 Assistant de configuration initial (<code>setup</code>)</h3>
+<p>Avant de lancer l'agent en arrière-plan, exécutez un conteneur temporaire interactif pour configurer le modèle IA (et vos canaux comme Telegram/Discord) :</p>
+<pre><code class="language-shell">podman run -it --rm \
+  --network ai_internal \
+  -v ~/stacks/hermes/data:/opt/data:Z \
+  docker.io/nousresearch/hermes-agent:latest setup
+</code></pre>
+<p>Lors de l'assistant :
+- <strong>Fournisseur / Endpoint OpenAI personnalisé :</strong>
+  - <strong>Base URL :</strong> <code>http://halogen-flash-server:8731/v1</code>
+  - <strong>API Key :</strong> <code>sk-local</code>
+  - <strong>Modèle :</strong> <code>halogen-qwen3.8-flash-next</code>
+- <strong>Passerelle (optionnel) :</strong> renseignez votre jeton de bot <strong>Telegram</strong> ou <strong>Discord</strong> si vous souhaitez piloter Hermes depuis votre messagerie.</p>
+<h3 id="iii3-creer-le-fichier-stackshermescomposeyml">III.3 Créer le fichier <code>~/stacks/hermes/compose.yml</code></h3>
+<pre><code class="language-shell">cat &lt;&lt;'EOF' &gt; ~/stacks/hermes/compose.yml
+services:
+  hermes:
+    image: docker.io/nousresearch/hermes-agent:latest
+    container_name: hermes-agent
+    command: [&quot;gateway&quot;, &quot;run&quot;]
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - HERMES_UID=1000
+      - HERMES_GID=1000
+      - TZ=Europe/Paris
+    volumes:
+      - ./data:/opt/data:Z
+    networks:
+      - ai_internal
+    restart: unless-stopped
+
+networks:
+  ai_internal:
+    external: true
+    name: ai_internal
+EOF
+</code></pre>
+<p><em>Points clés :</em>
+- <code>./data:/opt/data:Z</code> : persiste la configuration, la base SQLite (<code>state.db</code>), la mémoire et les <em>skills</em> avec le label SELinux <code>:Z</code>.
+- <code>ai_internal</code> (<code>external: true</code>) : permet à Hermes de joindre <code>http://halogen-flash-server:8731/v1</code> en circuit fermé sans exposer de port sur le réseau local.
+- <em>(Optionnel : si vous activez le tableau de bord / API locale d'Hermes sur le port <code>8642</code>, ajoutez <code>ports: ["8642:8642"]</code> et ouvrez <code>8642/tcp</code> dans <code>firewalld</code> en tant que <code>jack</code>.)</em></p>
+<h3 id="iii4-demarrer-et-verifier">III.4 Démarrer et vérifier</h3>
+<pre><code class="language-shell">cd ~/stacks/hermes
+podman-compose up -d
+podman logs -f hermes-agent
+</code></pre>
+<p><em>Vérification :</em> <code>podman ps</code> affiche <code>hermes-agent</code> avec le statut <code>Up</code> (appuyez sur <code>Ctrl + C</code> pour quitter les logs).</p>
+<p>Pour tester directement en ligne de commande depuis <code>miniia</code> :</p>
+<pre><code class="language-shell">podman exec -it hermes-agent hermes chat
+</code></pre>
+<hr />
+<h2 id="iv-maintenance-et-securite">IV. Maintenance et sécurité</h2>
+<ul>
+<li><strong>Mettre à jour Hermes :</strong> les conteneurs ne s'auto-mettent pas à jour via <code>hermes update</code> ; utilisez <code>podman-compose</code> :
+  <code>shell
+  cd ~/stacks/hermes
+  podman-compose pull
+  podman-compose up -d</code></li>
+<li><strong>Sauvegarder :</strong> toute la mémoire, les <em>skills</em> et la configuration se trouvent dans <code>~/stacks/hermes/data</code>.</li>
+<li><strong>Sécurité :</strong> n'ouvrez aucun port sur la Livebox pour Hermes. Si vous utilisez Telegram ou Discord, Hermes établit une connexion sortante chiffrée sans nécessiter de port entrant ouvert sur votre box, et reste isolé dans son conteneur Podman <em>rootless</em>.</li>
+</ul>
+<hr />
+<h2 id="v-integration-avec-un-serveur-discord">V. Intégration avec un serveur Discord</h2>
+<p>Hermes se connecte à Discord via une passerelle WebSocket sortante : <strong>aucun port n'est à ouvrir</strong> sur la Livebox ni dans <code>firewalld</code>.</p>
+<h3 id="v1-creer-le-bot-sur-le-portail-discord">V.1 Créer le bot sur le portail Discord</h3>
+<ol>
+<li>Rendez-vous sur le <a href="https://discord.com/developers/applications">Discord Developer Portal</a> et cliquez sur <strong>New Application</strong> (ex. <code>Hermes MiniIA</code>).</li>
+<li>Dans l'onglet <strong>Bot</strong> :</li>
+<li>Cliquez sur <strong>Reset Token</strong> et copiez le <strong>Bot Token</strong> (à garder confidentiel).</li>
+<li>Sous <strong>Privileged Gateway Intents</strong>, activez impérativement <strong>Message Content Intent</strong> (indispensable pour lire les messages) et <strong>Server Members Intent</strong>, puis sauvegardez.</li>
+<li>Dans l'onglet <strong>OAuth2 → URL Generator</strong> (ou <strong>Installation</strong>) :</li>
+<li>Cochez les scopes <code>bot</code> et <code>applications.commands</code>.</li>
+<li>Cochez uniquement les permissions nécessaires : <code>View Channels</code>, <code>Send Messages</code>, <code>Read Message History</code>, <code>Manage Threads</code> <em>(évitez <code>Administrator</code>)</em>.</li>
+<li>Ouvrez l'URL générée dans votre navigateur pour inviter le bot sur votre serveur Discord.</li>
+</ol>
+<h3 id="v2-lier-le-bot-a-hermes-et-securiser-lacces-en-tant-que-apps">V.2 Lier le bot à Hermes et sécuriser l'accès (en tant que <code>apps</code>)</h3>
+<p>Par sécurité (<em>fail-closed</em>), Hermes refuse par défaut de répondre aux utilisateurs non autorisés.</p>
+<ol>
+<li><strong>Récupérez votre ID utilisateur Discord :</strong> dans Discord (<em>Paramètres → Avancés</em>), activez le <strong>Mode développeur</strong>, puis faites un clic droit sur votre profil → <strong>Copier l'identifiant utilisateur</strong>.</li>
+<li><strong>Lancez l'assistant de passerelle dans le conteneur Hermes :</strong>
+   <code>shell
+   podman exec -it hermes-agent hermes gateway setup</code></li>
+<li>Sélectionnez <strong>Discord</strong>.</li>
+<li>Collez votre <strong>Bot Token</strong>.</li>
+<li>Renseignez votre <strong>User ID</strong> Discord dans la liste des utilisateurs autorisés (<em>Allowed Users</em>).</li>
+<li><strong>Redémarrez le conteneur pour appliquer la configuration :</strong>
+   <code>shell
+   cd ~/stacks/hermes
+   podman-compose restart</code></li>
+</ol>
+<h3 id="v3-tester-sur-discord">V.3 Tester sur Discord</h3>
+<ul>
+<li><strong>En message privé (DM) :</strong> envoyez directement un message au bot.</li>
+<li><strong>Dans un salon du serveur :</strong> mentionnez <code>@Hermes</code> devant votre demande (par défaut, il ne répond dans un salon public que lorsqu'il est mentionné, sauf si vous ajoutez l'ID du salon dans <code>DISCORD_FREE_RESPONSE_CHANNELS</code>).</li>
+<li><em>En cas de bot muet :</em> vérifiez les logs (<code>podman logs --tail 50 hermes-agent</code>) et assurez-vous que <strong>Message Content Intent</strong> est bien activé et que votre <strong>User ID</strong> figure dans l'allowlist.</li>
+</ul>
+<hr />
+<h2 id="annexe-differences-entre-n8n-p4-et-hermes-agent-p9">Annexe : Différences entre <code>n8n</code> (P4) et <code>Hermes Agent</code> (P9)</h2>
+<p>Bien que <strong>n8n</strong> (<a href="../P4%20n8n%20%20et%20%20Home%20Assistant/">P4 n8n et Home Assistant</a>) et <strong>Hermes Agent</strong> utilisent tous les deux <code>halogen-flash-server</code> en local, ils répondent à deux logiques très différentes :</p>
+<table>
+<thead>
+<tr>
+<th><strong>Critère</strong></th>
+<th><strong>n8n (P4)</strong></th>
+<th><strong>Hermes Agent (P9)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Logique de fonctionnement</strong></td>
+<td><strong>Workflow visuel déterministe</strong> : l'administrateur câble chaque étape à l'avance ; l'IA est appelée comme un maillon précis (résumer, trier, rédiger).</td>
+<td><strong>Agent autonome</strong> : l'utilisateur donne un objectif en langage naturel ; l'agent décide seul des outils à appeler, des étapes et des relances.</td>
+</tr>
+<tr>
+<td><strong>Mémoire &amp; apprentissage</strong></td>
+<td>Sans mémoire à long terme par défaut (chaque exécution est indépendante, sauf ajout explicite d'une base).</td>
+<td><strong>Mémoire persistante native</strong> (faits, préférences, historique) et création de <strong><em>skills</em></strong> réutilisables au fil du temps.</td>
+</tr>
+<tr>
+<td><strong>Contrôle et sécurité</strong></td>
+<td><strong>Prévisible et encadré</strong> : impossible qu'il sorte du scénario prévu (ex. préparer un brouillon de mail sans jamais l'envoyer).</td>
+<td><strong>Plus libre / exploratoire</strong> : exécute des commandes dans son conteneur isolé et adapte son comportement, donc moins strict qu'un workflow figé.</td>
+</tr>
+<tr>
+<td><strong>Intégrations fortes</strong></td>
+<td>Des centaines de connecteurs prêts à l'emploi : <strong>Home Assistant</strong>, IMAP/Gmail, calendriers, bases de données, Instagram, WhatsApp, webhooks HTTP.</td>
+<td>Messageries conversationnelles (<strong>Telegram, Discord, Slack, WhatsApp</strong>), terminal/fichiers, recherche web, tâches <code>cron</code>.</td>
+</tr>
+<tr>
+<td><strong>Interface principale</strong></td>
+<td>Éditeur visuel web (<code>http://192.168.1.46:5678</code>).</td>
+<td>Chat via messagerie (Telegram/Discord) ou terminal (<code>hermes chat</code>).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="quand-choisir-lun-lautre-ou-les-deux">Quand choisir l'un, l'autre, ou les deux ?</h3>
+<ul>
+<li><strong>Choisissez <code>n8n</code></strong> pour les <strong>automatisations fiables et répétitives</strong> liées à vos applications et à la maison : alerte caméra Home Assistant → résumé IA → notification Discord, ou tri des mails entrants avec création de brouillons.</li>
+<li><strong>Choisissez <code>Hermes Agent</code></strong> comme <strong>assistant personnel autonome</strong> avec mémoire à long terme, capable de mener des recherches, d'exécuter des tâches ponctuelles ou de gérer une veille personnalisée depuis Telegram/Discord.</li>
+<li><strong>Les deux ensemble :</strong> ils sont complémentaires sur <code>ai_internal</code> — vous pouvez par exemple demander à <strong>Hermes</strong> d'appeler un <strong>webhook <code>n8n</code></strong> pour déclencher une action domotique ou envoyer un message de façon strictement encadrée par <code>n8n</code>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

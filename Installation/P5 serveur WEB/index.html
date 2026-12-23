@@ -1,0 +1,2169 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://Pommovore.github.io/minia/Installation/P5%20serveur%20WEB/">
+      
+      
+        <link rel="prev" href="../P4%20n8n%20%20et%20%20Home%20Assistant/">
+      
+      
+        <link rel="next" href="../P6%20VPN%20Tailscale%20vs%20WireGuard/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>P5 Serveur WEB - minia — Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#i-installation" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="minia — Documentation" class="md-header__button md-logo" aria-label="minia — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            minia — Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              P5 Serveur WEB
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Pommovore/minia" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Pommovore/minia
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="minia — Documentation" class="md-nav__button md-logo" aria-label="minia — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    minia — Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Pommovore/minia" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Pommovore/minia
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Études fonctionnelles
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Études fonctionnelles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Etudes%20fonctionnelles/Serveur%20IA%20%26%20WEB%20%26%20Torrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serveur IA, WEB & Torrent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P1%20R%C3%A9glages%20BIOS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 Réglages BIOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P2%20Halogen-flash-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 Halogen-flash-server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P3%20Open%20WebUI%20-%20chat%20conversationnel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 Open WebUI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P4%20n8n%20%20et%20%20Home%20Assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P4 n8n et Home Assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P5 Serveur WEB
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P5 Serveur WEB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="I. Installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#i0-vue-densemble-de-larchitecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.0 Vue d'ensemble de l'architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i1-etape-1-preparer-fedora-server-et-un-utilisateur-dedie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.1 Étape 1 : Préparer Fedora Server et un utilisateur dédié
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i2-etape-2-la-bulle-web-caddy-crowdsec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2 Étape 2 : La bulle Web (Caddy + CrowdSec)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="I.2 Étape 2 : La bulle Web (Caddy + CrowdSec)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#i21-creation-de-limage-localhostcaddy-crowdseclatest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2.1 Création de l'image localhost/caddy-crowdsec:latest
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="I.2.1 Création de l&#39;image localhost/caddy-crowdsec:latest">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#i211-pourquoi-creer-cette-image-personnalisee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2.1.1 Pourquoi créer cette image personnalisée ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i212-les-fichiers-impliques-dans-homeappsstacksweb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2.1.2 Les fichiers impliqués (dans /home/apps/stacks/web/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-1-on-utilise-une-image-de-compilation-pour-fabriquer-un-caddy-sur-mesure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : on utilise une image de compilation pour fabriquer un Caddy sur mesure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-2-on-repart-dune-image-alpine-legere-et-on-y-copie-uniquement-le-binaire-compile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : on repart d'une image Alpine légère et on y copie uniquement le binaire compilé
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Étape 2 : on repart d&#39;une image Alpine légère et on y copie uniquement le binaire compilé">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#i213-les-commandes-essentielles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2.1.3 Les commandes essentielles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i22-creer-le-fichier-de-configuration-de-caddy-stackswebcaddyfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2.2 Créer le fichier de configuration de Caddy (~/stacks/web/Caddyfile)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i23-creer-le-fichier-stackswebcomposeyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2.3 Créer le fichier ~/stacks/web/compose.yml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i24-configurer-lacquisition-des-logs-crowdsec-et-le-site-de-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2.4 Configurer l'acquisition des logs CrowdSec et le site de test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i25-demarrer-la-bulle-et-generer-la-cle-api-crowdsec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2.5 Démarrer la bulle et générer la clé API CrowdSec
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i3-etape-3-le-pare-feu-fedora-firewalld" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.3 Étape 3 : Le pare-feu Fedora (firewalld)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i4-etape-4-verifier-la-detection-et-le-blocage-crowdsec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.4 Étape 4 : Vérifier la détection et le blocage CrowdSec
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i5-resume-des-reflexes-a-garder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.5 Résumé des réflexes à garder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii-configuration-de-la-livebox-et-du-serveur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Configuration de la Livebox et du serveur
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II. Configuration de la Livebox et du serveur">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ii1-fixer-lip-locale-de-miniia-et-rediriger-les-ports-80443-sur-la-livebox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.1 Fixer l'IP locale de miniia et rediriger les ports 80/443 sur la Livebox
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii2-verifier-firewalld-et-les-ports-privilegies-sur-fedora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.2 Vérifier firewalld et les ports privilégiés sur Fedora
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii3-tester-que-la-redirection-fonctionne-une-fois-caddy-demarre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.3 Tester que la redirection fonctionne (une fois Caddy démarré)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii4-explications-detaillees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.4 Explications détaillées
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II.4 Explications détaillées">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ii41-le-schema-global" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.4.1 Le schéma global
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii42-les-briques-podman-images-conteneurs-reseaux-volumes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.4.2 Les briques Podman (images, conteneurs, réseaux, volumes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii43-le-role-de-chaque-acteur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.4.3 Le rôle de chaque acteur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii44-ce-qui-se-passe-concretement-quand-un-visiteur-arrive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.4.4 Ce qui se passe concrètement quand un visiteur arrive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii45-pourquoi-on-a-du-faire-toutes-ces-manipulations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.4.5 Pourquoi on a dû faire toutes ces manipulations ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P6%20VPN%20Tailscale%20vs%20WireGuard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P6 VPN Tailscale vs WireGuard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P7%20Serveur%20Torrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P7 Serveur Torrent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P8%20serveur%20Git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P8 Serveur Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P9%20Hermes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P9 Hermes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maintenance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Maintenance/P0%20Check%20de%20l%27%C3%A9tat%20du%20serveur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 Check de l'état du serveur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Maintenance/P1%20Maintenir%20Fedora/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 Maintenir Fedora
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Maintenance/P2%20Firewall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 Firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="I. Installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#i0-vue-densemble-de-larchitecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.0 Vue d'ensemble de l'architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i1-etape-1-preparer-fedora-server-et-un-utilisateur-dedie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.1 Étape 1 : Préparer Fedora Server et un utilisateur dédié
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i2-etape-2-la-bulle-web-caddy-crowdsec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2 Étape 2 : La bulle Web (Caddy + CrowdSec)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="I.2 Étape 2 : La bulle Web (Caddy + CrowdSec)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#i21-creation-de-limage-localhostcaddy-crowdseclatest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2.1 Création de l'image localhost/caddy-crowdsec:latest
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="I.2.1 Création de l&#39;image localhost/caddy-crowdsec:latest">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#i211-pourquoi-creer-cette-image-personnalisee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2.1.1 Pourquoi créer cette image personnalisée ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i212-les-fichiers-impliques-dans-homeappsstacksweb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2.1.2 Les fichiers impliqués (dans /home/apps/stacks/web/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-1-on-utilise-une-image-de-compilation-pour-fabriquer-un-caddy-sur-mesure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : on utilise une image de compilation pour fabriquer un Caddy sur mesure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-2-on-repart-dune-image-alpine-legere-et-on-y-copie-uniquement-le-binaire-compile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : on repart d'une image Alpine légère et on y copie uniquement le binaire compilé
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Étape 2 : on repart d&#39;une image Alpine légère et on y copie uniquement le binaire compilé">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#i213-les-commandes-essentielles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2.1.3 Les commandes essentielles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i22-creer-le-fichier-de-configuration-de-caddy-stackswebcaddyfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2.2 Créer le fichier de configuration de Caddy (~/stacks/web/Caddyfile)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i23-creer-le-fichier-stackswebcomposeyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2.3 Créer le fichier ~/stacks/web/compose.yml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i24-configurer-lacquisition-des-logs-crowdsec-et-le-site-de-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2.4 Configurer l'acquisition des logs CrowdSec et le site de test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i25-demarrer-la-bulle-et-generer-la-cle-api-crowdsec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2.5 Démarrer la bulle et générer la clé API CrowdSec
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i3-etape-3-le-pare-feu-fedora-firewalld" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.3 Étape 3 : Le pare-feu Fedora (firewalld)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i4-etape-4-verifier-la-detection-et-le-blocage-crowdsec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.4 Étape 4 : Vérifier la détection et le blocage CrowdSec
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i5-resume-des-reflexes-a-garder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.5 Résumé des réflexes à garder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii-configuration-de-la-livebox-et-du-serveur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Configuration de la Livebox et du serveur
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II. Configuration de la Livebox et du serveur">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ii1-fixer-lip-locale-de-miniia-et-rediriger-les-ports-80443-sur-la-livebox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.1 Fixer l'IP locale de miniia et rediriger les ports 80/443 sur la Livebox
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii2-verifier-firewalld-et-les-ports-privilegies-sur-fedora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.2 Vérifier firewalld et les ports privilégiés sur Fedora
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii3-tester-que-la-redirection-fonctionne-une-fois-caddy-demarre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.3 Tester que la redirection fonctionne (une fois Caddy démarré)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii4-explications-detaillees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.4 Explications détaillées
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II.4 Explications détaillées">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ii41-le-schema-global" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.4.1 Le schéma global
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii42-les-briques-podman-images-conteneurs-reseaux-volumes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.4.2 Les briques Podman (images, conteneurs, réseaux, volumes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii43-le-role-de-chaque-acteur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.4.3 Le rôle de chaque acteur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii44-ce-qui-se-passe-concretement-quand-un-visiteur-arrive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.4.4 Ce qui se passe concrètement quand un visiteur arrive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii45-pourquoi-on-a-du-faire-toutes-ces-manipulations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.4.5 Pourquoi on a dû faire toutes ces manipulations ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h2 id="i-installation">I. Installation</h2>
+<p>Voici un guide complet et détaillé pour mettre en place une infrastructure sécurisée sur <strong>Fedora Server</strong> avec <strong>Podman</strong>. Chaque étape est décomposée et accompagnée d'une explication du <em>pourquoi</em> de chaque réglage.</p>
+<p>Sur Fedora Server, la méthode la plus propre et native pour gérer des conteneurs au démarrage du PC est d'utiliser <strong>Podman + <code>podman-compose</code></strong> (très proche de Docker Compose, donc plus facile à lire et à maintenir au début).</p>
+<h3 id="i0-vue-densemble-de-larchitecture">I.0 Vue d'ensemble de l'architecture</h3>
+<p>Créez une « bulle » (conteneurs et réseau) totalement étanche sur le Bosgame M5 :</p>
+<ul>
+<li><strong>La bulle Web (<code>stack-web</code>)</strong> : <strong>Caddy</strong> (le gardien à l'entrée qui gère le HTTPS) + <strong>CrowdSec</strong> (le vigile qui lit les logs et bloque les attaques) + le serveur web.</li>
+</ul>
+<p>Le serveur IA (<code>halogen-flash-server</code>) restera complètement à l'écart, dans son propre coin, sans aucun lien réseau avec cette bulle. <em>(Pour la bulle Torrent, voir <a href="../P7%20Serveur%20Torrent/">P7 Serveur Torrent</a>.)</em></p>
+<h3 id="i1-etape-1-preparer-fedora-server-et-un-utilisateur-dedie">I.1 Étape 1 : Préparer Fedora Server et un utilisateur dédié</h3>
+<p>Créez la structure de dossiers dans <code>/home/apps</code></p>
+<p>Ne faites <strong>jamais</strong> tourner les services web en tant que <code>root</code> (l'administrateur suprême). Utilisez un utilisateur standard appelé <code>apps</code>. Si un pirate parvient à compromettre le site web, il sera bloqué dans cet utilisateur sans pouvoir toucher au système.</p>
+<ol>
+<li><strong>Créer les dossiers</strong> (connecté en SSH sous le compte <code>apps</code>) :</li>
+</ol>
+<pre><code class="language-shell"># À faire depuis le compte 'apps' :
+mkdir -p ~/stacks/web/{caddy_data,caddy_config,crowdsec_db,crowdsec_config/acquis.d,site}
+</code></pre>
+<p><em>Vérification :</em> saisissez <code>ls -la ~/stacks/web</code> — tous les sous-dossiers créés doivent apparaître et appartenir à l'utilisateur <code>apps</code>.</p>
+<ol>
+<li><strong>Autoriser les ports privilégiés (<code>80</code> et <code>443</code>) pour Podman en mode <em>rootless</em></strong> (depuis le compte administrateur <code>jack</code> avec <code>sudo</code>) :</li>
+</ol>
+<p>Linux bloque par défaut l'écoute sur les ports inférieurs à <code>1024</code> pour un utilisateur standard. Exécutez ces commandes <strong>avant</strong> de démarrer Caddy :</p>
+<pre><code class="language-shell">echo &quot;net.ipv4.ip_unprivileged_port_start=80&quot; | sudo tee /etc/sysctl.d/99-podman-ports.conf
+sudo sysctl -p /etc/sysctl.d/99-podman-ports.conf
+</code></pre>
+<p><em>Vérification :</em> <code>sysctl net.ipv4.ip_unprivileged_port_start</code> doit renvoyer <code>net.ipv4.ip_unprivileged_port_start = 80</code>.</p>
+<ol>
+<li><strong>Activer le redémarrage automatique des conteneurs au reboot du serveur</strong> :</li>
+</ol>
+<p>En mode <em>rootless</em>, <code>restart: unless-stopped</code> ne relance pas les conteneurs après un redémarrage tant que <code>apps</code> n'a pas de session active :</p>
+<pre><code class="language-shell"># Depuis jack (sudo) :
+sudo loginctl enable-linger apps
+
+# Depuis apps :
+systemctl --user enable --now podman-restart.service
+</code></pre>
+<h3 id="i2-etape-2-la-bulle-web-caddy-crowdsec">I.2 Étape 2 : La bulle Web (Caddy + CrowdSec)</h3>
+<p><strong>Le concept clé :</strong></p>
+<ul>
+<li><strong>Caddy</strong> reçoit les connexions HTTPS (port 443) et HTTP (port 80). Il obtient et renouvelle tout seul les certificats SSL (Let's Encrypt).</li>
+<li><strong>CrowdSec</strong> est le vigile : il surveille en temps réel le fichier de logs de Caddy. Si quelqu'un essaie de scanner le serveur, de tester des mots de passe ou d'exploiter une faille, CrowdSec le détecte et le bloque automatiquement.</li>
+</ul>
+<h4 id="i21-creation-de-limage-localhostcaddy-crowdseclatest">I.2.1 Création de l'image <strong><code>localhost/caddy-crowdsec:latest</code></strong></h4>
+<h5 id="i211-pourquoi-creer-cette-image-personnalisee">I.2.1.1 Pourquoi créer cette image personnalisée ?</h5>
+<p>L'image officielle de Caddy (<code>docker.io/library/caddy:2-alpine</code>) est minimaliste : elle <strong>ne contient pas</strong> le module <em>bouncer</em> nécessaire pour dialoguer avec CrowdSec. Sans cette compilation personnalisée, Caddy refuse de démarrer et affiche l'erreur :</p>
+<p><code>unrecognized global option: crowdsec</code></p>
+<p>Créer <code>localhost/caddy-crowdsec:latest</code> permet donc d'obtenir un binaire Caddy enrichi du plugin <code>caddy-crowdsec-bouncer</code>.</p>
+<h5 id="i212-les-fichiers-impliques-dans-homeappsstacksweb">I.2.1.2 Les fichiers impliqués (dans <code>/home/apps/stacks/web/</code>)</h5>
+<ul>
+<li>
+<p><strong><code>Containerfile</code></strong> : c'est la recette de construction en deux étapes (<em>multi-stage build</em>) :</p>
+<p>Dockerfile</p>
+<p>```dockerfile</p>
+<h1 id="etape-1-on-utilise-une-image-de-compilation-pour-fabriquer-un-caddy-sur-mesure">Étape 1 : on utilise une image de compilation pour fabriquer un Caddy sur mesure</h1>
+<p>FROM docker.io/library/caddy:builder AS builder</p>
+<p>RUN xcaddy build \
+    --with github.com/hslatman/caddy-crowdsec-bouncer/http</p>
+<h1 id="etape-2-on-repart-dune-image-alpine-legere-et-on-y-copie-uniquement-le-binaire-compile">Étape 2 : on repart d'une image Alpine légère et on y copie uniquement le binaire compilé</h1>
+<p>FROM docker.io/library/caddy:2-alpine</p>
+<p>COPY --from=builder /usr/bin/caddy /usr/bin/caddy
+```</p>
+</li>
+<li>
+<p><strong><code>compose.yml</code></strong> : il indique à <code>podman-compose</code> de construire cette image et de l'utiliser pour le service <strong><code>caddy</code></strong> (et non <code>crowdsec</code>) :</p>
+<p><code>services:
+  caddy:
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: localhost/caddy-crowdsec:latest
+    container_name: caddy
+    environment:
+      - CROWDSEC_API_KEY=${CROWDSEC_API_KEY}</code></p>
+</li>
+<li>
+<p><strong><code>.env</code></strong> : contient la clé API générée par CrowdSec pour que le module intégré à Caddy puisse s'authentifier :</p>
+<p>Extrait de code</p>
+<p><code>CROWDSEC_API_KEY=ta_cle_api_ici</code></p>
+</li>
+</ul>
+<h5 id="i213-les-commandes-essentielles">I.2.1.3 Les commandes essentielles</h5>
+<ul>
+<li>
+<p><strong>Construire (ou mettre à jour) l'image manuellement :</strong></p>
+<p>Bash</p>
+<p><code>shell
+cd ~/stacks/web
+podman build -t localhost/caddy-crowdsec:latest -f Containerfile .</code></p>
+</li>
+<li>
+<p><strong>Vérifier que l'image existe bien en local :</strong></p>
+<p>Bash</p>
+<p><code>shell
+podman images localhost/caddy-crowdsec</code></p>
+</li>
+<li>
+<p><strong>Lancer / recréer le conteneur Caddy avec cette image :</strong></p>
+<p>Bash</p>
+<p><code>shell
+cd ~/stacks/web
+podman-compose up -d --force-recreate caddy</code></p>
+</li>
+<li>
+<p><strong>Vérifier que Caddy utilise bien la bonne image et qu'il dialogue avec CrowdSec :</strong></p>
+<p>Bash</p>
+<p><code>shell
+podman ps --filter name=caddy
+podman exec crowdsec cscli bouncers list</code></p>
+</li>
+</ul>
+<p><em>(À noter pour la maintenance future : contrairement à l'image officielle qui se met à jour avec un simple <code>podman-compose pull</code>, cette image locale se met à jour en relançant la commande <code>podman build --no-cache -t localhost/caddy-crowdsec:latest -f Containerfile .</code> puis <code>podman-compose up -d --force-recreate caddy</code>.)</em></p>
+<h4 id="i22-creer-le-fichier-de-configuration-de-caddy-stackswebcaddyfile">I.2.2 Créer le fichier de configuration de Caddy (<code>~/stacks/web/Caddyfile</code>)</h4>
+<pre><code># Remplacer mondomaine.fr par le vrai nom de domaine
+{
+    crowdsec {
+        api_url http://crowdsec:8080
+        api_key {env.CROWDSEC_API_KEY}
+        ticker_interval 15s
+    }
+}
+
+mondomaine.fr  {
+    # Logs JSON avec rotation pour CrowdSec
+    log {
+        output file /var/log/caddy/access.log {
+            roll_size 10mb
+            roll_keep 5
+        }
+        format json
+    }
+
+    # En-têtes de sécurité HTTP
+    header {
+        X-Content-Type-Options &quot;nosniff&quot;
+        X-Frame-Options &quot;DENY&quot;
+        Referrer-Policy &quot;strict-origin-when-cross-origin&quot;
+        -Server
+    }
+
+    # Vérification CrowdSec puis serveur de fichiers statiques
+    route {
+        crowdsec
+        root * /srv/site
+        file_server
+    }
+}
+</code></pre>
+<h4 id="i23-creer-le-fichier-stackswebcomposeyml">I.2.3 Créer le fichier <code>~/stacks/web/compose.yml</code></h4>
+<pre><code class="language-yaml"># &quot;services&quot; liste tous les conteneurs (applications) qui vont tourner ensemble.
+services:
+
+  # =========================================================================
+  # SERVICE 1 : CADDY (Le serveur web / reverse proxy)
+  # =========================================================================
+  caddy:
+    # L'image est reconstruite pour utiliser Crowdsec
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: localhost/caddy-crowdsec:latest
+    # Un nom lisible pour repérer le conteneur dans &quot;podman ps&quot; ou les logs.
+    container_name: caddy
+
+    environment:
+      # clé obtenue via 'podman exec crowdsec cscli bouncers add caddy-bouncer'
+      - CROWDSEC_API_KEY=${CROWDSEC_API_KEY}
+
+    # SÉCURITÉ : Le système interne du conteneur est en lecture seule.
+    # Même si un attaquant rentre dans Caddy, il ne peut rien modifier ni installer.
+    # Seuls les volumes montés sans &quot;:ro&quot; ci-dessous restent modifiables.
+    read_only: true
+
+    # SÉCURITÉ : Empêche tout programme dans le conteneur d'obtenir des droits
+    # supérieurs (comme devenir root).
+    security_opt:
+      - no-new-privileges:true
+
+    # PORTS : Fait le lien entre la machine hôte (à gauche) et le conteneur (à droite).
+    # Syntaxe : &quot;PORT_SUR_FEDORA:PORT_DANS_CADDY&quot;
+    # Note : ip_unprivileged_port_start=80 étant déjà réglé sur Fedora,
+    # il est possible de remplacer par &quot;80:80&quot; et &quot;443:443&quot;.
+    ports:
+      - &quot;80:80&quot;
+      - &quot;443:443&quot;
+      - &quot;443:443/udp&quot;
+
+    # VOLUMES (La clé de la PERSISTANCE !)
+    # Par défaut, un conteneur est jetable : quand on le supprime/met à jour,
+    # tout ce qu'il a créé à l'intérieur disparaît.
+    # Les volumes relient un dossier/volume du serveur Fedora (à gauche)
+    # à un dossier à l'intérieur du conteneur (à droite).
+    #
+    # Options à la fin :
+    #   :ro = Read Only (lecture seule : le conteneur peut lire, pas modifier)
+    #   :Z  = Indispensable sur Fedora (SELinux) pour autoriser le conteneur
+    #         à accéder aux fichiers de l'hôte.
+    volumes:
+      # 1. Bind mount (fichier) : la config Caddy est sur Fedora (./Caddyfile).
+      #    Elle se modifie depuis le terminal et Caddy la lit en lecture seule (:ro).
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro,Z
+
+      # 2. Bind mount (dossier) : les pages HTML/CSS sont dans ./site sur Fedora.
+      #    Lecture seule (:ro) pour que le serveur web ne puisse pas altérer le site.
+      - ./site:/srv/site:ro,Z
+
+      # 3. Bind mount (persistance critique) : Caddy y stocke les certificats SSL
+      #    (Let's Encrypt). Sans ça, à chaque redémarrage il redemanderait un certificat
+      #    et la limite de Let's Encrypt finirait par être atteinte.
+      - ./caddy_data:/data:Z
+
+      # 4. Bind mount (persistance) : Configuration interne générée par Caddy.
+      - ./caddy_config:/config:Z
+
+      # 5. Volume nommé (partagé entre deux conteneurs) :
+      #    Caddy n'utilise pas un dossier &quot;./...&quot; mais un volume géré par Podman
+      #    appelé &quot;caddy_logs&quot; (déclaré tout en bas du fichier).
+      #    Il écrit ses journaux d'accès ici.
+      - caddy_logs:/var/log/caddy:Z
+
+    # Connecte Caddy au réseau virtuel interne &quot;web_net&quot; pour parler à CrowdSec.
+    networks:
+      - web_net
+
+    # Redémarre automatiquement le conteneur s'il plante ou si le serveur reboot
+    # (sauf s'il a été arrêté volontairement avec &quot;podman stop&quot;).
+    restart: unless-stopped
+
+  # =========================================================================
+  # SERVICE 2 : CROWDSEC (Le gardien de sécurité)
+  # =========================================================================
+  crowdsec:
+    image: docker.io/crowdsecurity/crowdsec:latest
+    container_name: crowdsec
+
+    # Variables d'environnement : permettent de configurer le conteneur au démarrage.
+    environment:
+      # Quelles règles de détection télécharger (logs Caddy + failles web courantes).
+      - COLLECTIONS=crowdsecurity/caddy crowdsecurity/http-cve
+      # Fuseau horaire pour que les heures des alertes correspondent à la France.
+      - TZ=Europe/Paris
+
+    volumes:
+      # Bind mount (persistance critique) : La base de données SQLite de CrowdSec
+      # (historique des alertes, IP bannies, décisions). Sans ça, il repart à zéro
+      # à chaque mise à jour de l'image.
+      - ./crowdsec_db:/var/lib/crowdsec/data:Z
+
+      # Bind mount (persistance) : les fichiers de config CrowdSec, les règles
+      # et les clés API des bouncers créés avec &quot;cscli&quot;.
+      - ./crowdsec_config:/etc/crowdsec:Z
+
+      # Volume nommé partagé : C'est exactement le même volume &quot;caddy_logs&quot;
+      # dans lequel Caddy écrit !
+      # CrowdSec le monte en LECTURE SEULE (:ro) : il lit les logs pour repérer
+      # les attaques, mais ne peut jamais les modifier ou les effacer.
+      - caddy_logs:/var/log/caddy:ro,Z
+
+    networks:
+      - web_net
+
+    restart: unless-stopped
+
+# =========================================================================
+# RÉSEAU VIRTUEL
+# =========================================================================
+networks:
+  # Crée un réseau privé virtuel nommé &quot;web_net&quot;.
+  # Les conteneurs qui y sont branchés peuvent se contacter par leur nom
+  # (ex: &quot;http://crowdsec:8080&quot;) sans rien exposer sur le réseau local 192.168.1.x.
+  web_net:
+    driver: bridge
+
+# =========================================================================
+# VOLUMES NOMMÉS (gérés par Podman)
+# =========================================================================
+volumes:
+  # Déclare le volume nommé &quot;caddy_logs&quot; utilisé par Caddy et CrowdSec.
+  # Contrairement à un dossier &quot;./...&quot;, c'est Podman qui gère son emplacement
+  # sur le disque (en rootless : ~/.local/share/containers/storage/volumes/).
+  # Il est persistant et survit même si les deux conteneurs sont supprimés.
+  caddy_logs:
+</code></pre>
+<p><em>Notes importantes :</em></p>
+<ul>
+<li>
+<p><strong><code>read_only: true</code> et <code>:ro</code></strong> : Caddy n'a pas le droit de modifier son propre code ni les fichiers du site web (<code>./site:/srv/site:ro,Z</code>). Même si une faille était trouvée, un attaquant ne pourrait pas y déposer de virus ou modifier la page d'accueil.</p>
+</li>
+<li>
+<p><strong><code>no-new-privileges:true</code></strong> : bloque toute tentative d'élévation de privilèges à l'intérieur du conteneur.</p>
+</li>
+</ul>
+<h4 id="i24-configurer-lacquisition-des-logs-crowdsec-et-le-site-de-test">I.2.4 Configurer l'acquisition des logs CrowdSec et le site de test</h4>
+<ol>
+<li><strong>Indiquez à CrowdSec de lire les logs de Caddy</strong> en créant <code>~/stacks/web/crowdsec_config/acquis.d/caddy.yaml</code> :</li>
+</ol>
+<pre><code class="language-yaml">filenames:
+  - /var/log/caddy/*.log
+labels:
+  type: caddy
+</code></pre>
+<ol>
+<li><strong>Créez une page d'accueil minimale</strong> dans <code>~/stacks/web/site/index.html</code> pour tester le serveur :</li>
+</ol>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;MiniIA&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;&lt;h1&gt;Serveur Web opérationnel&lt;/h1&gt;&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h4 id="i25-demarrer-la-bulle-et-generer-la-cle-api-crowdsec">I.2.5 Démarrer la bulle et générer la clé API CrowdSec</h4>
+<p>Caddy a besoin de la clé <code>CROWDSEC_API_KEY</code> dans <code>.env</code> pour démarrer : lancez donc <strong>CrowdSec en premier</strong> pour générer cette clé.</p>
+<pre><code class="language-shell">cd ~/stacks/web
+
+# 1. Démarrer CrowdSec seul pour initialiser l'API
+podman-compose up -d crowdsec
+
+# 2. Générer la clé API pour le bouncer Caddy
+podman exec crowdsec cscli bouncers add caddy-bouncer
+</code></pre>
+<p>Copiez la clé affichée dans <code>~/stacks/web/.env</code> :</p>
+<pre><code class="language-shell">CROWDSEC_API_KEY=coller_la_cle_generee_ici
+</code></pre>
+<p>Puis démarrez l'ensemble de la bulle :</p>
+<pre><code class="language-shell">podman-compose up -d
+</code></pre>
+<p><em>Vérification :</em> saisissez <code>podman ps</code> — les deux conteneurs (<code>caddy</code> et <code>crowdsec</code>) doivent afficher le statut <code>Up</code>. Puis lancez <code>podman exec -it crowdsec cscli collections list</code> pour vérifier que la collection <code>crowdsecurity/caddy</code> est bien chargée.</p>
+<h3 id="i3-etape-3-le-pare-feu-fedora-firewalld">I.3 Étape 3 : Le pare-feu Fedora (<code>firewalld</code>)</h3>
+<p>Ouvrez les ports HTTP (<code>80/tcp</code>) et HTTPS (<code>443/tcp</code> et <code>443/udp</code> pour HTTP/3) dans le pare-feu Fedora depuis le compte administrateur (<code>jack</code> avec <code>sudo</code>) :</p>
+<pre><code class="language-shell"># Ouvrir les ports 80 et 443 dans le pare-feu
+sudo firewall-cmd --permanent --add-service=http
+sudo firewall-cmd --permanent --add-service=https
+sudo firewall-cmd --permanent --add-port=443/udp
+
+# Appliquer les changements
+sudo firewall-cmd --reload
+</code></pre>
+<p><em>Vérification :</em> lancez <code>sudo firewall-cmd --list-all</code> — <code>http https</code> doit apparaître dans <code>services</code> et <code>443/udp</code> dans <code>ports</code>.</p>
+<h3 id="i4-etape-4-verifier-la-detection-et-le-blocage-crowdsec">I.4 Étape 4 : Vérifier la détection et le blocage CrowdSec</h3>
+<p>Avec cette configuration, CrowdSec <strong>détecte</strong> les attaques dans <code>/var/log/caddy/access.log</code> et le module intégré à Caddy (<code>caddy-crowdsec-bouncer</code>) <strong>bloque</strong> directement les IP malveillantes en renvoyant une erreur <code>403 Forbidden</code>.</p>
+<p><em>Vérification :</em> après avoir visité le site une ou deux fois, saisissez :</p>
+<pre><code class="language-shell">podman exec -it crowdsec cscli bouncers list
+podman exec -it crowdsec cscli metrics
+</code></pre>
+<p>Le bouncer <code>caddy-bouncer</code> doit apparaître comme actif, et des statistiques de lecture du fichier <code>/var/log/caddy/access.log</code> doivent s'afficher.</p>
+<h3 id="i5-resume-des-reflexes-a-garder">I.5 Résumé des réflexes à garder</h3>
+<ol>
+<li><strong>Ne redirigez jamais le port 22 (SSH) sur la box Internet.</strong> Utilisez uniquement les ports 80 et 443 si le site doit être public.</li>
+<li><strong>Pour mettre à jour les conteneurs</strong> (toutes les semaines ou tous les mois) :
+    <code>shell
+    cd ~/stacks/web
+    podman-compose pull crowdsec
+    podman build --no-cache -t localhost/caddy-crowdsec:latest -f Containerfile .
+    podman-compose up -d --force-recreate</code></li>
+<li><strong>Pour vérifier les logs en cas de souci</strong> : <code>podman logs caddy</code> ou <code>podman logs crowdsec</code>.</li>
+</ol>
+<hr />
+<h2 id="ii-configuration-de-la-livebox-et-du-serveur">II. Configuration de la Livebox et du serveur</h2>
+<p>Pour ouvrir et rediriger uniquement les ports <strong>80</strong> et <strong>443</strong> vers <strong><code>miniia</code></strong> (<code>192.168.1.46</code>), il faut intervenir à deux endroits : <strong>sur la Livebox</strong> (pour que le trafic venu d'Internet arrive jusqu'à <code>miniia</code>) et <strong>sur Fedora</strong> (<code>firewalld</code>, pour que le serveur accepte ce trafic).</p>
+<h3 id="ii1-fixer-lip-locale-de-miniia-et-rediriger-les-ports-80443-sur-la-livebox">II.1 Fixer l'IP locale de <code>miniia</code> et rediriger les ports 80/443 sur la Livebox</h3>
+<ol>
+<li>
+<p><strong>Connectez-vous à l'interface d'administration de la Livebox</strong> : ouvrez un navigateur sur le réseau local et allez sur <a href="http://192.168.1.1">http://192.168.1.1</a>. Utilisez le mot de passe administrateur (souvent indiqué sur l'étiquette au dos ou sous la Livebox s'il n'a pas été modifié). <em>Vérification :</em> le tableau de bord de la Livebox s'affiche.</p>
+</li>
+<li>
+<p><strong>Fixez l'adresse IP <code>192.168.1.46</code> (bail DHCP statique)</strong> <em>(Indispensable pour que la Livebox ne donne pas une autre IP à <code>miniia</code> après une coupure de courant).</em></p>
+<ul>
+<li>
+<p>Allez dans <strong>Mes équipements</strong> (ou <strong>Réseau → DHCP</strong> selon le modèle de Livebox).</p>
+</li>
+<li>
+<p>Sélectionnez <strong><code>miniia</code></strong>, activez l'option d'<strong>IP fixe / bail statique</strong> et vérifiez qu'il est bien associé à <strong><code>192.168.1.46</code></strong>, puis enregistrez.</p>
+</li>
+<li>
+<p><em>Vérification :</em> <code>miniia</code> apparaît avec la mention IP statique / fixe dans la liste DHCP.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Créez les règles de redirection (NAT/PAT)</strong></p>
+<ul>
+<li>
+<p>Allez dans <strong>Réseau → NAT/PAT</strong> (sur certaines Livebox récentes : <strong>Paramètres avancés → NAT/PAT</strong>).</p>
+</li>
+<li>
+<p>Créez une première règle pour <strong>HTTP</strong> :</p>
+<ul>
+<li>
+<p><strong>Application / Service :</strong> HTTP (ou <code>caddy-http</code>)</p>
+</li>
+<li>
+<p><strong>Port interne :</strong> <code>80</code></p>
+</li>
+<li>
+<p><strong>Port externe :</strong> <code>80</code></p>
+</li>
+<li>
+<p><strong>Protocole :</strong> <code>TCP</code></p>
+</li>
+<li>
+<p><strong>Équipement / IP de destination :</strong> <code>miniia</code> (<code>192.168.1.46</code>)</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Créez une seconde règle pour <strong>HTTPS</strong> :</p>
+<ul>
+<li>
+<p><strong>Application / Service :</strong> HTTPS (ou <code>caddy-https</code>)</p>
+</li>
+<li>
+<p><strong>Port interne :</strong> <code>443</code></p>
+</li>
+<li>
+<p><strong>Port externe :</strong> <code>443</code></p>
+</li>
+<li>
+<p><strong>Protocole :</strong> <code>TCP</code></p>
+</li>
+<li>
+<p><strong>Équipement / IP de destination :</strong> <code>miniia</code> (<code>192.168.1.46</code>)</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Cliquez sur <strong>Ajouter / Enregistrer</strong> pour chaque règle.</p>
+</li>
+<li>
+<p><em>Vérification :</em> le tableau NAT/PAT affiche bien ces <strong>deux seules lignes</strong> pointant vers <code>miniia</code> (<code>192.168.1.46</code>), et aucun autre port (<code>22</code>, <code>9090</code>, <code>3000</code>, <code>8731</code>) n'y figure.</p>
+</li>
+</ul>
+</li>
+</ol>
+<h3 id="ii2-verifier-firewalld-et-les-ports-privilegies-sur-fedora">II.2 Vérifier <code>firewalld</code> et les ports privilégiés sur Fedora</h3>
+<p>Si les étapes <strong>I.1</strong> et <strong>I.3</strong> ont déjà été appliquées, vérifiez simplement depuis <code>jack</code> que le pare-feu et le paramètre système sont bien actifs :</p>
+<pre><code class="language-shell">sudo firewall-cmd --list-services
+sysctl net.ipv4.ip_unprivileged_port_start
+</code></pre>
+<p>La sortie doit afficher <strong><code>http</code></strong> et <strong><code>https</code></strong> dans la liste des services autorisés, et <strong><code>net.ipv4.ip_unprivileged_port_start = 80</code></strong>.</p>
+<h3 id="ii3-tester-que-la-redirection-fonctionne-une-fois-caddy-demarre">II.3 Tester que la redirection fonctionne (une fois Caddy démarré)</h3>
+<p>Depuis un <strong>Pixel 8 en 4G/5G</strong> (Wi-Fi désactivé et Tailscale coupé), ouvrez <a href="https://mondomaine.fr">https://mondomaine.fr</a> (en remplaçant par le vrai nom de domaine) dans le navigateur : si la page répond avec un certificat HTTPS valide, c'est que la chaîne <strong>Livebox → <code>firewalld</code> → Caddy</strong> fonctionne correctement.</p>
+<h3 id="ii4-explications-detaillees">II.4 Explications détaillées</h3>
+<p>Pour visualiser l'architecture mise en place sur <code>miniia</code>, la meilleure analogie est celle d'un <strong>immeuble de bureaux avec un accueil et un service de sécurité</strong>.</p>
+<h4 id="ii41-le-schema-global">II.4.1 Le schéma global</h4>
+<pre><code>Internet / Wi-Fi local
+         │
+         ▼  (Ports 80 et 443)
+┌────────────────────────────────────────────────────────┐
+│  Serveur Fedora (miniia - 192.168.1.46)                │
+│                                                        │
+│  ┌────────────────── Réseau privé : web_net ────────┐  │
+│  │                                                  │  │
+│  │   ┌───────────────────────┐   1. Écrit les logs  │  │
+│  │   │        CADDY          │ ──────────────────┐  │  │
+│  │   │  (L'agent d'accueil)  │                   ▼  │  │
+│  │   │  + module &quot;Bouncer&quot;   │             [caddy_logs]
+│  │   └───────────────────────┘             (volume) │  │
+│  │      ▲     │      ▲                           │  │  │
+│  │      │     │      │ 3. Vérifie qui est banni  │  │  │
+│  │      │     │      └─────────────────┐   2. Lit les  │
+│  │      │     │ (Sert index.html)      │      logs  │  │
+│  │      │     ▼                        ▼         ▼  │  │
+│  │      │  [./site]           ┌──────────────────┐  │  │
+│  │      │  (les pages)        │    CROWDSEC      │  │  │
+│  │      │                     │  (Le cerveau /   │  │  │
+│  │      │                     │   détective)     │  │  │
+│  │      │                     └──────────────────┘  │  │
+│  └──────┼───────────────────────────────────────────┘  │
+└─────────┼──────────────────────────────────────────────┘
+          │
+          ▼
+   Navigateur du visiteur (200 OK ou 403 Bloqué)
+</code></pre>
+<h4 id="ii42-les-briques-podman-images-conteneurs-reseaux-volumes">II.4.2 Les briques Podman (images, conteneurs, réseaux, volumes)</h4>
+<ul>
+<li>
+<p><strong>L'image</strong> est la <em>recette</em> (ou le modèle figé). On a dû créer une image locale <code>localhost/caddy-crowdsec:latest</code> avec un <code>Containerfile</code> parce que l'image officielle de Caddy (<code>caddy:2-alpine</code>) ne contient pas le module nécessaire pour parler à CrowdSec.</p>
+</li>
+<li>
+<p><strong>Le conteneur</strong> est le <em>programme en cours d'exécution</em> créé à partir de cette image. Il est isolé et jetable : si on le supprime pour le mettre à jour, tout ce qu'il a créé à l'intérieur disparaît.</p>
+</li>
+<li>
+<p><strong>Le réseau virtuel (<code>web_net</code>)</strong> est une <em>ligne téléphonique interne</em>. Seuls <code>caddy</code> et <code>crowdsec</code> y sont branchés : <code>caddy</code> peut appeler <code>http://crowdsec:8080</code> sans que CrowdSec soit exposé sur le réseau Wi-Fi ou sur Internet.</p>
+</li>
+<li>
+<p><strong>Les volumes (<code>./site</code>, <code>./caddy_data</code>, <code>caddy_logs</code>, etc.)</strong> sont des <em>tiroirs persistants</em> posés sur le disque dur de <code>miniia</code>. C'est ce qui survit quand on détruit ou met à jour un conteneur.</p>
+</li>
+</ul>
+<h4 id="ii43-le-role-de-chaque-acteur">II.4.3 Le rôle de chaque acteur</h4>
+<ul>
+<li>
+<p><strong>Caddy (le concierge / serveur web)</strong> C'est la <strong>seule</strong> porte d'entrée ouverte sur les ports <code>80</code> (HTTP) et <code>443</code> (HTTPS).</p>
+<ul>
+<li>
+<p>Il reçoit les visiteurs.</p>
+</li>
+<li>
+<p>Il gère automatiquement les certificats HTTPS (le cadenas vert via Let's Encrypt) dès que le domaine pointera vers <code>miniia</code>.</p>
+</li>
+<li>
+<p>Il distribue les fichiers de <code>./site</code> (l'<code>index.html</code>) — et plus tard, il pourra aussi servir de <em>reverse proxy</em> pour rediriger des sous-domaines vers les autres applications (qBittorrent, etc.).</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>CrowdSec (le détective de sécurité)</strong> Il ne bloque personne directement et ne reçoit aucun visiteur. Son seul travail est <strong>d'analyser</strong>.</p>
+<ul>
+<li>
+<p>Il lit les journaux d'activité de Caddy pour repérer les comportements suspects (scans de failles, tentatives répétées).</p>
+</li>
+<li>
+<p>Il croise ça avec la liste noire communautaire (les IP déjà repérées comme malveillantes ailleurs dans le monde).</p>
+</li>
+<li>
+<p>Il tient à jour une liste de décisions : <em>« l'IP X est bannie pendant 4 heures »</em>.</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Le Bouncer (<code>caddy-cs-bouncer</code>, le vigile intégré à Caddy)</strong> C'est le module compilé dans l'image Caddy.</p>
+<ul>
+<li>
+<p>Il se connecte à CrowdSec grâce à la clé API (<code>CROWDSEC_API_KEY</code> stockée dans <code>.env</code>).</p>
+</li>
+<li>
+<p>Il joue le rôle de <strong>bras armé</strong> : c'est lui qui applique concrètement les décisions de CrowdSec en fermant la porte aux IP bannies.</p>
+</li>
+</ul>
+</li>
+</ul>
+<h4 id="ii44-ce-qui-se-passe-concretement-quand-un-visiteur-arrive">II.4.4 Ce qui se passe concrètement quand un visiteur arrive</h4>
+<ol>
+<li>
+<p><strong>Enregistrement :</strong> un visiteur ouvre une page. Caddy écrit une ligne JSON (qui, quand, quelle page, quel code HTTP) dans le volume partagé <strong><code>caddy_logs</code></strong> (<code>/var/log/caddy/access.log</code>).</p>
+</li>
+<li>
+<p><strong>Analyse :</strong> CrowdSec lit ce même volume <strong><code>caddy_logs</code></strong> en lecture seule (<code>:ro</code>). S'il détecte une attaque, il ajoute l'IP du visiteur dans sa base de données (<code>./crowdsec_db</code>) comme « bannie ».</p>
+</li>
+<li>
+<p><strong>Synchronisation :</strong> toutes les 15 secondes (<code>ticker_interval 15s</code>), le bouncer dans Caddy interroge CrowdSec via le réseau interne <code>web_net</code> pour récupérer la liste des IP bannies.</p>
+</li>
+<li>
+<p><strong>Décision :</strong></p>
+<ul>
+<li>
+<p>Si l'IP est <strong>propre</strong> → Caddy laisse passer et renvoie l'<code>index.html</code> (<code>200 OK</code>).</p>
+</li>
+<li>
+<p>Si l'IP est <strong>sur la liste</strong> → le bouncer coupe court et renvoie immédiatement une erreur <strong><code>403 Forbidden</code></strong> (sans même servir la page).</p>
+</li>
+</ul>
+</li>
+</ol>
+<h4 id="ii45-pourquoi-on-a-du-faire-toutes-ces-manipulations">II.4.5 Pourquoi on a dû faire toutes ces manipulations ?</h4>
+<p>Chaque étape corrigée correspondait à un maillon de cette chaîne :</p>
+<ul>
+<li>
+<p><strong>Conflit de port <code>8080</code></strong> : qBittorrent utilisait déjà ce port, donc on a basculé Caddy sur <code>80</code>/<code>443</code>.</p>
+</li>
+<li>
+<p><strong>Image <code>caddy:2-alpine</code> vs <code>localhost/caddy-crowdsec:latest</code></strong> : l'image officielle ne contenait pas le vigile (<em>bouncer</em>), d'où l'erreur <code>unrecognized global option: crowdsec</code>.</p>
+</li>
+<li>
+<p><strong><code>build:</code> déplacé sous <code>caddy:</code></strong> : le <code>Containerfile</code> devait construire Caddy avec le bouncer, pas écraser CrowdSec.</p>
+</li>
+<li>
+<p><strong>Clé API <code>.env</code></strong> : c'est le badge d'accès qui prouve à CrowdSec que la demande de la liste des bannis vient bien de Caddy.</p>
+</li>
+<li>
+<p><strong>Erreurs <code>acme_client</code> (Let's Encrypt)</strong> : tant que <code>miniia</code> est sur le Wi-Fi et que la Livebox ne renvoie pas encore les ports <code>80</code>/<code>443</code> vers <code>192.168.1.46</code>, Caddy ne peut pas prouver à Let's Encrypt qu'il est bien propriétaire de <code>mondomaine.fr</code>.</p>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

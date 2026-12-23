@@ -1,0 +1,1408 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://Pommovore.github.io/minia/Installation/P8%20serveur%20Git/">
+      
+      
+        <link rel="prev" href="../P7%20Serveur%20Torrent/">
+      
+      
+        <link rel="next" href="../P9%20Hermes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>P8 Serveur Git - minia — Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#i-presentation-et-choix-technique" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="minia — Documentation" class="md-header__button md-logo" aria-label="minia — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            minia — Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              P8 Serveur Git
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Pommovore/minia" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Pommovore/minia
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="minia — Documentation" class="md-nav__button md-logo" aria-label="minia — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    minia — Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Pommovore/minia" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Pommovore/minia
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Études fonctionnelles
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Études fonctionnelles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Etudes%20fonctionnelles/Serveur%20IA%20%26%20WEB%20%26%20Torrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serveur IA, WEB & Torrent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P1%20R%C3%A9glages%20BIOS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 Réglages BIOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P2%20Halogen-flash-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 Halogen-flash-server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P3%20Open%20WebUI%20-%20chat%20conversationnel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 Open WebUI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P4%20n8n%20%20et%20%20Home%20Assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P4 n8n et Home Assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P5%20serveur%20WEB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P5 Serveur WEB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P6%20VPN%20Tailscale%20vs%20WireGuard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P6 VPN Tailscale vs WireGuard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P7%20Serveur%20Torrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P7 Serveur Torrent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P8 Serveur Git
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P8 Serveur Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i-presentation-et-choix-technique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Présentation et choix technique
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II. Installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ii1-ouvrir-les-ports-3001-et-2222-dans-firewalld-en-tant-que-jack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.1 Ouvrir les ports 3001 et 2222 dans firewalld (en tant que jack)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii2-preparer-le-dossier-de-la-stack-en-tant-que-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.2 Préparer le dossier de la stack (en tant que apps)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii3-creer-le-fichier-stacksgitcomposeyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.3 Créer le fichier ~/stacks/git/compose.yml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii4-demarrer-forgejo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.4 Démarrer Forgejo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii5-configuration-initiale-dans-le-navigateur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.5 Configuration initiale dans le navigateur
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-utilisation-et-maintenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III. Utilisation et maintenance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="III. Utilisation et maintenance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#iii1-cloner-et-pousser-un-depot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III.1 Cloner et pousser un dépôt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iii2-mise-a-jour-et-sauvegarde" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III.2 Mise à jour et sauvegarde
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iv-optionnel-exposer-forgejo-en-https-via-caddy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV. Optionnel : Exposer Forgejo en HTTPS via Caddy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v-optionnel-synchronisation-periodique-avec-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V. Optionnel : Synchronisation périodique avec GitHub
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="V. Optionnel : Synchronisation périodique avec GitHub">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v1-github-forgejo-miroir-entrant-sauvegarde-locale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V.1 GitHub → Forgejo (Miroir entrant / sauvegarde locale)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v2-forgejo-github-miroir-sortant-push-mirror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V.2 Forgejo → GitHub (Miroir sortant / Push Mirror)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P9%20Hermes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P9 Hermes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maintenance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Maintenance/P0%20Check%20de%20l%27%C3%A9tat%20du%20serveur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 Check de l'état du serveur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Maintenance/P1%20Maintenir%20Fedora/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 Maintenir Fedora
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Maintenance/P2%20Firewall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 Firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i-presentation-et-choix-technique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Présentation et choix technique
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II. Installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ii1-ouvrir-les-ports-3001-et-2222-dans-firewalld-en-tant-que-jack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.1 Ouvrir les ports 3001 et 2222 dans firewalld (en tant que jack)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii2-preparer-le-dossier-de-la-stack-en-tant-que-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.2 Préparer le dossier de la stack (en tant que apps)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii3-creer-le-fichier-stacksgitcomposeyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.3 Créer le fichier ~/stacks/git/compose.yml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii4-demarrer-forgejo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.4 Démarrer Forgejo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii5-configuration-initiale-dans-le-navigateur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.5 Configuration initiale dans le navigateur
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-utilisation-et-maintenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III. Utilisation et maintenance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="III. Utilisation et maintenance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#iii1-cloner-et-pousser-un-depot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III.1 Cloner et pousser un dépôt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iii2-mise-a-jour-et-sauvegarde" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III.2 Mise à jour et sauvegarde
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iv-optionnel-exposer-forgejo-en-https-via-caddy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV. Optionnel : Exposer Forgejo en HTTPS via Caddy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v-optionnel-synchronisation-periodique-avec-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V. Optionnel : Synchronisation périodique avec GitHub
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="V. Optionnel : Synchronisation périodique avec GitHub">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#v1-github-forgejo-miroir-entrant-sauvegarde-locale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V.1 GitHub → Forgejo (Miroir entrant / sauvegarde locale)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v2-forgejo-github-miroir-sortant-push-mirror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V.2 Forgejo → GitHub (Miroir sortant / Push Mirror)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>P8 Serveur Git</h1>
+
+<h2 id="i-presentation-et-choix-technique">I. Présentation et choix technique</h2>
+<p>Pour héberger un serveur Git personnel avec une interface web légère sur <strong>Fedora Server</strong> (<code>miniia</code>) avec <strong>Podman</strong> (mode <em>rootless</em> sous l'utilisateur <code>apps</code>), la solution la plus adaptée est <strong>Forgejo</strong>.</p>
+<ul>
+<li><strong>Léger et autonome :</strong> un seul conteneur, base de données <strong>SQLite</strong> intégrée (aucun serveur PostgreSQL/MySQL à maintenir) et environ 100–150 Mo de RAM.</li>
+<li><strong>Interface web complète :</strong> dépôts, historique, comparaison de branches, <em>Pull Requests</em>, <em>Issues</em>, gestion des clés SSH et jetons d'accès.</li>
+<li><strong>Ports sans conflit sur <code>miniia</code> :</strong></li>
+<li><strong><code>3001</code></strong> pour l'interface web et Git HTTP (<code>3000</code> étant déjà utilisé par Open WebUI).</li>
+<li><strong><code>2222</code></strong> pour Git via SSH (<code>22</code> étant déjà utilisé par le SSH de Fedora).</li>
+</ul>
+<hr />
+<h2 id="ii-installation">II. Installation</h2>
+<h3 id="ii1-ouvrir-les-ports-3001-et-2222-dans-firewalld-en-tant-que-jack">II.1 Ouvrir les ports <code>3001</code> et <code>2222</code> dans <code>firewalld</code> (en tant que <code>jack</code>)</h3>
+<p>Pour accéder à Forgejo depuis le réseau local (<code>madgamer2</code>), autorisez les ports <code>3001/tcp</code> et <code>2222/tcp</code> dans le pare-feu Fedora :</p>
+<pre><code class="language-shell">sudo firewall-cmd --permanent --add-port=3001/tcp
+sudo firewall-cmd --permanent --add-port=2222/tcp
+sudo firewall-cmd --reload
+</code></pre>
+<p><em>Vérification :</em> <code>sudo firewall-cmd --list-ports</code> doit afficher <code>3001/tcp</code> et <code>2222/tcp</code>.</p>
+<p><em>(Ne redirigez pas ces ports sur la Livebox : le serveur Git reste privé sur le LAN / VPN.)</em></p>
+<h3 id="ii2-preparer-le-dossier-de-la-stack-en-tant-que-apps">II.2 Préparer le dossier de la stack (en tant que <code>apps</code>)</h3>
+<p><em>(Prérequis : <code>podman-compose</code> installé et <code>sudo loginctl enable-linger apps</code> activé.)</em></p>
+<p>Passez sur l'utilisateur <code>apps</code> et créez le dossier dédié :</p>
+<pre><code class="language-shell">sudo -iu apps
+mkdir -p ~/stacks/git/data
+cd ~/stacks/git
+</code></pre>
+<p><em>Vérification :</em> <code>pwd</code> affiche <code>/home/apps/stacks/git</code>.</p>
+<h3 id="ii3-creer-le-fichier-stacksgitcomposeyml">II.3 Créer le fichier <code>~/stacks/git/compose.yml</code></h3>
+<pre><code class="language-shell">cat &lt;&lt;'EOF' &gt; ~/stacks/git/compose.yml
+services:
+  forgejo:
+    image: codeberg.org/forgejo/forgejo:10
+    container_name: forgejo
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+      - TZ=Europe/Paris
+    ports:
+      - &quot;3001:3000&quot;   # Interface web &amp; Git HTTP
+      - &quot;2222:22&quot;     # Git SSH
+    volumes:
+      - ./data:/data:Z
+    restart: unless-stopped
+EOF
+</code></pre>
+<p><em>Points clés :</em>
+- <code>./data:/data:Z</code> : stocke les dépôts Git, la base SQLite et la configuration (<code>app.ini</code>) de façon persistante, avec le label SELinux <code>:Z</code> indispensable sur Fedora.
+- <code>USER_UID=1000</code> / <code>USER_GID=1000</code> : correspond à l'utilisateur interne <code>git</code> dans le conteneur (mappé proprement sur <code>apps</code> par Podman <em>rootless</em>).</p>
+<h3 id="ii4-demarrer-forgejo">II.4 Démarrer Forgejo</h3>
+<p>Toujours dans <code>~/stacks/git</code> (en tant que <code>apps</code>) :</p>
+<pre><code class="language-shell">cd ~/stacks/git
+podman-compose up -d
+</code></pre>
+<p>Suivez les logs au premier démarrage :</p>
+<pre><code class="language-shell">podman logs -f forgejo
+</code></pre>
+<p><em>Vérification :</em> <code>podman ps</code> affiche <code>forgejo</code> avec le statut <code>Up</code>. Appuyez sur <code>Ctrl + C</code> pour quitter les logs.</p>
+<h3 id="ii5-configuration-initiale-dans-le-navigateur">II.5 Configuration initiale dans le navigateur</h3>
+<ol>
+<li>Ouvrez <a href="http://192.168.1.46:3001">http://192.168.1.46:3001</a> depuis <code>madgamer2</code>.</li>
+<li>Sur la page d'installation, vérifiez les champs suivants :</li>
+<li><strong>Type de base de données :</strong> <code>SQLite3</code> (déjà sélectionné par défaut).</li>
+<li><strong>Domaine du serveur :</strong> <code>192.168.1.46</code></li>
+<li><strong>Port d'écoute SSH :</strong> <code>2222</code></li>
+<li><strong>Port d'écoute HTTP :</strong> <code>3000</code> <em>(port interne du conteneur, ne pas changer)</em></li>
+<li><strong>URL de base de Forgejo :</strong> <code>http://192.168.1.46:3001/</code></li>
+<li>Dépliez <strong>Paramètres du compte administrateur</strong> tout en bas pour créer votre compte admin immédiatement (recommandé).</li>
+<li>Cliquez sur <strong>Installer Forgejo</strong>.</li>
+</ol>
+<p><em>(Conseil sécurité : dans <strong>Administration du site → Configuration</strong> ou via <code>~/stacks/git/data/gitea/conf/app.ini</code>, passez <code>DISABLE_REGISTRATION = true</code> si vous êtes le seul utilisateur.)</em></p>
+<hr />
+<h2 id="iii-utilisation-et-maintenance">III. Utilisation et maintenance</h2>
+<h3 id="iii1-cloner-et-pousser-un-depot">III.1 Cloner et pousser un dépôt</h3>
+<ul>
+<li><strong>En HTTP :</strong>
+  <code>shell
+  git clone http://192.168.1.46:3001/&lt;utilisateur&gt;/&lt;depot&gt;.git</code></li>
+<li><strong>En SSH</strong> (après avoir ajouté votre clé publique dans <strong>Paramètres → Clés SSH / GPG</strong>) :
+  <code>shell
+  git clone ssh://git@192.168.1.46:2222/&lt;utilisateur&gt;/&lt;depot&gt;.git</code></li>
+</ul>
+<h3 id="iii2-mise-a-jour-et-sauvegarde">III.2 Mise à jour et sauvegarde</h3>
+<ul>
+<li><strong>Mettre à jour Forgejo :</strong>
+  <code>shell
+  cd ~/stacks/git
+  podman-compose pull
+  podman-compose up -d</code></li>
+<li><strong>Sauvegarder :</strong> tout l'état du serveur (dépôts, base SQLite, configuration) se trouve dans <code>~/stacks/git/data</code>.</li>
+</ul>
+<hr />
+<h2 id="iv-optionnel-exposer-forgejo-en-https-via-caddy">IV. Optionnel : Exposer Forgejo en HTTPS via Caddy</h2>
+<p>Si vous souhaitez accéder à Forgejo via un sous-domaine (ex. <code>git.mondomaine.fr</code>) derrière <strong>Caddy</strong> (voir <a href="../P5%20serveur%20WEB/">P5 serveur WEB</a>) :</p>
+<ol>
+<li>Ajoutez un bloc dans <code>~/stacks/web/Caddyfile</code> :
+   <code>caddyfile
+   git.mondomaine.fr {
+       route {
+           crowdsec
+           reverse_proxy 192.168.1.46:3001
+       }
+   }</code></li>
+<li>Rechargez Caddy :
+   <code>shell
+   podman exec caddy caddy reload --config /etc/caddy/Caddyfile</code></li>
+<li>Mettez à jour <code>ROOT_URL = https://git.mondomaine.fr/</code> dans <code>~/stacks/git/data/gitea/conf/app.ini</code>, puis redémarrez Forgejo (<code>cd ~/stacks/git &amp;&amp; podman-compose restart</code>).</li>
+</ol>
+<hr />
+<h2 id="v-optionnel-synchronisation-periodique-avec-github">V. Optionnel : Synchronisation périodique avec GitHub</h2>
+<p>Forgejo intègre nativement la gestion des miroirs dans les deux sens, sans avoir besoin d'écrire de script <code>cron</code> externe.</p>
+<h3 id="v1-github-forgejo-miroir-entrant-sauvegarde-locale">V.1 GitHub → Forgejo (Miroir entrant / sauvegarde locale)</h3>
+<p>Utile pour conserver automatiquement une copie à jour de vos dépôts GitHub sur <code>miniia</code> :</p>
+<ol>
+<li>Dans Forgejo, cliquez sur <strong>+</strong> (en haut à droite) → <strong>Nouvelle migration</strong> → <strong>GitHub</strong>.</li>
+<li>Saisissez l'URL du dépôt GitHub (et un <strong>Personal Access Token</strong> GitHub si le dépôt est privé).</li>
+<li>Cochez <strong>Ce dépôt sera un miroir</strong> (<em>This repository will be a mirror</em>).</li>
+<li>Validez : Forgejo récupérera automatiquement les nouveaux commits de façon périodique (toutes les 8 heures par défaut, ajustable dans <strong>Paramètres du dépôt → Miroirs</strong> ou via <code>DEFAULT_INTERVAL</code> dans <code>app.ini</code>).</li>
+</ol>
+<h3 id="v2-forgejo-github-miroir-sortant-push-mirror">V.2 Forgejo → GitHub (Miroir sortant / <em>Push Mirror</em>)</h3>
+<p>Utile pour travailler en priorité sur votre serveur local <code>miniia</code> tout en gardant un miroir public ou sauvegardé sur GitHub :</p>
+<ol>
+<li>Créez un dépôt vide correspondant sur GitHub.</li>
+<li>Sur GitHub, générez un <strong>Personal Access Token (PAT)</strong> (<em>Fine-grained token</em> avec droit <strong>Contents: Read and write</strong> sur le dépôt concerné).</li>
+<li>Dans votre dépôt Forgejo, allez dans <strong>Paramètres → Miroirs → Ajouter un miroir push</strong> (<em>Push Mirror</em>).</li>
+<li>Renseignez :</li>
+<li><strong>URL du dépôt distant Git :</strong> <code>https://github.com/&lt;utilisateur&gt;/&lt;depot&gt;.git</code></li>
+<li><strong>Nom d'utilisateur :</strong> votre identifiant GitHub</li>
+<li><strong>Mot de passe / Jeton :</strong> le PAT généré sur GitHub</li>
+<li><strong>Intervalle de synchronisation :</strong> ex. <code>8h</code> ou <code>24h</code> (et cochez <strong>Synchroniser lors du push</strong> si vous voulez aussi une mise à jour immédiate après chaque <code>git push</code>).</li>
+<li>Cliquez sur <strong>Ajouter un miroir push</strong> (un bouton <strong>Synchroniser maintenant</strong> permet de tester immédiatement).</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

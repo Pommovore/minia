@@ -1,0 +1,1539 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://Pommovore.github.io/minia/Installation/P3%20Open%20WebUI%20-%20chat%20conversationnel/">
+      
+      
+        <link rel="prev" href="../P2%20Halogen-flash-server/">
+      
+      
+        <link rel="next" href="../P4%20n8n%20%20et%20%20Home%20Assistant/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>P3 Open WebUI - minia — Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#i-presentation-et-recherche-web" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="minia — Documentation" class="md-header__button md-logo" aria-label="minia — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            minia — Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              P3 Open WebUI
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Pommovore/minia" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Pommovore/minia
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="minia — Documentation" class="md-nav__button md-logo" aria-label="minia — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    minia — Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Pommovore/minia" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Pommovore/minia
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Études fonctionnelles
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Études fonctionnelles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Etudes%20fonctionnelles/Serveur%20IA%20%26%20WEB%20%26%20Torrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serveur IA, WEB & Torrent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P1%20R%C3%A9glages%20BIOS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 Réglages BIOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P2%20Halogen-flash-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 Halogen-flash-server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 Open WebUI
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 Open WebUI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i-presentation-et-recherche-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Présentation et recherche web
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="I. Présentation et recherche web">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#i1-comment-fonctionne-la-decision-automatique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.1 Comment fonctionne la décision automatique ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i2-quel-moteur-de-recherche-brancher-derriere-open-webui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2 Quel moteur de recherche brancher derrière Open WebUI ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i3-activer-la-recherche-dans-les-chats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.3 Activer la recherche dans les chats
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-installation-dopen-webui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Installation d'Open WebUI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II. Installation d&#39;Open WebUI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ii1-ouvrir-le-port-3000-dans-le-pare-feu-fedora-en-tant-que-jack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.1 Ouvrir le port 3000 dans le pare-feu Fedora (en tant que jack)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii2-creer-le-dossier-de-la-stack-open-webui-en-tant-que-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.2 Créer le dossier de la stack Open WebUI (en tant que apps)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii3-creer-le-fichier-env-et-composeyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.3 Créer le fichier .env et compose.yml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii4-verifier-que-le-reseau-ai_internal-et-halogen-flash-server-sont-actifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.4 Vérifier que le réseau ai_internal et halogen-flash-server sont actifs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii5-telecharger-et-demarrer-open-webui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.5 Télécharger et démarrer Open WebUI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii6-premier-acces-et-test-depuis-le-pc-madgamer2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.6 Premier accès et test depuis le PC (madgamer2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii7-activer-la-recherche-web-et-regler-le-niveau-de-reflexion-recommande" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.7 Activer la recherche web et régler le niveau de réflexion (recommandé)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii8-commandes-utiles-pour-debuter-avec-podman-en-tant-que-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.8 Commandes utiles pour débuter avec Podman (en tant que apps)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annexe-1-searxng" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annexe 1 : SearXNG
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Annexe 1 : SearXNG">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pourquoi-cest-interessant-dans-cette-installation-avec-open-webui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi c'est intéressant dans cette installation avec Open WebUI ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installation-de-searxng-en-tant-que-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation de SearXNG (en tant que apps)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P4%20n8n%20%20et%20%20Home%20Assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P4 n8n et Home Assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P5%20serveur%20WEB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P5 Serveur WEB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P6%20VPN%20Tailscale%20vs%20WireGuard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P6 VPN Tailscale vs WireGuard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P7%20Serveur%20Torrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P7 Serveur Torrent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P8%20serveur%20Git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P8 Serveur Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P9%20Hermes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P9 Hermes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maintenance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Maintenance/P0%20Check%20de%20l%27%C3%A9tat%20du%20serveur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 Check de l'état du serveur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Maintenance/P1%20Maintenir%20Fedora/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 Maintenir Fedora
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Maintenance/P2%20Firewall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 Firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i-presentation-et-recherche-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Présentation et recherche web
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="I. Présentation et recherche web">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#i1-comment-fonctionne-la-decision-automatique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.1 Comment fonctionne la décision automatique ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i2-quel-moteur-de-recherche-brancher-derriere-open-webui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2 Quel moteur de recherche brancher derrière Open WebUI ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i3-activer-la-recherche-dans-les-chats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.3 Activer la recherche dans les chats
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-installation-dopen-webui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Installation d'Open WebUI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II. Installation d&#39;Open WebUI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ii1-ouvrir-le-port-3000-dans-le-pare-feu-fedora-en-tant-que-jack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.1 Ouvrir le port 3000 dans le pare-feu Fedora (en tant que jack)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii2-creer-le-dossier-de-la-stack-open-webui-en-tant-que-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.2 Créer le dossier de la stack Open WebUI (en tant que apps)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii3-creer-le-fichier-env-et-composeyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.3 Créer le fichier .env et compose.yml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii4-verifier-que-le-reseau-ai_internal-et-halogen-flash-server-sont-actifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.4 Vérifier que le réseau ai_internal et halogen-flash-server sont actifs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii5-telecharger-et-demarrer-open-webui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.5 Télécharger et démarrer Open WebUI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii6-premier-acces-et-test-depuis-le-pc-madgamer2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.6 Premier accès et test depuis le PC (madgamer2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii7-activer-la-recherche-web-et-regler-le-niveau-de-reflexion-recommande" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.7 Activer la recherche web et régler le niveau de réflexion (recommandé)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii8-commandes-utiles-pour-debuter-avec-podman-en-tant-que-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.8 Commandes utiles pour débuter avec Podman (en tant que apps)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annexe-1-searxng" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annexe 1 : SearXNG
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Annexe 1 : SearXNG">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pourquoi-cest-interessant-dans-cette-installation-avec-open-webui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi c'est intéressant dans cette installation avec Open WebUI ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installation-de-searxng-en-tant-que-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation de SearXNG (en tant que apps)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>P3 Open WebUI</h1>
+
+<h2 id="i-presentation-et-recherche-web">I. Présentation et recherche web</h2>
+<p>Open WebUI est l'interface la plus complète pour discuter avec un modèle réflexif en local : elle se connecte directement à l'API OpenAI de Halogen et replie automatiquement la trace de raisonnement. Voici la procédure complète, étape par étape, pour installer <strong>Open WebUI</strong> dans Podman (mode <em>rootless</em> sous l'utilisateur <code>apps</code>) et le connecter au serveur <strong><code>halogen-flash-server</code></strong> sur le réseau interne <code>ai_internal</code>.</p>
+<p>Open WebUI gère nativement la recherche web, et grâce au mode <strong>Native (par défaut)</strong>, c'est le modèle lui-même (<code>halogen-qwen3.8-flash-next</code>) qui décide <strong>quand</strong> lancer une recherche.</p>
+<h3 id="i1-comment-fonctionne-la-decision-automatique">I.1 Comment fonctionne la décision automatique ?</h3>
+<p>Dans <strong>Admin Panel → Settings → Models → Advanced Parameters → Function Calling</strong>, Open WebUI propose deux comportements :</p>
+<ul>
+<li><strong>Native (par défaut) :</strong> Open WebUI fournit au modèle deux outils intégrés : <code>search_web</code> (qui renvoie des liens et des extraits) et <code>fetch_url</code> (qui charge une page web complète dans le contexte). Si <code>halogen-qwen3.8-flash-next</code> juge qu'il n'a pas la réponse ou que l'information est trop récente, il appelle lui-même <code>search_web</code>, lit les résultats, et peut même lire une page entière avec <code>fetch_url</code> ou relancer une seconde recherche. C'est parfaitement adapté à ce modèle, qui est très à l'aise avec les <em>tool calls</em>.</li>
+<li><strong>Legacy :</strong> Open WebUI génère systématiquement des requêtes web, charge tous les résultats et injecte les passages les plus pertinents <em>avant</em> de laisser le modèle répondre.</li>
+</ul>
+<h3 id="i2-quel-moteur-de-recherche-brancher-derriere-open-webui">I.2 Quel moteur de recherche brancher derrière Open WebUI ?</h3>
+<p>Pour que la recherche fonctionne, activez <strong>Settings → Web Search</strong> dans l'administration d'Open WebUI et choisissez un fournisseur :</p>
+<ul>
+<li><strong>DDGS (DuckDuckGo) :</strong> aucune clé API, rien à installer, idéal pour tester immédiatement.</li>
+<li><strong>SearXNG (recommandé en auto-hébergé) :</strong> un métamoteur open-source léger qu'il est possible de lancer en Podman sur le réseau <code>ai_internal</code> (<code>http://searxng:8080/search?q=&lt;query&gt;</code>). Il garde les requêtes privées et évite la dépendance à une API commerciale (voir <a href="#annexe-1--searxng">Annexe 1 : SearXNG</a>).</li>
+<li><em>Point clé de config :</em> dans le fichier <code>searxng/settings.yml</code>, pensez à ajouter <code>- json</code> sous <code>search: formats:</code> (à côté de <code>- html</code>) puis à redémarrer le conteneur, sinon les appels d'Open WebUI renvoient une erreur <code>403 Forbidden</code>.</li>
+<li><strong>APIs payantes / freemium (Tavily, Brave, Exa, etc.) :</strong> plus fiables si les moteurs publics limitent temporairement le débit de SearXNG ou DuckDuckGo.</li>
+</ul>
+<h3 id="i3-activer-la-recherche-dans-les-chats">I.3 Activer la recherche dans les chats</h3>
+<p>Une fois le moteur configuré côté administrateur :
+- Dans <strong>Settings → Models</strong> (admin), cochez <strong>Web Search</strong> dans les <em>Default Features</em> du modèle pour que chaque nouvelle conversation démarre avec la recherche active.
+- Il est également possible de l'activer/la désactiver au cas par cas dans la barre de saisie du chat.</p>
+<hr />
+<h2 id="ii-installation-dopen-webui">II. Installation d'Open WebUI</h2>
+<h3 id="ii1-ouvrir-le-port-3000-dans-le-pare-feu-fedora-en-tant-que-jack">II.1 Ouvrir le port <code>3000</code> dans le pare-feu Fedora (en tant que <code>jack</code>)</h3>
+<p>Pour pouvoir ouvrir l'interface d'Open WebUI depuis le PC principal (<code>madgamer2</code>), autorisez le port <code>3000/tcp</code> dans <code>firewalld</code>.</p>
+<ol>
+<li>Connectez-vous en SSH sur <code>miniia</code> avec <code>jack</code> (ou via le terminal Cockpit) et lancez :
+   <code>shell
+   sudo firewall-cmd --permanent --add-port=3000/tcp
+   sudo firewall-cmd --reload</code></li>
+<li><em>Vérification :</em> lancez <code>sudo firewall-cmd --list-ports</code> — <code>3000/tcp</code> doit apparaître (le port <code>8731</code> de Halogen reste uniquement interne sur <code>ai_internal</code> et <code>127.0.0.1</code>).</li>
+</ol>
+<h3 id="ii2-creer-le-dossier-de-la-stack-open-webui-en-tant-que-apps">II.2 Créer le dossier de la stack Open WebUI (en tant que <code>apps</code>)</h3>
+<p><em>(Prérequis : <code>podman-compose</code> installé et <code>sudo loginctl enable-linger apps</code> activé lors de l'installation de Halogen en P2.)</em></p>
+<p>Rangez Open WebUI dans son propre dossier <code>~/stacks/open-webui</code>, séparé de <code>~/stacks/ai</code>, afin de pouvoir le mettre à jour ou le redémarrer sans couper le serveur IA.</p>
+<ol>
+<li>Passez sur l'utilisateur <code>apps</code> :
+   <code>shell
+   sudo -iu apps</code>
+   <em>Vérification :</em> l'invite de commande commence maintenant par <code>apps@miniia:~</code>.</li>
+<li>Créez le dossier de la stack et le sous-dossier pour sauvegarder les conversations et réglages :
+   <code>shell
+   mkdir -p ~/stacks/open-webui/data
+   cd ~/stacks/open-webui</code>
+   <em>Vérification :</em> la commande <code>pwd</code> doit afficher <code>/home/apps/stacks/open-webui</code>.</li>
+</ol>
+<h3 id="ii3-creer-le-fichier-env-et-composeyml">II.3 Créer le fichier <code>.env</code> et <code>compose.yml</code></h3>
+<p>Ce fichier indique à Podman quelle image télécharger, quels dossiers partager, et comment se connecter au réseau privé <code>ai_internal</code> où tourne déjà <code>halogen-flash-server</code>.</p>
+<ol>
+<li>
+<p>Générez d'abord une clé secrète persistante dans <code>.env</code> (pour éviter d'être déconnecté à chaque mise à jour du conteneur) :
+   <code>shell
+   echo "WEBUI_SECRET_KEY=$(openssl rand -hex 32)" &gt; ~/stacks/open-webui/.env</code></p>
+</li>
+<li>
+<p>Créez le fichier <code>compose.yml</code> avec la commande suivante :
+   ```shell
+   cat &lt;&lt;'EOF' &gt; ~/stacks/open-webui/compose.yml
+   services:
+     open-webui:
+       image: ghcr.io/open-webui/open-webui:main
+       container_name: open-webui
+       ports:
+         - "3000:8080"
+       environment:
+         - OPENAI_API_BASE_URL=http://halogen-flash-server:8731/v1
+         - OPENAI_API_KEY=sk-local
+         - ENABLE_OLLAMA_API=false
+         - WEBUI_AUTH=true
+         - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY}
+       volumes:
+         - ./data:/app/backend/data:Z
+       networks:
+         - ai_internal
+       restart: unless-stopped</p>
+</li>
+</ol>
+<p>networks:
+     ai_internal:
+       external: true
+       name: ai_internal
+   EOF
+   ```</p>
+<p><em>Ce que font les lignes importantes :</em>
+   - <code>3000:8080</code> : rend le port interne <code>8080</code> d'Open WebUI accessible sur le port <code>3000</code> (via <a href="http://192.168.1.46:3000">http://192.168.1.46:3000</a> sur le LAN, <code>localhost:3000</code> en tunnel SSH, ou l'IP VPN), tout en restant filtré par <code>firewalld</code> et non exposé sur la Livebox.
+   - <code>OPENAI_API_BASE_URL=http://halogen-flash-server:8731/v1</code> : indique à Open WebUI de parler directement au conteneur IA par son nom sur le réseau privé.
+   - <code>ENABLE_OLLAMA_API=false</code> : évite qu'Open WebUI tente de joindre un serveur Ollama inexistant (<code>localhost:11434</code>) et génère des erreurs dans les logs.
+   - <code>WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY}</code> : conserve les sessions utilisateurs entre deux redémarrages ou mises à jour de l'image.
+   - <code>./data:/app/backend/data:Z</code> : conserve le compte, les chats et les réglages sur le disque (le <code>:Z</code> donne les droits SELinux à Podman).
+   - <code>external: true</code> : indique à Podman de réutiliser le réseau <code>ai_internal</code> déjà créé par la stack <code>ai</code> au lieu d'en créer un nouveau.</p>
+<ol>
+<li><em>Vérification :</em> lancez <code>ls -la ~/stacks/open-webui</code> — les fichiers <code>compose.yml</code>, <code>.env</code> et le dossier <code>data</code> doivent apparaître.</li>
+</ol>
+<h3 id="ii4-verifier-que-le-reseau-ai_internal-et-halogen-flash-server-sont-actifs">II.4 Vérifier que le réseau <code>ai_internal</code> et <code>halogen-flash-server</code> sont actifs</h3>
+<p>Avant de lancer Open WebUI, vérifiez que le conteneur IA tourne bien sur le réseau <code>ai_internal</code>.</p>
+<ol>
+<li>Lancez :
+   <code>shell
+   podman ps
+   podman network ls</code></li>
+<li><em>Vérification :</em> <code>halogen-flash-server</code> doit être listé avec le statut <code>Up</code>, et <code>ai_internal</code> doit apparaître dans la liste des réseaux.</li>
+</ol>
+<h3 id="ii5-telecharger-et-demarrer-open-webui">II.5 Télécharger et démarrer Open WebUI</h3>
+<ol>
+<li>
+<p>Toujours dans <code>~/stacks/open-webui</code> (en tant que <code>apps</code>), lancez :
+   <code>shell
+   cd ~/stacks/open-webui
+   podman-compose up -d</code>
+   <em>(Le <code>-d</code> signifie « détaché » : le conteneur tourne en arrière-plan.)</em> <em>Note :</em> le premier démarrage prend généralement quelques minutes, le temps de télécharger l'image d'Open WebUI.</p>
+</li>
+<li>
+<p>Suivez les logs pour voir quand il est prêt :
+   <code>shell
+   podman logs -f open-webui</code></p>
+</li>
+<li><em>Vérification :</em> attendez de voir la ligne <code>Scheduler worker started</code> (ou que <code>Uvicorn</code> soit prêt), puis appuyez sur <strong><code>Ctrl + C</code></strong> pour quitter l'affichage des logs (le conteneur continue de tourner). Vous pouvez confirmer qu'il répond avec <code>curl -I http://127.0.0.1:3000</code> (<code>HTTP/1.1 200 OK</code>).</li>
+</ol>
+<h3 id="ii6-premier-acces-et-test-depuis-le-pc-madgamer2">II.6 Premier accès et test depuis le PC (<code>madgamer2</code>)</h3>
+<ol>
+<li>Ouvrez un navigateur sur <code>madgamer2</code> et allez à l'adresse : <a href="http://192.168.1.46:3000">http://192.168.1.46:3000</a></li>
+<li>Créez le <strong>compte administrateur</strong> (le tout premier compte créé sur Open WebUI devient automatiquement administrateur).</li>
+<li>Une fois dans l'interface de chat, cliquez sur le sélecteur de modèle en haut à gauche et sélectionnez <strong><code>halogen-qwen3.8-flash-next</code></strong>.</li>
+<li><em>Vérification :</em> envoyez un message simple comme « bonjour » — le modèle doit répondre en quelques secondes.</li>
+</ol>
+<h3 id="ii7-activer-la-recherche-web-et-regler-le-niveau-de-reflexion-recommande">II.7 Activer la recherche web et régler le niveau de réflexion (recommandé)</h3>
+<ol>
+<li><strong>Activez la recherche web (DuckDuckGo, sans clé API) :</strong></li>
+<li>Cliquez sur l'icône de profil en bas à gauche → <strong>Admin Panel</strong> → <strong>Settings</strong> → <strong>Web Search</strong>.</li>
+<li>Activez <strong>Enable Web Search</strong>, choisissez <strong><code>duckduckgo</code></strong> (ou <code>ddgs</code>) dans <strong>Web Search Engine</strong>, puis cliquez sur <strong>Save</strong>.</li>
+<li><em>(Pour utiliser SearXNG à la place, voir l'<a href="#annexe-1--searxng">Annexe 1</a>.)</em></li>
+<li>
+<p><em>Vérification :</em> dans un nouveau chat, une icône de recherche web (globe) apparaît ou peut être activée dans la barre de saisie.</p>
+</li>
+<li>
+<p><strong>Allégez le temps de réflexion au quotidien :</strong></p>
+</li>
+<li>Par défaut, Halogen utilise <code>reasoning_effort: "xhigh"</code>. Dans <strong>Admin Panel</strong> → <strong>Settings</strong> → <strong>Models</strong>, sélectionnez <code>halogen-qwen3.8-flash-next</code> et, dans les paramètres avancés (<code>Advanced Parameters</code>), réglez le raisonnement sur <code>medium</code> ou <code>low</code> si les réponses semblent trop longues sur des questions simples.</li>
+</ol>
+<h3 id="ii8-commandes-utiles-pour-debuter-avec-podman-en-tant-que-apps">II.8 Commandes utiles pour débuter avec Podman (en tant que <code>apps</code>)</h3>
+<ul>
+<li><strong>Voir si le conteneur tourne :</strong> <code>podman ps</code></li>
+<li><strong>Voir les derniers logs en cas de souci :</strong> <code>podman logs --tail 50 open-webui</code></li>
+<li><strong>Redémarrer Open WebUI :</strong> <code>cd ~/stacks/open-webui &amp;&amp; podman-compose restart</code></li>
+<li><strong>Mettre à jour Open WebUI plus tard :</strong>
+  <code>shell
+  cd ~/stacks/open-webui
+  podman-compose pull
+  podman-compose up -d</code></li>
+</ul>
+<hr />
+<h2 id="annexe-1-searxng">Annexe 1 : SearXNG</h2>
+<p><strong>SearXNG</strong> est un <strong>métamoteur de recherche open-source et auto-hébergeable</strong>, axé sur le respect de la vie privée.</p>
+<p>En termes simples, au lieu d'envoyer directement les recherches à Google, DuckDuckGo ou Brave, elles sont envoyées à <strong>un propre conteneur SearXNG</strong>. C'est lui qui interroge plusieurs moteurs de recherche en arrière-plan, regroupe et dédoublonne les résultats, puis les renvoie — sans transmettre l'historique, les cookies ni l'adresse IP personnelle aux moteurs (ils ne voient que la requête anonyme venant du serveur).</p>
+<h3 id="pourquoi-cest-interessant-dans-cette-installation-avec-open-webui">Pourquoi c'est intéressant dans cette installation avec Open WebUI ?</h3>
+<ul>
+<li><strong>Vie privée :</strong> les requêtes (et celles déclenchées automatiquement par <code>halogen-qwen3.8-flash-next</code>) ne sont pas liées à un compte ni à un profil publicitaire.</li>
+<li><strong>Résultats plus complets et plus fiables :</strong> comme il agrège plusieurs sources (Google, Bing, DuckDuckGo, Wikipedia, GitHub, StackOverflow, etc.), si un moteur limite temporairement le débit ou ne trouve rien, les autres prennent le relais.</li>
+<li><strong>Gratuit et sans clé API :</strong> contrairement à des services comme Tavily, Brave Search API ou Serper, il n'y a pas de quota mensuel ni de clé d'API payante à gérer.</li>
+<li><strong>Très léger :</strong> c'est un petit conteneur Python qui consomme très peu de RAM et qui se branche facilement sur le réseau privé <code>ai_internal</code> pour servir uniquement Open WebUI.</li>
+<li><strong>Format JSON natif pour l'IA :</strong> une fois le format <code>json</code> activé dans sa configuration, Open WebUI l'interroge directement en local via <code>http://searxng:8080/search?q=&lt;query&gt;&amp;format=json</code>.</li>
+</ul>
+<h3 id="installation-de-searxng-en-tant-que-apps">Installation de SearXNG (en tant que <code>apps</code>)</h3>
+<p>Aucun port n'est exposé sur le réseau local : seul Open WebUI y accède via le réseau interne <code>ai_internal</code>.</p>
+<ol>
+<li><strong>Créer le dossier et le <code>compose.yml</code> :</strong>
+   ```shell
+   mkdir -p ~/stacks/searxng/config
+   cd ~/stacks/searxng</li>
+</ol>
+<p>cat &lt;&lt;'EOF' &gt; ~/stacks/searxng/compose.yml
+   services:
+     searxng:
+       image: docker.io/searxng/searxng:latest
+       container_name: searxng
+       environment:
+         - SEARXNG_BASE_URL=http://searxng:8080/
+       volumes:
+         - ./config:/etc/searxng:Z
+       networks:
+         - ai_internal
+       restart: unless-stopped</p>
+<p>networks:
+     ai_internal:
+       external: true
+       name: ai_internal
+   EOF
+   ```</p>
+<ol>
+<li>
+<p><strong>Démarrer une première fois pour générer <code>settings.yml</code> :</strong>
+   <code>shell
+   podman-compose up -d</code></p>
+</li>
+<li>
+<p><strong>Activer le format JSON dans <code>~/stacks/searxng/config/settings.yml</code> :</strong>
+   Éditez <code>~/stacks/searxng/config/settings.yml</code> et ajoutez <code>- json</code> sous <code>search: formats:</code> :
+   ```yaml
+   search:
+     formats:</p>
+<ul>
+<li>html</li>
+<li>json
+   <code>Puis redémarrez le conteneur :</code>shell
+   podman-compose restart
+   ```</li>
+</ul>
+</li>
+<li>
+<p><strong>Brancher SearXNG dans Open WebUI :</strong>
+   Dans <strong>Admin Panel</strong> → <strong>Settings</strong> → <strong>Web Search</strong> :</p>
+</li>
+<li><strong>Enable Web Search</strong> : activé</li>
+<li><strong>Web Search Engine</strong> : <code>searxng</code></li>
+<li><strong>Searxng Query URL</strong> : <code>http://searxng:8080/search?q=&lt;query&gt;</code></li>
+<li>Cliquez sur <strong>Save</strong>.</li>
+</ol>
+<p>En résumé : c'est le complément idéal d'Open WebUI pour donner un <strong>accès web local, privé et gratuit</strong> à <code>halogen-qwen3.8-flash-next</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1358 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://Pommovore.github.io/minia/Installation/P4%20n8n%20%20et%20%20Home%20Assistant/">
+      
+      
+        <link rel="prev" href="../P3%20Open%20WebUI%20-%20chat%20conversationnel/">
+      
+      
+        <link rel="next" href="../P5%20serveur%20WEB/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>P4 n8n et Home Assistant - minia — Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#i-presentation" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="minia — Documentation" class="md-header__button md-logo" aria-label="minia — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            minia — Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              P4 n8n et Home Assistant
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Pommovore/minia" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Pommovore/minia
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="minia — Documentation" class="md-nav__button md-logo" aria-label="minia — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    minia — Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Pommovore/minia" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Pommovore/minia
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Études fonctionnelles
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Études fonctionnelles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Etudes%20fonctionnelles/Serveur%20IA%20%26%20WEB%20%26%20Torrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serveur IA, WEB & Torrent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P1%20R%C3%A9glages%20BIOS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 Réglages BIOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P2%20Halogen-flash-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 Halogen-flash-server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P3%20Open%20WebUI%20-%20chat%20conversationnel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 Open WebUI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P4 n8n et Home Assistant
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P4 n8n et Home Assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i-presentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Présentation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="I. Présentation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#i1-n8n-le-chef-dorchestre-des-automatisations-et-des-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.1 n8n : le chef d'orchestre des automatisations et des messages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i2-home-assistant-le-tableau-de-bord-et-le-cerveau-de-la-maison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2 Home Assistant : le tableau de bord et le cerveau de la maison
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i3-comment-les-deux-se-completent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.3 Comment les deux se complètent
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-installation-de-n8n-et-home-assistant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Installation de n8n et Home Assistant
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II. Installation de n8n et Home Assistant">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ii1-ouvrir-les-ports-5678-et-8123-dans-firewalld-en-tant-que-jack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.1 Ouvrir les ports 5678 et 8123 dans firewalld (en tant que jack)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii2-creer-les-dossiers-de-la-stack-et-ajuster-les-permissions-en-tant-que-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.2 Créer les dossiers de la stack et ajuster les permissions (en tant que apps)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii3-creer-le-fichier-stacksassistantcomposeyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.3 Créer le fichier ~/stacks/assistant/compose.yml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii4-lancer-la-stack-et-verifier-la-connexion-a-lia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.4 Lancer la stack et vérifier la connexion à l'IA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii5-configurer-la-connexion-dans-n8n-et-home-assistant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.5 Configurer la connexion dans n8n et Home Assistant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii6-rappel-securite-important" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.6 Rappel sécurité important
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P5%20serveur%20WEB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P5 Serveur WEB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P6%20VPN%20Tailscale%20vs%20WireGuard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P6 VPN Tailscale vs WireGuard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P7%20Serveur%20Torrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P7 Serveur Torrent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P8%20serveur%20Git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P8 Serveur Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P9%20Hermes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P9 Hermes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maintenance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Maintenance/P0%20Check%20de%20l%27%C3%A9tat%20du%20serveur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 Check de l'état du serveur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Maintenance/P1%20Maintenir%20Fedora/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 Maintenir Fedora
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Maintenance/P2%20Firewall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 Firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i-presentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Présentation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="I. Présentation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#i1-n8n-le-chef-dorchestre-des-automatisations-et-des-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.1 n8n : le chef d'orchestre des automatisations et des messages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i2-home-assistant-le-tableau-de-bord-et-le-cerveau-de-la-maison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2 Home Assistant : le tableau de bord et le cerveau de la maison
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i3-comment-les-deux-se-completent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.3 Comment les deux se complètent
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-installation-de-n8n-et-home-assistant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Installation de n8n et Home Assistant
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II. Installation de n8n et Home Assistant">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ii1-ouvrir-les-ports-5678-et-8123-dans-firewalld-en-tant-que-jack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.1 Ouvrir les ports 5678 et 8123 dans firewalld (en tant que jack)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii2-creer-les-dossiers-de-la-stack-et-ajuster-les-permissions-en-tant-que-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.2 Créer les dossiers de la stack et ajuster les permissions (en tant que apps)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii3-creer-le-fichier-stacksassistantcomposeyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.3 Créer le fichier ~/stacks/assistant/compose.yml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii4-lancer-la-stack-et-verifier-la-connexion-a-lia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.4 Lancer la stack et vérifier la connexion à l'IA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii5-configurer-la-connexion-dans-n8n-et-home-assistant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.5 Configurer la connexion dans n8n et Home Assistant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii6-rappel-securite-important" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.6 Rappel sécurité important
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>P4 n8n et Home Assistant</h1>
+
+<h2 id="i-presentation">I. Présentation</h2>
+<p>Voici une présentation des deux outils à installer à côté de <code>halogen-flash-server</code>, ainsi que de la façon dont ils travaillent ensemble sur le serveur.</p>
+<h3 id="i1-n8n-le-chef-dorchestre-des-automatisations-et-des-messages">I.1 <strong>n8n</strong> : le chef d'orchestre des automatisations et des messages</h3>
+<p><strong>n8n</strong> est une version auto-hébergée, plus puissante et plus respectueuse de la vie privée de Zapier ou Make. Il fonctionne sous forme de <strong>workflows visuels</strong> : il suffit de relier des boîtes (des <em>nœuds</em>) entre elles pour créer des scénarios automatiques.</p>
+<ul>
+<li><strong>Ce qu'il sait faire :</strong> il se connecte aux services externes (boîte mail IMAP/Gmail, Discord, Instagram, WhatsApp, flux RSS, calendrier, bases de données, APIs HTTP…).</li>
+<li><strong>Son rôle dans l'installation :</strong></li>
+<li>Il <strong>écoute</strong> les canaux de communication 24/7 (par exemple : <em>« un nouveau mail important arrive »</em> ou <em>« un message est posté sur Discord »</em>).</li>
+<li>Il <strong>transmet</strong> ce contenu en local à <code>halogen-flash-server</code> pour lui demander de le résumer, le trier, le traduire ou rédiger une proposition de réponse.</li>
+<li>Il <strong>exécute l'action</strong> (envoyer un résumé sur Discord/WhatsApp, créer un brouillon dans la boîte mail, etc.).</li>
+<li><strong>Pourquoi c'est rassurant pour la sécurité :</strong> l'administrateur décide exactement de ce que n8n a le droit de faire à chaque étape. Il est par exemple possible de l'obliger à <em>préparer un brouillon</em> plutôt que d'envoyer un mail tout seul.</li>
+</ul>
+<h3 id="i2-home-assistant-le-tableau-de-bord-et-le-cerveau-de-la-maison">I.2 <strong>Home Assistant</strong> : le tableau de bord et le cerveau de la maison</h3>
+<p><strong>Home Assistant</strong> est la référence open-source de la domotique auto-hébergée. Contrairement aux applications propriétaires de chaque marque, il centralise <strong>tous les appareils connectés</strong> au même endroit, en local.</p>
+<ul>
+<li><strong>Ce qu'il sait faire :</strong> piloter et surveiller des caméras (RTSP, ESP32, etc.), prises connectées, capteurs de température/mouvement, éclairages, tondeuse robot, météo locale, etc.</li>
+<li><strong>Son rôle dans l'installation :</strong></li>
+<li>Il <strong>centralise</strong> l'état de la maison sur une interface web unique (accessible sur le réseau local ou via un VPN privé) et via une app mobile.</li>
+<li>Il gère des <strong>automatisations fiables et instantanées</strong> qui n'ont pas besoin d'un LLM pour fonctionner (<em>« si un capteur détecte un mouvement à 23h, allumer la lumière et enregistrer un extrait »</em>).</li>
+<li>Il envoie une <strong>alerte</strong> à n8n (ou directement à <code>halogen-flash-server</code>) uniquement quand un événement mérite une analyse ou un résumé en langage naturel.</li>
+</ul>
+<h3 id="i3-comment-les-deux-se-completent">I.3 Comment les deux se complètent</h3>
+<table>
+<thead>
+<tr>
+<th><strong>Outil</strong></th>
+<th><strong>Rôle principal</strong></th>
+<th><strong>Exemple concret</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Home Assistant</strong></td>
+<td>Capteurs, caméras, matériel de la maison</td>
+<td>Détecte un mouvement devant le poulailler ou une prise qui disjoncte.</td>
+</tr>
+<tr>
+<td><strong>n8n</strong></td>
+<td>Communication, scénarios, lien entre applis</td>
+<td>Reçoit l'alerte de Home Assistant, demande une reformulation à l'IA, et prévient sur Discord / WhatsApp.</td>
+</tr>
+<tr>
+<td><strong>halogen-flash-server</strong></td>
+<td>Le moteur IA (compréhension, résumé, rédaction)</td>
+<td>Résume les mails du matin ou analyse la description d'une alerte domotique.</td>
+</tr>
+</tbody>
+</table>
+<p>Les deux sont très légers en RAM comparés à un gros modèle de langage, tournent dans des conteneurs Podman isolés, et gardent les données <strong>en local</strong>.</p>
+<hr />
+<h2 id="ii-installation-de-n8n-et-home-assistant">II. Installation de <code>n8n</code> et <code>Home Assistant</code></h2>
+<p>Voici le fichier <code>compose.yml</code> sécurisé pour faire tourner <strong>n8n</strong> (orchestration des mails, Discord, Instagram, WhatsApp) et <strong>Home Assistant</strong> (supervision de la maison et des caméras), tous deux connectés en circuit fermé au réseau <code>ai_internal</code> de <code>halogen-flash-server</code>.</p>
+<h3 id="ii1-ouvrir-les-ports-5678-et-8123-dans-firewalld-en-tant-que-jack">II.1 Ouvrir les ports <code>5678</code> et <code>8123</code> dans <code>firewalld</code> (en tant que <code>jack</code>)</h3>
+<p>Pour accéder aux interfaces web de <code>n8n</code> (<code>5678</code>) et <code>Home Assistant</code> (<code>8123</code>) depuis votre PC principal (<code>madgamer2</code>) sur le réseau local, autorisez ces ports dans le pare-feu Fedora :</p>
+<pre><code class="language-shell">sudo firewall-cmd --permanent --add-port=5678/tcp
+sudo firewall-cmd --permanent --add-port=8123/tcp
+sudo firewall-cmd --reload
+</code></pre>
+<p><em>Vérification :</em> <code>sudo firewall-cmd --list-ports</code> doit afficher <code>5678/tcp</code> et <code>8123/tcp</code>.</p>
+<h3 id="ii2-creer-les-dossiers-de-la-stack-et-ajuster-les-permissions-en-tant-que-apps">II.2 Créer les dossiers de la stack et ajuster les permissions (en tant que <code>apps</code>)</h3>
+<p><em>(Prérequis : <code>podman-compose</code> installé et <code>sudo loginctl enable-linger apps</code> activé lors de l'installation de Halogen en P2.)</em></p>
+<p>Connectez-vous avec l'utilisateur dédié <code>apps</code> (<code>sudo -iu apps</code>) et créez la structure des dossiers :</p>
+<pre><code class="language-shell">mkdir -p ~/stacks/assistant/{n8n_data,homeassistant_config}
+</code></pre>
+<p>L'image <code>n8n</code> tourne sous l'utilisateur interne <code>node</code> (UID <code>1000</code>). En Podman <em>rootless</em>, donnez les droits à cet UID sur <code>n8n_data</code> pour éviter une erreur <code>EACCES: permission denied</code> au démarrage :</p>
+<pre><code class="language-shell">podman unshare chown -R 1000:1000 ~/stacks/assistant/n8n_data
+</code></pre>
+<p><em>Vérification :</em> lancez <code>ls -la ~/stacks/assistant</code> — <code>n8n_data</code> et <code>homeassistant_config</code> doivent apparaître.</p>
+<h3 id="ii3-creer-le-fichier-stacksassistantcomposeyml">II.3 Créer le fichier <code>~/stacks/assistant/compose.yml</code></h3>
+<p>Ouvrez le fichier avec <code>nano</code> :</p>
+<pre><code class="language-shell">nano ~/stacks/assistant/compose.yml
+</code></pre>
+<p>Collez cette configuration :</p>
+<pre><code class="language-yaml">services:
+  n8n:
+    image: ghcr.io/n8n-io/n8n:latest
+    container_name: n8n
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      # Accessible sur le LAN (192.168.1.46), localhost et VPN (filtré par firewalld)
+      - &quot;5678:5678&quot;
+    environment:
+      - TZ=Europe/Paris
+      - GENERIC_TIMEZONE=Europe/Paris
+      # Nécessaire tant que n8n est utilisé en HTTP sur le LAN (passer à true derrière HTTPS/Caddy)
+      - N8N_SECURE_COOKIE=false
+      # Désactiver les statistiques/télémétries envoyées vers l'extérieur
+      - N8N_DIAGNOSTICS_ENABLED=false
+      - N8N_PERSONALIZATION_ENABLED=false
+    volumes:
+      # Le &quot;:Z&quot; autorise SELinux (Fedora) à laisser le conteneur lire/écrire ce dossier
+      - ./n8n_data:/home/node/.n8n:Z
+    networks:
+      - ai_internal
+      - assistant_net
+    restart: unless-stopped
+
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: homeassistant
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      # Accessible sur le LAN (192.168.1.46), localhost et VPN (filtré par firewalld)
+      - &quot;8123:8123&quot;
+    environment:
+      - TZ=Europe/Paris
+    volumes:
+      - ./homeassistant_config:/config:Z
+    networks:
+      - ai_internal
+      - assistant_net
+    restart: unless-stopped
+
+networks:
+  # Réseau interne déjà créé par la stack de halogen-flash-server
+  ai_internal:
+    external: true
+    name: ai_internal
+  # Réseau dédié pour que n8n et Home Assistant communiquent entre eux
+  assistant_net:
+    driver: bridge
+</code></pre>
+<p><em>Vérification :</em> enregistrez avec <code>Ctrl + O</code>, <code>Entrée</code>, puis quittez avec <code>Ctrl + X</code>.</p>
+<h3 id="ii4-lancer-la-stack-et-verifier-la-connexion-a-lia">II.4 Lancer la stack et vérifier la connexion à l'IA</h3>
+<p>Assurez-vous d'abord que <code>halogen-flash-server</code> est bien démarré (c'est lui qui crée le réseau <code>ai_internal</code>), puis lancez :</p>
+<pre><code class="language-shell">cd ~/stacks/assistant
+podman-compose pull
+podman-compose up -d
+</code></pre>
+<p><em>Vérification :</em>
+1. Lancez <code>podman ps</code> — <code>n8n</code>, <code>homeassistant</code> et <code>halogen-flash-server</code> doivent être en statut <code>Up</code>.
+2. Testez que <code>n8n</code> arrive bien à joindre <code>halogen-flash-server</code> via le réseau interne (sans passer par Internet ni par le LAN) :</p>
+<p><code>shell
+   podman exec -it n8n wget -qO- http://halogen-flash-server:8731/v1/models</code></p>
+<p>La réponse JSON listant le modèle chargé sur <code>halogen-flash-server</code> doit s'afficher.</p>
+<h3 id="ii5-configurer-la-connexion-dans-n8n-et-home-assistant">II.5 Configurer la connexion dans <code>n8n</code> et <code>Home Assistant</code></h3>
+<ul>
+<li><strong>Dans <code>n8n</code> (<a href="http://192.168.1.46:5678">http://192.168.1.46:5678</a>) :</strong></li>
+<li>Créez le compte administrateur local.</li>
+<li>
+<p>Ajoutez un nœud <strong>OpenAI Chat Model</strong> (ou <strong>Basic LLM Chain</strong>), créez un <em>Credential</em> de type <strong>OpenAI API</strong> :</p>
+<ul>
+<li><strong>API Key :</strong> renseignez n'importe quelle valeur (ex. <code>local-halogen</code>).</li>
+<li><strong>Base URL :</strong> <code>http://halogen-flash-server:8731/v1</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Dans <code>Home Assistant</code> (<a href="http://192.168.1.46:8123">http://192.168.1.46:8123</a>) :</strong></p>
+</li>
+<li>Si Home Assistant doit communiquer avec <code>n8n</code> (ex. envoyer une alerte caméra pour que l'IA la résume et la poste sur Discord/WhatsApp), utilisez directement l'adresse interne <code>http://n8n:5678/webhook/...</code>.</li>
+<li><strong>Remarque réseau (domotique) :</strong> si certains objets connectés utilisent la découverte automatique locale (mDNS / SSDP / Bluetooth), notez que le mode réseau <em>bridge</em> (isolé) ne la laisse pas passer. Ajoutez alors ces appareils par leur adresse IP fixe. Si vous passez <code>homeassistant</code> en <code>network_mode: host</code>, retirez ses blocs <code>ports:</code> et <code>networks:</code> (incompatibles avec <code>network_mode: host</code>) et utilisez <code>http://127.0.0.1:5678/webhook/...</code> pour joindre <code>n8n</code>.</li>
+</ul>
+<h3 id="ii6-rappel-securite-important">II.6 Rappel sécurité important</h3>
+<ul>
+<li><strong>Aucun port ouvert sur la box :</strong> ne redirigez ni le port <code>5678</code> (n8n), ni le port <code>8123</code> (Home Assistant), ni le port <code>8731</code> (IA). Pour y accéder depuis l'extérieur, passez par un VPN privé (<strong>WireGuard</strong> ou <strong>Tailscale</strong>).</li>
+<li><strong>Attention aux webhooks publics (WhatsApp / Instagram) :</strong> s'il faut plus tard recevoir des webhooks entrants de Meta, exposez <strong>uniquement</strong> le chemin <code>/webhook/...</code> via le reverse proxy <strong>Caddy</strong> (protégé par <strong>CrowdSec</strong>), jamais l'interface d'administration de n8n.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

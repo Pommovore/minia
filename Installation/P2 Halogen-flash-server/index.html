@@ -1,0 +1,1602 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://Pommovore.github.io/minia/Installation/P2%20Halogen-flash-server/">
+      
+      
+        <link rel="prev" href="../P1%20R%C3%A9glages%20BIOS/">
+      
+      
+        <link rel="next" href="../P3%20Open%20WebUI%20-%20chat%20conversationnel/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>P2 Halogen-flash-server - minia — Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#installation" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="minia — Documentation" class="md-header__button md-logo" aria-label="minia — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            minia — Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              P2 Halogen-flash-server
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Pommovore/minia" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Pommovore/minia
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="minia — Documentation" class="md-nav__button md-logo" aria-label="minia — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    minia — Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Pommovore/minia" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Pommovore/minia
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Études fonctionnelles
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Études fonctionnelles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Etudes%20fonctionnelles/Serveur%20IA%20%26%20WEB%20%26%20Torrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serveur IA, WEB & Torrent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P1%20R%C3%A9glages%20BIOS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 Réglages BIOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 Halogen-flash-server
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 Halogen-flash-server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-0-ajouter-user-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 0 : ajouter user apps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-augmenter-la-limite-memoire-gpu-gtt-dans-fedora-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Augmenter la limite mémoire GPU (GTT) dans Fedora Server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-autoriser-lutilisateur-apps-a-acceder-au-gpu-amd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Autoriser l'utilisateur apps à accéder au GPU AMD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-creer-le-composeyml-pour-halogen-flash-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Créer le compose.yml pour halogen-flash-server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-4-telecharger-limage-et-lancer-le-serveur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 : Télécharger l'image et lancer le serveur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-5-relier-les-autres-services-en-toute-securite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 5 : Relier les autres services en toute sécurité
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ---
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annexe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annexe
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Annexe">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#i-probleme-despace-disque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Problème d'espace disque :
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="I. Problème d&#39;espace disque :">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-arreter-le-conteneur-qui-boucle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Arrêter le conteneur qui boucle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-verifier-lespace-libre-disponible-sur-le-ssd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Vérifier l'espace libre disponible sur le SSD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-etendre-la-partition-systeme-avec-tout-lespace-libre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Étendre la partition système avec tout l'espace libre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-relancer-halogen-flash-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Relancer halogen-flash-server
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii-probleme-de-crash-et-verrouillage-hors-ligne-du-modele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Problème de crash et verrouillage hors-ligne du modèle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II. Problème de crash et verrouillage hors-ligne du modèle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#les-lignes-a-modifier-dans-composeyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les lignes à modifier dans compose.yml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tester-et-verifier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tester et vérifier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iii-firewall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III. Firewall
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P3%20Open%20WebUI%20-%20chat%20conversationnel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 Open WebUI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P4%20n8n%20%20et%20%20Home%20Assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P4 n8n et Home Assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P5%20serveur%20WEB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P5 Serveur WEB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P6%20VPN%20Tailscale%20vs%20WireGuard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P6 VPN Tailscale vs WireGuard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P7%20Serveur%20Torrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P7 Serveur Torrent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P8%20serveur%20Git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P8 Serveur Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P9%20Hermes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P9 Hermes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maintenance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Maintenance/P0%20Check%20de%20l%27%C3%A9tat%20du%20serveur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 Check de l'état du serveur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Maintenance/P1%20Maintenir%20Fedora/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 Maintenir Fedora
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Maintenance/P2%20Firewall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 Firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-0-ajouter-user-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 0 : ajouter user apps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-augmenter-la-limite-memoire-gpu-gtt-dans-fedora-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Augmenter la limite mémoire GPU (GTT) dans Fedora Server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-autoriser-lutilisateur-apps-a-acceder-au-gpu-amd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Autoriser l'utilisateur apps à accéder au GPU AMD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-creer-le-composeyml-pour-halogen-flash-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Créer le compose.yml pour halogen-flash-server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-4-telecharger-limage-et-lancer-le-serveur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 : Télécharger l'image et lancer le serveur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-5-relier-les-autres-services-en-toute-securite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 5 : Relier les autres services en toute sécurité
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ---
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annexe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annexe
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Annexe">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#i-probleme-despace-disque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Problème d'espace disque :
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="I. Problème d&#39;espace disque :">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-arreter-le-conteneur-qui-boucle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Arrêter le conteneur qui boucle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-verifier-lespace-libre-disponible-sur-le-ssd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Vérifier l'espace libre disponible sur le SSD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-etendre-la-partition-systeme-avec-tout-lespace-libre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Étendre la partition système avec tout l'espace libre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-relancer-halogen-flash-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Relancer halogen-flash-server
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii-probleme-de-crash-et-verrouillage-hors-ligne-du-modele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Problème de crash et verrouillage hors-ligne du modèle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II. Problème de crash et verrouillage hors-ligne du modèle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#les-lignes-a-modifier-dans-composeyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les lignes à modifier dans compose.yml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tester-et-verifier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tester et vérifier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iii-firewall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III. Firewall
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h2 id="installation">Installation</h2>
+<p>Pour installer <strong><code>halogen-flash-server</code></strong> sur le <strong>Bosgame M5 (Ryzen AI Max+ 395 / Strix Halo, 128 Go)</strong> sous <strong>Fedora Server 45</strong> dans une architecture sécurisée, l'objectif est de le faire tourner :</p>
+<ol>
+<li>Avec <strong>Podman</strong> (en utilisateur non-privilégié <code>apps</code>, comme les autres stacks) pour isoler le serveur IA.</li>
+<li>En <strong>réseau strictement interne</strong> (accessible uniquement sur le LAN/VPN ou par les conteneurs <code>Open WebUI</code> / <code>n8n</code> / <code>Home Assistant</code>, jamais exposé sur Internet).</li>
+<li>Avec les <strong>permissions GPU AMD (<code>/dev/dri</code> et <code>/dev/kfd</code>)</strong> et la bonne <strong>limite mémoire GTT</strong> côté Linux.</li>
+</ol>
+<p>Voici la procédure complète étape par étape.</p>
+<hr />
+<h3 id="etape-0-ajouter-user-apps">Étape 0 : ajouter user <code>apps</code></h3>
+<pre><code class="language-shell"># 1. Créer un utilisateur sans droits administrateur
+sudo useradd -m -s /bin/bash apps
+
+# 2. Autoriser les conteneurs de cet utilisateur à rester actifs même après déconnexion
+sudo loginctl enable-linger apps
+
+# 3. Passer sur cet utilisateur et activer le redémarrage automatique des conteneurs au reboot
+sudo -iu apps
+systemctl --user enable --now podman-restart.service
+</code></pre>
+<p>Ensuite, installez <code>podman-compose</code> (si ce n'est pas déjà fait) depuis un compte admin :</p>
+<pre><code class="language-shell"># À faire depuis le compte normal (sudo) :
+sudo dnf install -y podman-compose
+</code></pre>
+<hr />
+<h3 id="etape-1-augmenter-la-limite-memoire-gpu-gtt-dans-fedora-server">Étape 1 : Augmenter la limite mémoire GPU (GTT) dans Fedora Server</h3>
+<p>Maintenant que le BIOS est réglé au minimum (<code>512M</code> / <code>1G</code>), indiquez au noyau Linux (<code>kernel 7.3.9</code>) qu'il a le droit d'allouer une grande partie des 128 Go à l'iGPU Radeon 8060S via GTT (par défaut Fedora limite souvent autour de ~64 à 92 Go).
+Depuis le compte administrateur (<code>jack</code> avec <code>sudo</code>), lancez :</p>
+<pre><code class="language-shell"># Définit le plafond GTT à ~110 Go (exprimé en pages de 4 Ko : 110 * 1024 * 1024 / 4 = 28835840)
+# Cela laisse ~18 Go de marge confortable pour Fedora, n8n, Home Assistant, Caddy, CrowdSec et Torrent.
+sudo grubby --update-kernel=ALL --args=&quot;ttm.pages_limit=28835840 ttm.page_pool_size=28835840&quot;
+</code></pre>
+<p>Redémarrez ensuite pour appliquer le paramètre :</p>
+<pre><code class="language-shell">sudo reboot
+</code></pre>
+<p><em>Vérification :</em> après redémarrage, lancez <code>cat /proc/cmdline</code> — <code>ttm.pages_limit=28835840</code> doit apparaître dans la ligne de commande du noyau.</p>
+<h3 id="etape-2-autoriser-lutilisateur-apps-a-acceder-au-gpu-amd">Étape 2 : Autoriser l'utilisateur <code>apps</code> à accéder au GPU AMD</h3>
+<p>Pour que Podman en mode <em>rootless</em> (sous l'utilisateur <code>apps</code>) puisse utiliser l'accélération ROCm/HIP du Ryzen AI Max+ 395, il doit appartenir aux groupes système <code>video</code> et <code>render</code>.</p>
+<p>Depuis le compte administrateur (<code>sudo</code>) :</p>
+<pre><code class="language-shell"># 1. Ajouter 'apps' aux groupes GPU
+sudo usermod -aG video,render apps
+
+# 2. Vérifier que le dossier de la stack IA existe pour 'apps'
+sudo -iu apps
+mkdir -p ~/stacks/ai/models
+</code></pre>
+<p><em>Vérification :</em> lancez <code>id apps</code> — la sortie doit inclure <code>video</code> et <code>render</code>.</p>
+<blockquote>
+<p>[!WARNING] Espace disque par défaut sur Fedora Server
+Par défaut, Fedora Server limite souvent la partition <code>/</code> (où se trouve <code>/home/apps</code>) à <strong>15 Go</strong> en LVM. Comme le modèle pèse ~110 Go, vérifiez l'espace libre avec <code>df -h /</code> avant de lancer le téléchargement. Si vous n'avez que ~15 Go, suivez d'abord l'<strong>Annexe I (Problème d'espace disque)</strong>.</p>
+</blockquote>
+<h3 id="etape-3-creer-le-composeyml-pour-halogen-flash-server">Étape 3 : Créer le <code>compose.yml</code> pour <code>halogen-flash-server</code></h3>
+<p>Connectez-vous en tant qu'utilisateur <code>apps</code> (<code>sudo -iu apps</code>), puis créez le fichier <code>~/stacks/ai/compose.yml</code> avec <code>nano</code> :</p>
+<pre><code class="language-shell">nano ~/stacks/ai/compose.yml
+</code></pre>
+<p>Collez cette configuration :</p>
+<pre><code class="language-yaml">services:
+  halogen:
+    image: ghcr.io/peonist-ai/halogen-flash-server:0.23.9
+    container_name: halogen-flash-server
+    security_opt:
+      - seccomp=unconfined
+      - label=disable
+    devices:
+      - /dev/kfd:/dev/kfd
+      - /dev/dri:/dev/dri
+    group_add:
+      - keep-groups
+    ipc: host
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    ports:
+      # Port officiel 8731, exposé sur l'IP LAN (remplacer par 127.0.0.1 si accès uniquement local/conteneurs)
+      - &quot;192.168.1.46:8731:8731&quot;
+    volumes:
+      # Lecture-écriture (:Z) obligatoire le temps du téléchargement
+      - ./models:/models:Z
+    environment:
+      - HALOGEN_DOWNLOAD=peonist-ai/halogen-qwen3.8-flash-next
+    networks:
+      - ai_internal
+    restart: unless-stopped
+
+networks:
+  ai_internal:
+    name: ai_internal
+    driver: bridge
+</code></pre>
+<p><em>Vérification :</em> enregistrez avec <code>Ctrl + O</code>, <code>Entrée</code>, puis quittez <code>nano</code> avec <code>Ctrl + X</code>. Lancez <code>ls -la ~/stacks/ai/</code> pour confirmer la présence de <code>compose.yml</code>.</p>
+<h3 id="etape-4-telecharger-limage-et-lancer-le-serveur">Étape 4 : Télécharger l'image et lancer le serveur</h3>
+<p>Toujours sous l'utilisateur <code>apps</code> :</p>
+<pre><code class="language-shell">cd ~/stacks/ai
+podman-compose pull
+podman-compose up -d
+</code></pre>
+<p><em>Vérification :</em></p>
+<ol>
+<li>
+<p>Lancez <code>podman ps</code> — le conteneur <code>halogen-flash-server</code> doit être en statut <code>Up</code>.</p>
+</li>
+<li>
+<p>Lancez <code>podman logs -f halogen-flash-server</code> (<code>Ctrl + C</code> pour quitter) pour suivre l'initialisation du GPU <code>gfx1151</code> et le chargement du modèle.</p>
+</li>
+<li>
+<p>Une fois prêt, testez l'API compatible OpenAI :</p>
+</li>
+</ol>
+<p><code>shell
+   curl http://192.168.1.46:8731/v1/models</code></p>
+<p>Une réponse JSON listant le modèle actif doit s'afficher.</p>
+<h3 id="etape-5-relier-les-autres-services-en-toute-securite">Étape 5 : Relier les autres services en toute sécurité</h3>
+<ul>
+<li>
+<p><strong>Pour <code>Open WebUI</code>, <code>n8n</code> et <code>Home Assistant</code> (24/7) :</strong> dans leur fichier <code>compose.yml</code>, ajoutez simplement <code>ai_internal</code> comme réseau externe (<code>external: true</code>). Ils pourront ainsi joindre le serveur IA à l'adresse <code>http://halogen-flash-server:8731/v1</code> <strong>sans jamais passer par le réseau local ni Internet</strong>.</p>
+</li>
+<li>
+<p><strong>Pour l'agent de dev (OpenCode / Roo Code depuis un autre PC) :</strong> n'ouvrez <strong>jamais</strong> le port <code>8731</code> sur la box Internet. En cas de développement depuis un PC principal sur le réseau local, utilisez <code>http://192.168.1.46:8731/v1</code> (en ayant ouvert <code>8731/tcp</code> dans <code>firewalld</code>, voir <strong>Annexe III</strong>), ou passez par un tunnel SSH (<code>ssh -L 8731:127.0.0.1:8731 jack@192.168.1.46</code>).</p>
+</li>
+</ul>
+<p><em>(Une fois le modèle téléchargé, vous pouvez verrouiller le conteneur en mode hors-ligne en suivant les réglages de l'<strong>Annexe II</strong> : passage de <code>./models:/models:ro,Z</code> et retrait de <code>HALOGEN_DOWNLOAD</code>.)</em></p>
+<h2 id="-">---</h2>
+<h1 id="annexe">Annexe</h1>
+<h2 id="i-probleme-despace-disque">I. Problème d'espace disque :</h2>
+<p>log de <code>podman</code> :</p>
+<pre><code class="language-shell">podman logs -f halogen-flash-server
+</code></pre>
+<pre><code class="language-text">halogen: /models has 7.0 GiB free and the download needs about 110.6 GiB more. Nothing was downloaded.
+  Free space on the models volume, or mount a larger one, and start again.
+halogen: oom_score_adj 0 -&gt; 500: if the host runs out of memory, the kernel ends this server before the desktop session or the container runtime (HALOGEN_OOM_SCORE_ADJ=0 leaves it)
+</code></pre>
+<p>C'est un grand classique de <strong>Fedora Server</strong> : même sur un SSD de 2 To, l'installateur limite par défaut la partition système <code>/</code> (où se trouve <code>/home/apps</code>) à <strong>15 Go seulement</strong>, et laisse tout le reste du disque en espace libre non alloué dans le groupe de volumes <strong>LVM</strong>. C'est pour cela que <code>/models</code> ne voit que 7 Go de libres.</p>
+<p>Voici comment arrêter la boucle et étendre la partition à chaud (sans rien effacer ni réinstaller) :</p>
+<h3 id="1-arreter-le-conteneur-qui-boucle">1. Arrêter le conteneur qui boucle</h3>
+<p>Depuis l'utilisateur <strong><code>apps</code></strong> :</p>
+<pre><code class="language-shell">cd ~/stacks/ai
+podman-compose down
+exit
+</code></pre>
+<p><em>Vérification :</em> l'invite de commande doit revenir sur <code>jack@miniia:~$</code> (le compte administrateur).</p>
+<h3 id="2-verifier-lespace-libre-disponible-sur-le-ssd">2. Vérifier l'espace libre disponible sur le SSD</h3>
+<p>Depuis <strong><code>jack</code></strong> (avec <code>sudo</code>), vérifiez la taille actuelle de <code>/</code> et l'espace libre dans LVM :</p>
+<pre><code class="language-shell">df -h /
+sudo vgs
+</code></pre>
+<p><em>Vérification :</em></p>
+<ul>
+<li><code>df -h /</code> affiche le chemin exact de la partition système dans la première colonne (généralement <code>/dev/mapper/fedora-root</code> ou <code>/dev/mapper/fedora_miniia-root</code>) et une taille d'environ <code>15G</code>.</li>
+<li><code>sudo vgs</code> affiche une colonne <strong><code>VFree</code></strong> avec près de <strong>1,8 To</strong> d'espace libre disponible.</li>
+</ul>
+<h3 id="3-etendre-la-partition-systeme-avec-tout-lespace-libre">3. Étendre la partition système avec tout l'espace libre</h3>
+<p>Remplacez <code>/dev/mapper/fedora-root</code> ci-dessous par le chemin exact affiché par <code>df -h /</code> à l'étape précédente :</p>
+<pre><code class="language-shell">sudo lvextend -r -l +100%FREE /dev/mapper/fedora-root
+</code></pre>
+<p><em>(L'option <code>-r</code> agrandit automatiquement le système de fichiers en même temps que le volume, sans redémarrage. Pour n'ajouter que 500 Go afin de garder de la réserve, remplacez <code>-l +100%FREE</code> par <code>-L +500G</code>.)</em></p>
+<p><em>Vérification :</em> relancez <code>df -h /</code> — la taille totale et l'espace disponible (<code>Avail</code>) doivent maintenant afficher plus de <strong>1,8 To</strong> (ou +500 Go si une taille fixe a été choisie).</p>
+<h3 id="4-relancer-halogen-flash-server">4. Relancer <code>halogen-flash-server</code></h3>
+<p>Repassez sur l'utilisateur <strong><code>apps</code></strong> et relancez le téléchargement :</p>
+<pre><code class="language-shell">sudo -iu apps
+cd ~/stacks/ai
+podman-compose up -d
+podman logs -f halogen-flash-server
+</code></pre>
+<p><em>Vérification :</em> l'erreur d'espace disque disparaît et les logs doivent maintenant afficher la progression du téléchargement en Go toutes les 30 secondes (<code>Ctrl + C</code> pour quitter l'affichage des logs sans arrêter le téléchargement).</p>
+<p>Si <code>sudo vgs</code> ne renvoie rien (ce qui voudrait dire que le disque n'a pas été partitionné en LVM mais en partitions classiques ou Btrfs), vérifiez le résultat de <code>lsblk -f</code> et <code>df -h</code> pour déterminer la commande exacte adaptée.</p>
+<h2 id="ii-probleme-de-crash-et-verrouillage-hors-ligne-du-modele">II. Problème de crash et verrouillage hors-ligne du modèle</h2>
+<p>L'utilisateur <code>apps</code> doit appartenir aux groupes <code>video</code> et <code>render</code>. Si vous rencontrez un <code>segfault</code> dans <code>libhsa-runtime64.so.1</code> (ou si vous souhaitez verrouiller la configuration maintenant que le modèle est téléchargé), vérifiez ces <strong>3 points</strong> dans <code>~/stacks/ai/compose.yml</code> :</p>
+<ol>
+<li>
+<p><strong>Vérifiez qu'il n'y a pas de <code>HSA_OVERRIDE_GFX_VERSION=11.5.1</code></strong> : sur un Strix Halo (<code>gfx1151</code>), <code>halogen-flash-server 0.23.9</code> supporte nativement l'architecture. Forcer <code>HSA_OVERRIDE_GFX_VERSION</code> peut perturber <code>libhsa-runtime64.so.1</code> et provoquer un crash.</p>
+</li>
+<li>
+<p><strong>Désactivez <code>SELinux</code> uniquement pour ce conteneur</strong> (<code>seccomp=unconfined</code> et <code>label=disable</code> sous <code>security_opt:</code>, déjà inclus à l'Étape 3) : évite tout blocage SELinux sur <code>/dev/kfd</code>.</p>
+</li>
+<li>
+<p><strong>Verrouillez le modèle déjà téléchargé</strong> : retirez <code>HALOGEN_DOWNLOAD=...</code> et passez le volume en lecture seule (<code>./models:/models:ro,Z</code>) pour que le conteneur n'ouvre plus aucune connexion vers Internet.</p>
+</li>
+</ol>
+<h3 id="les-lignes-a-modifier-dans-composeyml">Les lignes à modifier dans <code>compose.yml</code></h3>
+<p>Remplacez uniquement ces 3 blocs dans le fichier <code>~/stacks/ai/compose.yml</code> :</p>
+<pre><code class="language-yaml">    security_opt:
+      - seccomp=unconfined
+      - label=disable
+</code></pre>
+<pre><code class="language-yaml">    volumes:
+      - ./models:/models:ro,Z
+</code></pre>
+<pre><code class="language-yaml">    environment: []
+    # (Il est également possible de supprimer complètement la section environment: puisque HALOGEN_DOWNLOAD et HSA_OVERRIDE_GFX_VERSION ne sont plus nécessaires)
+</code></pre>
+<h3 id="tester-et-verifier">Tester et vérifier</h3>
+<p><strong>1. Appliquez la modification et relancez :</strong> Utilisateur <code>apps</code>.</p>
+<pre><code class="language-shell">cd ~/stacks/ai
+podman-compose down
+podman-compose up -d
+</code></pre>
+<p><em>Vérification :</em> <code>podman ps</code> affiche <code>halogen-flash-server</code> avec le statut <code>Up</code>.</p>
+<p><strong>2. Suivez les logs de démarrage :</strong> Diagnostic.</p>
+<pre><code class="language-shell">podman logs -f halogen-flash-server
+</code></pre>
+<p><em>Vérification :</em> Le conteneur doit dépasser l'étape <code>preparing weights</code> sans afficher <code>Segmentation fault</code> et indiquer qu'il écoute sur le port <code>8731</code> (<code>Ctrl + C</code> pour quitter l'affichage des logs).</p>
+<p><strong>3. Vérifiez que le serveur répond :</strong> Test API.</p>
+<pre><code class="language-shell">curl http://192.168.1.46:8731/health
+curl http://192.168.1.46:8731/v1/models
+</code></pre>
+<p><em>Vérification :</em> Les deux commandes renvoient une réponse JSON valide avec la version <code>0.23.9</code> et le modèle actif.</p>
+<p><em>(Si jamais le <code>segfault</code> dans <code>libhsa-runtime64.so.1</code> persiste malgré tout, vérifiez les refus SELinux avec <code>sudo ausearch -m avc -ts recent</code> depuis <code>jack</code>.)</em></p>
+<h2 id="iii-firewall">III. Firewall</h2>
+<p>Si le test <code>curl</code> échoue depuis un autre PC avec une réponse quasi instantanée (<code>8 ms: Couldn't connect to server</code>), le port <code>8731</code> est probablement bloqué par le pare-feu <strong>firewalld</strong> actif par défaut sur Fedora Server (ou bien le conteneur écoute sur une autre IP).</p>
+<p>Voici comment identifier et débloquer cela en 2 étapes :</p>
+<ol>
+<li><strong>Vérifiez que le serveur répond bien en local sur <code>miniia</code></strong> Connecté sur <code>miniia</code> (en <code>jack</code> ou <code>apps</code>), testez :
+    <code>shell
+    curl http://192.168.1.46:8731/health</code>
+    <em>Vérification :</em> si cette commande renvoie du JSON (<code>"version": "0.23.9"</code>), le serveur fonctionne parfaitement et c'est bien le pare-feu qui bloque <code>madgamer2</code>. Si elle échoue aussi, vérifiez <code>podman ps</code> et <code>podman logs --tail 20 halogen-flash-server</code> en tant que <code>apps</code>.</li>
+<li><strong>Ouvrez le port <code>8731/tcp</code> dans le pare-feu Fedora</strong> Sur <code>miniia</code>, en tant que <code>jack</code> :
+    <code>shell
+    sudo firewall-cmd --permanent --add-port=8731/tcp
+    sudo firewall-cmd --reload</code>
+    <em>Vérification :</em> lancez <code>sudo firewall-cmd --list-ports</code> — <code>8731/tcp</code> doit apparaître dans la liste.</li>
+<li><strong>Retestez depuis <code>madgamer2</code></strong>
+    <code>shell
+    curl http://192.168.1.46:8731/health</code>
+    <em>Vérification :</em> la réponse JSON de <code>halogen-flash-server</code> doit maintenant être reçue.</li>
+</ol>
+<p><em>(Astuce sécurité : pour que le port <code>8731</code> ne soit accessible que depuis le réseau local <code>192.168.1.0/24</code> et jamais depuis un autre réseau, la règle de base reste sûre tant que le port <code>8731</code> n'est pas redirigé sur la Livebox.)</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

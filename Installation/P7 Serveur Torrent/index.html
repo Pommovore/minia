@@ -1,0 +1,1348 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://Pommovore.github.io/minia/Installation/P7%20Serveur%20Torrent/">
+      
+      
+        <link rel="prev" href="../P6%20VPN%20Tailscale%20vs%20WireGuard/">
+      
+      
+        <link rel="next" href="../P8%20serveur%20Git/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>P7 Serveur Torrent - minia — Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#i-installation" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="minia — Documentation" class="md-header__button md-logo" aria-label="minia — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            minia — Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              P7 Serveur Torrent
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Pommovore/minia" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Pommovore/minia
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="minia — Documentation" class="md-nav__button md-logo" aria-label="minia — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    minia — Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Pommovore/minia" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Pommovore/minia
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Études fonctionnelles
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Études fonctionnelles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Etudes%20fonctionnelles/Serveur%20IA%20%26%20WEB%20%26%20Torrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serveur IA, WEB & Torrent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P1%20R%C3%A9glages%20BIOS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 Réglages BIOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P2%20Halogen-flash-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 Halogen-flash-server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P3%20Open%20WebUI%20-%20chat%20conversationnel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 Open WebUI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P4%20n8n%20%20et%20%20Home%20Assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P4 n8n et Home Assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P5%20serveur%20WEB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P5 Serveur WEB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P6%20VPN%20Tailscale%20vs%20WireGuard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P6 VPN Tailscale vs WireGuard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P7 Serveur Torrent
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P7 Serveur Torrent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="I. Installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#i0-vue-densemble-de-larchitecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.0 Vue d'ensemble de l'architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i1-etape-1-preparer-les-dossiers-sur-fedora-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.1 Étape 1 : Préparer les dossiers sur Fedora Server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i2-etape-2-la-bulle-torrent-gluetun-qbittorrent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2 Étape 2 : La bulle Torrent (Gluetun + qBittorrent)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i3-resume-des-reflexes-a-garder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.3 Résumé des réflexes à garder
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-usage-de-gluetun-sans-fournisseur-de-vpn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Usage de Gluetun sans fournisseur de VPN
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II. Usage de Gluetun sans fournisseur de VPN">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ii1-prendre-un-vpn-payant-recommande-pour-qbittorrent-le-p2p" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.1 Prendre un VPN payant (recommandé pour qBittorrent / le P2P)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii2-utiliser-un-vpn-gratuit-compatible-avec-de-fortes-limites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.2 Utiliser un VPN gratuit compatible (avec de fortes limites)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii3-se-passer-de-gluetun-pour-linstant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.3 Se passer de Gluetun pour l'instant
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II.3 Se passer de Gluetun pour l&#39;instant">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ii31-ce-qui-change-par-rapport-a-la-version-avec-gluetun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.3.1 Ce qui change par rapport à la version avec Gluetun
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii32-pour-lappliquer-et-verifier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.3.2 Pour l'appliquer et vérifier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P8%20serveur%20Git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P8 Serveur Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../P9%20Hermes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P9 Hermes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maintenance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maintenance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Maintenance/P0%20Check%20de%20l%27%C3%A9tat%20du%20serveur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 Check de l'état du serveur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Maintenance/P1%20Maintenir%20Fedora/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 Maintenir Fedora
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Maintenance/P2%20Firewall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 Firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I. Installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="I. Installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#i0-vue-densemble-de-larchitecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.0 Vue d'ensemble de l'architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i1-etape-1-preparer-les-dossiers-sur-fedora-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.1 Étape 1 : Préparer les dossiers sur Fedora Server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i2-etape-2-la-bulle-torrent-gluetun-qbittorrent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.2 Étape 2 : La bulle Torrent (Gluetun + qBittorrent)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i3-resume-des-reflexes-a-garder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.3 Résumé des réflexes à garder
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-usage-de-gluetun-sans-fournisseur-de-vpn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. Usage de Gluetun sans fournisseur de VPN
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II. Usage de Gluetun sans fournisseur de VPN">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ii1-prendre-un-vpn-payant-recommande-pour-qbittorrent-le-p2p" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.1 Prendre un VPN payant (recommandé pour qBittorrent / le P2P)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii2-utiliser-un-vpn-gratuit-compatible-avec-de-fortes-limites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.2 Utiliser un VPN gratuit compatible (avec de fortes limites)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii3-se-passer-de-gluetun-pour-linstant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.3 Se passer de Gluetun pour l'instant
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II.3 Se passer de Gluetun pour l&#39;instant">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ii31-ce-qui-change-par-rapport-a-la-version-avec-gluetun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.3.1 Ce qui change par rapport à la version avec Gluetun
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ii32-pour-lappliquer-et-verifier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II.3.2 Pour l'appliquer et vérifier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>P7 Serveur Torrent</h1>
+
+<h2 id="i-installation">I. Installation</h2>
+<p>Voici un guide complet et détaillé pour mettre en place le serveur Torrent sécurisé sur <strong>Fedora Server</strong> avec <strong>Podman</strong> et <strong><code>podman-compose</code></strong>.</p>
+<h3 id="i0-vue-densemble-de-larchitecture">I.0 Vue d'ensemble de l'architecture</h3>
+<p>La <strong>bulle Torrent (<code>stack-torrent</code>)</strong> isole le client BitTorrent derrière un tunnel VPN dédié :</p>
+<ul>
+<li><strong>Gluetun</strong> : un client VPN (WireGuard) qui établit le tunnel sécurisé.</li>
+<li><strong>qBittorrent</strong> : le client Torrent, qui passe <em>exclusivement</em> par le tunnel de Gluetun.</li>
+</ul>
+<h3 id="i1-etape-1-preparer-les-dossiers-sur-fedora-server">I.1 Étape 1 : Préparer les dossiers sur Fedora Server</h3>
+<p>Ne faites <strong>jamais</strong> tourner le service torrent en tant que <code>root</code>. Utilisez l'utilisateur standard <code>apps</code>.</p>
+<p>Connectez-vous en SSH sur le Fedora Server et lancez ces commandes depuis le compte <code>apps</code> :</p>
+<pre><code class="language-shell"># À faire depuis le compte 'apps' :
+mkdir -p ~/stacks/torrent/{gluetun,qbittorrent,downloads}
+</code></pre>
+<p><em>Vérification :</em> saisissez <code>ls -la ~/stacks/torrent</code> — tous les sous-dossiers créés doivent apparaître et appartenir à l'utilisateur <code>apps</code>.</p>
+<h3 id="i2-etape-2-la-bulle-torrent-gluetun-qbittorrent">I.2 Étape 2 : La bulle Torrent (Gluetun + qBittorrent)</h3>
+<p><em>Note :</em> pour se passer de Gluetun (sans abonnement VPN), voir la section <a href="#ii-usage-de-gluetun-sans-fournisseur-de-vpn">II. Usage de Gluetun sans fournisseur de VPN</a> en bas du fichier.</p>
+<p><strong>Le concept clé :</strong> qBittorrent n'aura <strong>pas de carte réseau à lui</strong>. Il sera branché directement sur le conteneur <strong>Gluetun</strong> (qui gère le VPN). Si le VPN tombe en panne, qBittorrent n'a plus d'Internet du tout : c'est un <em>kill-switch</em> physique impossible à contourner.</p>
+<p>Créez le fichier <code>~/stacks/torrent/compose.yml</code> :</p>
+<pre><code class="language-yaml">services:
+  gluetun:
+    image: qmcgaw/gluetun:latest
+    container_name: gluetun
+    # Droits minimaux nécessaires uniquement pour créer le tunnel VPN (tun)
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    ports:
+      # Exposer l'interface web de qBittorrent UNIQUEMENT sur le réseau local (localhost/LAN)
+      # Remplacer 127.0.0.1 par l'IP locale du serveur (ex: 192.168.1.50) pour y accéder depuis un autre PC
+      - &quot;127.0.0.1:8080:8080&quot;
+    environment:
+      - VPN_SERVICE_PROVIDER=custom # Ou protonvpn, mullvad, airvpn, etc.
+      - VPN_TYPE=wireguard
+      # En cas d'utilisation d'un fournisseur connu (ex: ProtonVPN), renseigner ses variables dédiées.
+      # Sinon en mode 'custom', placer le fichier wg0.conf dans ./gluetun/wireguard/
+      - WIREGUARD_PRIVATE_KEY=CLE_PRIVEE_WIREGUARD
+      - WIREGUARD_ADDRESSES=10.x.x.x/32
+      # Empêcher les fuites DNS hors du VPN
+      - DNS_KEEP_NAMESERVER=off
+      - TZ=Europe/Paris
+    volumes:
+      # Le &quot;:Z&quot; à la fin est vital sur Fedora : il indique à SELinux d'autoriser ce conteneur à lire ce dossier
+      - ./gluetun:/gluetun:Z
+    restart: unless-stopped
+
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    container_name: qbittorrent
+    # LA LIGNE MAGIQUE : qBittorrent partage le réseau de Gluetun
+    network_mode: &quot;service:gluetun&quot;
+    depends_on:
+      - gluetun
+    environment:
+      # Adapter PUID/PGID à l'UID/GID de l'utilisateur 'apps' (vérifier avec `id -u` et `id -g`)
+      - PUID=1001
+      - PGID=1001
+      - TZ=Europe/Paris
+      - WEBUI_PORT=8080
+    volumes:
+      - ./qbittorrent:/config:Z
+      - ./downloads:/downloads:Z
+    restart: unless-stopped
+</code></pre>
+<p><strong>Points de sécurité expliqués :</strong></p>
+<ul>
+<li><strong><code>127.0.0.1:8080:8080</code></strong> : le <code>127.0.0.1</code> empêche tout le monde (même sur le Wi-Fi) d'ouvrir l'interface web de qBittorrent, sauf depuis la machine elle-même (ou via un tunnel SSH/VPN privé). Pour y accéder depuis le PC principal sur le réseau local, remplacez <code>127.0.0.1</code> par l'adresse IP locale du Bosgame M5 (par exemple <code>192.168.1.50</code>), mais <strong>n'ouvrez jamais le port 8080 sur la box Internet</strong>.</li>
+<li><strong>Le suffixe <code>:Z</code></strong> : Fedora utilise <strong>SELinux</strong>, un bouclier très puissant. Sans <code>:Z</code>, le conteneur se verra refuser l'accès à ses propres dossiers de configuration.</li>
+</ul>
+<p><em>Pour lancer la bulle :</em></p>
+<pre><code class="language-shell">cd ~/stacks/torrent
+podman-compose up -d
+</code></pre>
+<p><em>Vérification :</em> lancez <code>podman exec -it gluetun wget -qO- https://ipinfo.io/ip</code> (ou consultez <a href="https://ipinfo.io/ip">https://ipinfo.io/ip</a>). L'adresse IP affichée doit être celle du fournisseur VPN, <strong>pas</strong> celle de la box Internet.</p>
+<h3 id="i3-resume-des-reflexes-a-garder">I.3 Résumé des réflexes à garder</h3>
+<ol>
+<li><strong>Ne redirigez jamais le port 8080 (qBittorrent) sur la box Internet.</strong></li>
+<li><strong>Pour mettre à jour les conteneurs</strong> (toutes les semaines ou tous les mois) :
+   <code>shell
+   cd ~/stacks/torrent &amp;&amp; podman-compose pull &amp;&amp; podman-compose up -d</code></li>
+<li><strong>Pour vérifier les logs en cas de souci</strong> : <code>podman logs gluetun</code> ou <code>podman logs qbittorrent</code>.</li>
+</ol>
+<hr />
+<h2 id="ii-usage-de-gluetun-sans-fournisseur-de-vpn">II. Usage de <code>Gluetun</code> sans fournisseur de VPN</h2>
+<p><strong>Gluetun n'est pas un fournisseur de VPN</strong> : c'est uniquement le <em>client</em> (le conteneur qui ouvre le tunnel et gère le <em>kill switch</em>). <strong>Sans abonnement ni serveur VPN distant, Gluetun ne peut donc pas se connecter ni masquer l'adresse IP.</strong></p>
+<p>En l'absence de fournisseur VPN, trois options sont possibles :</p>
+<h3 id="ii1-prendre-un-vpn-payant-recommande-pour-qbittorrent-le-p2p">II.1 Prendre un VPN payant (recommandé pour <code>qBittorrent</code> / le P2P)</h3>
+<p>Les VPN gratuits bloquent généralement le trafic BitTorrent ou imposent des limites de débit/volume qui les rendent peu adaptés à un conteneur tournant 24/7. Pour Gluetun, les plus simples à configurer en WireGuard sont :</p>
+<ul>
+<li><strong>ProtonVPN</strong> (souvent utilisé avec Gluetun, supporte le <em>port forwarding</em> sur les offres payantes),</li>
+<li><strong>Mullvad</strong> (sans compte email, tarif fixe mensuel, très simple en WireGuard),</li>
+<li><strong>AirVPN</strong> (très orienté P2P et <em>port forwarding</em>).</li>
+</ul>
+<h3 id="ii2-utiliser-un-vpn-gratuit-compatible-avec-de-fortes-limites">II.2 Utiliser un VPN gratuit compatible (avec de fortes limites)</h3>
+<p>Certains fournisseurs comme <strong>ProtonVPN (offre gratuite)</strong> proposent un fichier de configuration OpenVPN/WireGuard utilisable dans Gluetun, <strong>mais</strong> le trafic P2P (<code>qBittorrent</code>) y est bloqué — cela ne sert donc que pour du trafic web classique (ex. un scraper ou un navigateur), pas pour des téléchargements torrent.</p>
+<h3 id="ii3-se-passer-de-gluetun-pour-linstant">II.3 Se passer de Gluetun pour l'instant</h3>
+<p>C'est encore plus simple : <strong>supprimez complètement le conteneur <code>gluetun</code></strong> et lancez <strong>qBittorrent tout seul</strong> en exposant ses ports directement dans son propre <code>compose.yml</code>.</p>
+<p>Voici la configuration minimale :</p>
+<pre><code class="language-yaml">services:
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    container_name: qbittorrent
+    environment:
+      # Adapter PUID/PGID à l'UID/GID de l'utilisateur 'apps' (vérifier avec `id -u` et `id -g`)
+      - PUID=1001
+      - PGID=1001
+      - TZ=Europe/Paris
+      - WEBUI_PORT=8080
+    volumes:
+      - ./qbittorrent:/config:Z
+      - ./downloads:/downloads:Z
+    ports:
+      - &quot;192.168.1.46:8080:8080&quot;   # Interface web (accessible sur le LAN)
+      - &quot;6881:6881&quot;                # Trafic BitTorrent TCP
+      - &quot;6881:6881/udp&quot;            # Trafic BitTorrent UDP
+    restart: unless-stopped
+</code></pre>
+<h4 id="ii31-ce-qui-change-par-rapport-a-la-version-avec-gluetun">II.3.1 Ce qui change par rapport à la version avec Gluetun</h4>
+<ul>
+<li><strong>Plus de <code>network_mode: "service:gluetun"</code></strong> ni de <code>depends_on:</code> : qBittorrent utilise directement le réseau par défaut de Podman et la connexion Internet classique.</li>
+<li><strong>Les ports <code>ports:</code> sont déplacés sur <code>qbittorrent</code></strong> (<code>8080</code> pour l'interface web sur <code>192.168.1.46</code>, et <code>6881</code> TCP/UDP pour les échanges BitTorrent).</li>
+<li><strong>Plus besoin de <code>NET_ADMIN</code> ni de <code>/dev/net/tun</code></strong>.</li>
+</ul>
+<h4 id="ii32-pour-lappliquer-et-verifier">II.3.2 Pour l'appliquer et vérifier</h4>
+<ol>
+<li><strong>Si une stack avec Gluetun est déjà en place</strong>, arrêtez-la (<code>podman-compose down</code>), puis modifiez votre <code>compose.yml</code> avec le bloc ci-dessus.</li>
+<li><strong>Démarrez qBittorrent :</strong></li>
+</ol>
+<p><code>shell
+   podman-compose up -d</code></p>
+<p><em>Vérification :</em> <code>podman ps</code> affiche uniquement <code>qbittorrent</code> avec le statut <code>Up</code>, et <code>http://192.168.1.46:8080</code> s'ouvre dans le navigateur (n'oubliez pas d'ouvrir le port <code>8080/tcp</code> dans <code>firewalld</code> si ce n'est pas déjà fait).</p>
+<p><em>(Note : sans VPN, l'adresse IP publique sera visible par les autres pairs sur les téléchargements BitTorrent. Ce n'est pas un problème pour des fichiers libres de droits ou des distributions Linux, mais à garder en tête selon l'usage.)</em></p>
+<p>Sans abonnement VPN :
+- <strong>Ne déployez pas Gluetun</strong> : lancez <code>qBittorrent</code> directement en standalone (comme dans la config ci-dessus).
+- Il sera toujours possible d'ajouter Gluetun plus tard en 5 minutes le jour où un fichier WireGuard ou des identifiants VPN seront disponibles, simplement en rebranchant <code>network_mode: "service:gluetun"</code> dans le <code>compose.yml</code>.</p>
+<p><em>(À noter : si l'objectif est de se connecter <strong>à distance</strong> au serveur <code>miniia</code> depuis l'extérieur sans exposer de ports — comme Cockpit ou Open WebUI — ce n'est pas Gluetun qu'il faut, mais un VPN entrant auto-hébergé comme <strong>WireGuard</strong> ou <strong>Tailscale</strong>, qui sont gratuits et sans abonnement.)</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
