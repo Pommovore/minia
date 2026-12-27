@@ -1,0 +1,36 @@
+# Extrait à ajouter dans ~/stacks/web/compose.yml (sous "services:")
+# Il se connecte au réseau interne "web_net" déjà utilisé par caddy et crowdsec.
+
+  oauth2-proxy:
+    image: quay.io/oauth2-proxy/oauth2-proxy:v7.6.0
+    container_name: oauth2-proxy
+    environment:
+      - OAUTH2_PROXY_PROVIDER=google
+      - OAUTH2_PROXY_CLIENT_ID=${OAUTH2_PROXY_CLIENT_ID}
+      - OAUTH2_PROXY_CLIENT_SECRET=${OAUTH2_PROXY_CLIENT_SECRET}
+      - OAUTH2_PROXY_COOKIE_SECRET=${OAUTH2_PROXY_COOKIE_SECRET}
+
+      # URL de redirection (remplacer mondomaine.fr par votre domaine)
+      - OAUTH2_PROXY_REDIRECT_URL=https://mondomaine.fr/oauth2/callback
+
+      # Configuration du cookie d'identification
+      - OAUTH2_PROXY_COOKIE_NAME=_miniia_auth
+      - OAUTH2_PROXY_COOKIE_SECURE=true
+      - OAUTH2_PROXY_COOKIE_HTTPONLY=true
+      - OAUTH2_PROXY_COOKIE_SAMESITE=lax
+      - OAUTH2_PROXY_COOKIE_EXPIRE=168h   # 7 jours avant reconnexion
+      - OAUTH2_PROXY_COOKIE_REFRESH=1h    # Rafraîchissement silencieux toutes les heures
+
+      # Écoute interne sur le réseau web_net uniquement
+      - OAUTH2_PROXY_HTTP_ADDRESS=0.0.0.0:4180
+      - OAUTH2_PROXY_REVERSE_PROXY=true
+      - OAUTH2_PROXY_SET_XAUTHREQUEST=true
+      - OAUTH2_PROXY_SKIP_PROVIDER_BUTTON=true
+
+      # Liste blanche stricte des comptes Google autorisés
+      - OAUTH2_PROXY_AUTHENTICATED_EMAILS_FILE=/etc/oauth2-proxy/allowed-emails.txt
+    volumes:
+      - ./allowed-emails.txt:/etc/oauth2-proxy/allowed-emails.txt:ro,Z
+    networks:
+      - web_net
+    restart: unless-stopped

@@ -16,7 +16,7 @@ Le serveur héberge plusieurs services en conteneurs Podman (mode _rootless_), c
 | **n8n** | Automatisations (mails, Discord, WhatsApp, webhooks) |
 | **Home Assistant** | Domotique auto-hébergée |
 | **Hermes Agent** | Agent IA autonome avec mémoire persistante, _skills_ et passerelle Discord |
-| **Caddy** + **CrowdSec** | Reverse proxy HTTPS et blocage automatique des attaques |
+| **Caddy** + **CrowdSec** + **oauth2-proxy** | Reverse proxy HTTPS, blocage des attaques et portail des services protégé par Google OAuth2 + cookie |
 | **Gluetun** + **qBittorrent** | Torrent sortant exclusivement par VPN WireGuard (_kill-switch_) |
 | **Forgejo** | Serveur Git léger avec interface web et miroirs GitHub |
 | **Tailscale** / **WireGuard** | Accès distant sans exposition de ports sur la box |
@@ -34,7 +34,7 @@ docs/
 │   ├── P2 Halogen-flash-server   Serveur IA, limite mémoire GPU, annexes (disque, crash, pare-feu)
 │   ├── P3 Open WebUI             Chat conversationnel branché sur l'IA (+ SearXNG)
 │   ├── P4 n8n et Home Assistant  Automatisations et domotique
-│   ├── P5 serveur WEB            Caddy, CrowdSec, Livebox, firewalld
+│   ├── P5 serveur WEB            Caddy, CrowdSec, oauth2-proxy (Google + cookie), Livebox, firewalld
 │   ├── P6 VPN                    Tailscale vs WireGuard, subnet router
 │   ├── P7 Serveur Torrent        Gluetun + qBittorrent (avec ou sans VPN)
 │   ├── P8 serveur Git            Forgejo, reverse proxy Caddy et miroirs GitHub
@@ -43,6 +43,7 @@ docs/
     ├── P0 Check de l'état du serveur  Commandes de diagnostic et santé système/conteneurs
     ├── P1 Maintenir Fedora            Mises à jour de Fedora, correctifs automatiques
     └── P2 Firewall                    Services par défaut et règles firewalld
+web/                              Portail Bootstrap des services Podman et config oauth2-proxy/Caddy
 mkdocs.yml                        Configuration du site (MkDocs Material)
 .github/workflows/ci.yml          Déploiement automatique sur GitHub Pages
 ```

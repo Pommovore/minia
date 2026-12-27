@@ -1,10 +1,10 @@
 ## I. Présentation et choix technique
 
-Pour héberger un serveur Git personnel avec une interface web légère sur **Fedora Server** (`miniia`) avec **Podman** (mode _rootless_ sous l'utilisateur `apps`), la solution la plus adaptée est **Forgejo**.
+Pour héberger un serveur Git personnel avec une interface web légère sur **Fedora Server** (`<HOSTNAME>`) avec **Podman** (mode _rootless_ sous l'utilisateur `apps`), la solution la plus adaptée est **Forgejo**.
 
 - **Léger et autonome :** un seul conteneur, base de données **SQLite** intégrée (aucun serveur PostgreSQL/MySQL à maintenir) et environ 100–150 Mo de RAM.
 - **Interface web complète :** dépôts, historique, comparaison de branches, _Pull Requests_, _Issues_, gestion des clés SSH et jetons d'accès.
-- **Ports sans conflit sur `miniia` :**
+- **Ports sans conflit sur `<HOSTNAME>` :**
   - **`3001`** pour l'interface web et Git HTTP (`3000` étant déjà utilisé par Open WebUI).
   - **`2222`** pour Git via SSH (`22` étant déjà utilisé par le SSH de Fedora).
 
@@ -12,7 +12,7 @@ Pour héberger un serveur Git personnel avec une interface web légère sur **Fe
 
 ## II. Installation
 
-### II.1 Ouvrir les ports `3001` et `2222` dans `firewalld` (en tant que `jack`)
+### II.1 Ouvrir les ports `3001` et `2222` dans `firewalld` (en tant que `<USER>`)
 
 Pour accéder à Forgejo depuis le réseau local (`madgamer2`), autorisez les ports `3001/tcp` et `2222/tcp` dans le pare-feu Fedora :
 
@@ -84,13 +84,13 @@ _Vérification :_ `podman ps` affiche `forgejo` avec le statut `Up`. Appuyez sur
 
 ### II.5 Configuration initiale dans le navigateur
 
-1. Ouvrez [http://192.168.1.46:3001](http://192.168.1.46:3001) depuis `madgamer2`.
+1. Ouvrez [http://<IP_HOST>:3001](http://<IP_HOST>:3001) depuis `madgamer2`.
 2. Sur la page d'installation, vérifiez les champs suivants :
    - **Type de base de données :** `SQLite3` (déjà sélectionné par défaut).
-   - **Domaine du serveur :** `192.168.1.46`
+   - **Domaine du serveur :** `<IP_HOST>`
    - **Port d'écoute SSH :** `2222`
    - **Port d'écoute HTTP :** `3000` _(port interne du conteneur, ne pas changer)_
-   - **URL de base de Forgejo :** `http://192.168.1.46:3001/`
+   - **URL de base de Forgejo :** `http://<IP_HOST>:3001/`
 3. Dépliez **Paramètres du compte administrateur** tout en bas pour créer votre compte admin immédiatement (recommandé).
 4. Cliquez sur **Installer Forgejo**.
 
@@ -104,11 +104,11 @@ _Vérification :_ `podman ps` affiche `forgejo` avec le statut `Up`. Appuyez sur
 
 - **En HTTP :**
   ```shell
-  git clone http://192.168.1.46:3001/<utilisateur>/<depot>.git
+  git clone http://<IP_HOST>:3001/<utilisateur>/<depot>.git
   ```
 - **En SSH** (après avoir ajouté votre clé publique dans **Paramètres → Clés SSH / GPG**) :
   ```shell
-  git clone ssh://git@192.168.1.46:2222/<utilisateur>/<depot>.git
+  git clone ssh://git@<IP_HOST>:2222/<utilisateur>/<depot>.git
   ```
 
 ### III.2 Mise à jour et sauvegarde
@@ -132,7 +132,7 @@ Si vous souhaitez accéder à Forgejo via un sous-domaine (ex. `git.mondomaine.f
    git.mondomaine.fr {
        route {
            crowdsec
-           reverse_proxy 192.168.1.46:3001
+           reverse_proxy <IP_HOST>:3001
        }
    }
    ```
@@ -150,7 +150,7 @@ Forgejo intègre nativement la gestion des miroirs dans les deux sens, sans avoi
 
 ### V.1 GitHub → Forgejo (Miroir entrant / sauvegarde locale)
 
-Utile pour conserver automatiquement une copie à jour de vos dépôts GitHub sur `miniia` :
+Utile pour conserver automatiquement une copie à jour de vos dépôts GitHub sur `<HOSTNAME>` :
 
 1. Dans Forgejo, cliquez sur **+** (en haut à droite) → **Nouvelle migration** → **GitHub**.
 2. Saisissez l'URL du dépôt GitHub (et un **Personal Access Token** GitHub si le dépôt est privé).
@@ -159,7 +159,7 @@ Utile pour conserver automatiquement une copie à jour de vos dépôts GitHub su
 
 ### V.2 Forgejo → GitHub (Miroir sortant / _Push Mirror_)
 
-Utile pour travailler en priorité sur votre serveur local `miniia` tout en gardant un miroir public ou sauvegardé sur GitHub :
+Utile pour travailler en priorité sur votre serveur local `<HOSTNAME>` tout en gardant un miroir public ou sauvegardé sur GitHub :
 
 1. Créez un dépôt vide correspondant sur GitHub.
 2. Sur GitHub, générez un **Personal Access Token (PAT)** (*Fine-grained token* avec droit **Contents: Read and write** sur le dépôt concerné).

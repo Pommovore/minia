@@ -35,6 +35,7 @@ Un client torrent (qBittorrent, Transmission, Deluge) établit des centaines de 
 - **Reverse proxy strict** : placez un reverse proxy léger en frontal (ex. **Caddy** ou **Traefik** dans un conteneur) pour gérer le HTTPS (TLS) automatiquement et ne laissez passer que les domaines/chemins prévus.
 - **Masquer l'IP et filtrer** : si les services web sont publics, passer par un tunnel (comme **Cloudflare Tunnel** ou un petit VPS en frontal avec **CrowdSec**) évite d'ouvrir les ports 80/443 directement sur la Livebox.
 - **CrowdSec** : plus moderne que Fail2ban, il analyse les logs du reverse proxy et bloque automatiquement les IP connues pour des scans ou tentatives d'exploitation (en mode collaboratif).
+- **Authentification Google (`oauth2-proxy`)** : protège l'accès aux pages sensibles (comme le portail des services) via `forward_auth` dans Caddy, un cookie de session chiffré (`HttpOnly`, `Secure`, `SameSite=Lax`) et une liste blanche stricte d'adresses Google autorisées. En l'absence de cookie valide, seule une page d'accueil publique minimale est affichée.
 - **Pare-feu (`firewalld`)** : n'autorisez que le strict nécessaire. Sur Fedora, `firewalld` est actif par défaut.
 
 ---

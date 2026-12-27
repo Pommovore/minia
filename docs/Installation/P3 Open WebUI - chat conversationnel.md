@@ -30,11 +30,11 @@ Une fois le moteur configuré côté administrateur :
 
 ## II. Installation d'Open WebUI
 
-### II.1 Ouvrir le port `3000` dans le pare-feu Fedora (en tant que `jack`)
+### II.1 Ouvrir le port `3000` dans le pare-feu Fedora (en tant que `<USER>`)
 
 Pour pouvoir ouvrir l'interface d'Open WebUI depuis le PC principal (`madgamer2`), autorisez le port `3000/tcp` dans `firewalld`.
 
-1. Connectez-vous en SSH sur `miniia` avec `jack` (ou via le terminal Cockpit) et lancez :
+1. Connectez-vous en SSH sur `<HOSTNAME>` avec `<USER>` (ou via le terminal Cockpit) et lancez :
    ```shell
    sudo firewall-cmd --permanent --add-port=3000/tcp
    sudo firewall-cmd --reload
@@ -51,7 +51,7 @@ Rangez Open WebUI dans son propre dossier `~/stacks/open-webui`, séparé de `~/
    ```shell
    sudo -iu apps
    ```
-   _Vérification :_ l'invite de commande commence maintenant par `apps@miniia:~`.
+   _Vérification :_ l'invite de commande commence maintenant par `apps@<HOSTNAME>:~`.
 2. Créez le dossier de la stack et le sous-dossier pour sauvegarder les conversations et réglages :
    ```shell
    mkdir -p ~/stacks/open-webui/data
@@ -97,7 +97,7 @@ Ce fichier indique à Podman quelle image télécharger, quels dossiers partager
    ```
 
    _Ce que font les lignes importantes :_
-   - `3000:8080` : rend le port interne `8080` d'Open WebUI accessible sur le port `3000` (via [http://192.168.1.46:3000](http://192.168.1.46:3000) sur le LAN, `localhost:3000` en tunnel SSH, ou l'IP VPN), tout en restant filtré par `firewalld` et non exposé sur la Livebox.
+   - `3000:8080` : rend le port interne `8080` d'Open WebUI accessible sur le port `3000` (via [http://<IP_HOST>:3000](http://<IP_HOST>:3000) sur le LAN, `localhost:3000` en tunnel SSH, ou l'IP VPN), tout en restant filtré par `firewalld` et non exposé sur la Livebox.
    - `OPENAI_API_BASE_URL=http://halogen-flash-server:8731/v1` : indique à Open WebUI de parler directement au conteneur IA par son nom sur le réseau privé.
    - `ENABLE_OLLAMA_API=false` : évite qu'Open WebUI tente de joindre un serveur Ollama inexistant (`localhost:11434`) et génère des erreurs dans les logs.
    - `WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY}` : conserve les sessions utilisateurs entre deux redémarrages ou mises à jour de l'image.
@@ -134,7 +134,7 @@ Avant de lancer Open WebUI, vérifiez que le conteneur IA tourne bien sur le ré
 
 ### II.6 Premier accès et test depuis le PC (`madgamer2`)
 
-1. Ouvrez un navigateur sur `madgamer2` et allez à l'adresse : [http://192.168.1.46:3000](http://192.168.1.46:3000)
+1. Ouvrez un navigateur sur `madgamer2` et allez à l'adresse : [http://<IP_HOST>:3000](http://<IP_HOST>:3000)
 2. Créez le **compte administrateur** (le tout premier compte créé sur Open WebUI devient automatiquement administrateur).
 3. Une fois dans l'interface de chat, cliquez sur le sélecteur de modèle en haut à gauche et sélectionnez **`halogen-qwen3.8-flash-next`**.
 4. _Vérification :_ envoyez un message simple comme « bonjour » — le modèle doit répondre en quelques secondes.

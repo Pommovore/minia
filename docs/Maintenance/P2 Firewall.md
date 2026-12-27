@@ -1,7 +1,7 @@
 # I. Configuration de Fedora par défaut : `cockpit` &  `dhcpv6-client`
 Ce sont deux services réseau activés par défaut sur Fedora Server, chacun ayant un rôle bien précis dans le pare-feu (`firewalld`) :
 
-- **`cockpit`** (port **9090/tcp**) : c'est l'interface web d'administration du serveur (`[https://192.168.1.46:9090](https://192.168.1.46:9090)`). Elle permet de surveiller le CPU/RAM/disque, consulter les logs système, gérer les mises à jour ou ouvrir un terminal depuis un navigateur. C'est grâce à cette règle que l'accès est possible sur le réseau local.
+- **`cockpit`** (port **9090/tcp**) : c'est l'interface web d'administration du serveur (`[https://<IP_HOST>:9090](https://<IP_HOST>:9090)`). Elle permet de surveiller le CPU/RAM/disque, consulter les logs système, gérer les mises à jour ou ouvrir un terminal depuis un navigateur. C'est grâce à cette règle que l'accès est possible sur le réseau local.
 
 - **`dhcpv6-client`** (port **546/udp**) : c'est le service qui permet à Fedora de recevoir automatiquement une **adresse IPv6** (et ses paramètres DNS) de la Livebox via le protocole DHCPv6. Il ne sert pas à administrer le serveur et n'expose aucune interface : il gère simplement l'obtention de l'adresse IPv6 de la machine.
 
@@ -9,7 +9,7 @@ Ce sont deux services réseau activés par défaut sur Fedora Server, chacun aya
 
 ## II.1. Ouvrir les ports 80 et 443 dans `firewalld`
 
-Lancez ces trois commandes avec `jack` :
+Lancez ces trois commandes avec `<USER>` :
 
 ```shell
 sudo firewall-cmd --permanent --add-service=http

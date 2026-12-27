@@ -1,0 +1,61 @@
+# Remplacer mondomaine.fr par le vrai nom de domaine (ex: miniia.mondomaine.fr)
+# Note : Google OAuth2 exige un nom de domaine en HTTPS (pas d'IP brute <IP_HOST>)
+# sauf en localhost pour des tests locaux.
+{
+    crowdsec {
+        api_url http://crowdsec:8080
+        api_key {env.CROWDSEC_API_KEY}
+        ticker_interval 15s
+    }
+}
+
+mondomaine.fr {
+    # Logs JSON avec rotation pour CrowdSec
+    log {
+        output file /var/log/caddy/access.log {
+            roll_size 10mb
+            roll_keep 5
+        }
+        format json
+    }
+
+    # En-têtes de sécurité HTTP
+    header {
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+
+    # Vérification CrowdSec puis authentification Google via oauth2-proxy
+    route {
+        crowdsec
+
+        # Endpoints OAuth2 (login, callback Google, userinfo, sign_out)
+        handle /oauth2/* {
+            reverse_proxy oauth2-proxy:4180 {
+                header_up X-Real-IP {remote_host}
+                header_up X-Forwarded-Uri {uri}
+            }
+        }
+
+        # Toutes les autres requêtes exigent un cookie de session valide
+        handle {
+            forward_auth oauth2-proxy:4180 {
+                uri /oauth2/auth
+                header_up X-Real-IP {remote_host}
+                copy_headers X-Auth-Request-User X-Auth-Request-Email
+
+                @error status 401
+                handle_response @error {
+                    rewrite * /login.html
+                    root * /srv/public
+                    file_server
+                }
+            }
+
+            root * /srv/site
+            file_server
+        }
+    }
+}

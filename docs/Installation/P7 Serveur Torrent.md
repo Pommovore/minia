@@ -142,7 +142,7 @@ services:
       - ./qbittorrent:/config:Z
       - ./downloads:/downloads:Z
     ports:
-      - "192.168.1.46:8080:8080"   # Interface web (accessible sur le LAN)
+      - "<IP_HOST>:8080:8080"   # Interface web (accessible sur le LAN)
       - "6881:6881"                # Trafic BitTorrent TCP
       - "6881:6881/udp"            # Trafic BitTorrent UDP
     restart: unless-stopped
@@ -151,7 +151,7 @@ services:
 #### II.3.1 Ce qui change par rapport à la version avec Gluetun
 
 - **Plus de `network_mode: "service:gluetun"`** ni de `depends_on:` : qBittorrent utilise directement le réseau par défaut de Podman et la connexion Internet classique.
-- **Les ports `ports:` sont déplacés sur `qbittorrent`** (`8080` pour l'interface web sur `192.168.1.46`, et `6881` TCP/UDP pour les échanges BitTorrent).
+- **Les ports `ports:` sont déplacés sur `qbittorrent`** (`8080` pour l'interface web sur `<IP_HOST>`, et `6881` TCP/UDP pour les échanges BitTorrent).
 - **Plus besoin de `NET_ADMIN` ni de `/dev/net/tun`**.
 
 #### II.3.2 Pour l'appliquer et vérifier
@@ -163,7 +163,7 @@ services:
    podman-compose up -d
    ```
 
-   _Vérification :_ `podman ps` affiche uniquement `qbittorrent` avec le statut `Up`, et `http://192.168.1.46:8080` s'ouvre dans le navigateur (n'oubliez pas d'ouvrir le port `8080/tcp` dans `firewalld` si ce n'est pas déjà fait).
+   _Vérification :_ `podman ps` affiche uniquement `qbittorrent` avec le statut `Up`, et `http://<IP_HOST>:8080` s'ouvre dans le navigateur (n'oubliez pas d'ouvrir le port `8080/tcp` dans `firewalld` si ce n'est pas déjà fait).
 
 _(Note : sans VPN, l'adresse IP publique sera visible par les autres pairs sur les téléchargements BitTorrent. Ce n'est pas un problème pour des fichiers libres de droits ou des distributions Linux, mais à garder en tête selon l'usage.)_
 
@@ -171,4 +171,4 @@ Sans abonnement VPN :
 - **Ne déployez pas Gluetun** : lancez `qBittorrent` directement en standalone (comme dans la config ci-dessus).
 - Il sera toujours possible d'ajouter Gluetun plus tard en 5 minutes le jour où un fichier WireGuard ou des identifiants VPN seront disponibles, simplement en rebranchant `network_mode: "service:gluetun"` dans le `compose.yml`.
 
-_(À noter : si l'objectif est de se connecter **à distance** au serveur `miniia` depuis l'extérieur sans exposer de ports — comme Cockpit ou Open WebUI — ce n'est pas Gluetun qu'il faut, mais un VPN entrant auto-hébergé comme **WireGuard** ou **Tailscale**, qui sont gratuits et sans abonnement.)_
+_(À noter : si l'objectif est de se connecter **à distance** au serveur `<HOSTNAME>` depuis l'extérieur sans exposer de ports — comme Cockpit ou Open WebUI — ce n'est pas Gluetun qu'il faut, mais un VPN entrant auto-hébergé comme **WireGuard** ou **Tailscale**, qui sont gratuits et sans abonnement.)_

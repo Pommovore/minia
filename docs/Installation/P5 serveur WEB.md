@@ -27,7 +27,7 @@ mkdir -p ~/stacks/web/{caddy_data,caddy_config,crowdsec_db,crowdsec_config/acqui
 
 _Vérification :_ saisissez `ls -la ~/stacks/web` — tous les sous-dossiers créés doivent apparaître et appartenir à l'utilisateur `apps`.
 
-2. **Autoriser les ports privilégiés (`80` et `443`) pour Podman en mode _rootless_** (depuis le compte administrateur `jack` avec `sudo`) :
+2. **Autoriser les ports privilégiés (`80` et `443`) pour Podman en mode _rootless_** (depuis le compte administrateur `<USER>` avec `sudo`) :
 
 Linux bloque par défaut l'écoute sur les ports inférieurs à `1024` pour un utilisateur standard. Exécutez ces commandes **avant** de démarrer Caddy :
 
@@ -43,7 +43,7 @@ _Vérification :_ `sysctl net.ipv4.ip_unprivileged_port_start` doit renvoyer `ne
 En mode _rootless_, `restart: unless-stopped` ne relance pas les conteneurs après un redémarrage tant que `apps` n'a pas de session active :
 
 ```shell
-# Depuis jack (sudo) :
+# Depuis <USER> (sudo) :
 sudo loginctl enable-linger apps
 
 # Depuis apps :
@@ -387,7 +387,7 @@ _Vérification :_ saisissez `podman ps` — les deux conteneurs (`caddy` et `cro
 
 ### I.3 Étape 3 : Le pare-feu Fedora (`firewalld`)
 
-Ouvrez les ports HTTP (`80/tcp`) et HTTPS (`443/tcp` et `443/udp` pour HTTP/3) dans le pare-feu Fedora depuis le compte administrateur (`jack` avec `sudo`) :
+Ouvrez les ports HTTP (`80/tcp`) et HTTPS (`443/tcp` et `443/udp` pour HTTP/3) dans le pare-feu Fedora depuis le compte administrateur (`<USER>` avec `sudo`) :
 
 ```shell
 # Ouvrir les ports 80 et 443 dans le pare-feu
@@ -430,19 +430,19 @@ Le bouncer `caddy-bouncer` doit apparaître comme actif, et des statistiques de 
 
 ## II. Configuration de la Livebox et du serveur
 
-Pour ouvrir et rediriger uniquement les ports **80** et **443** vers **`miniia`** (`192.168.1.46`), il faut intervenir à deux endroits : **sur la Livebox** (pour que le trafic venu d'Internet arrive jusqu'à `miniia`) et **sur Fedora** (`firewalld`, pour que le serveur accepte ce trafic).
+Pour ouvrir et rediriger uniquement les ports **80** et **443** vers **`<HOSTNAME>`** (`<IP_HOST>`), il faut intervenir à deux endroits : **sur la Livebox** (pour que le trafic venu d'Internet arrive jusqu'à `<HOSTNAME>`) et **sur Fedora** (`firewalld`, pour que le serveur accepte ce trafic).
 
-### II.1 Fixer l'IP locale de `miniia` et rediriger les ports 80/443 sur la Livebox
+### II.1 Fixer l'IP locale de `<HOSTNAME>` et rediriger les ports 80/443 sur la Livebox
 
 1. **Connectez-vous à l'interface d'administration de la Livebox** : ouvrez un navigateur sur le réseau local et allez sur [http://192.168.1.1](http://192.168.1.1). Utilisez le mot de passe administrateur (souvent indiqué sur l'étiquette au dos ou sous la Livebox s'il n'a pas été modifié). _Vérification :_ le tableau de bord de la Livebox s'affiche.
     
-2. **Fixez l'adresse IP `192.168.1.46` (bail DHCP statique)** _(Indispensable pour que la Livebox ne donne pas une autre IP à `miniia` après une coupure de courant)._
+2. **Fixez l'adresse IP `<IP_HOST>` (bail DHCP statique)** _(Indispensable pour que la Livebox ne donne pas une autre IP à `<HOSTNAME>` après une coupure de courant)._
     
     - Allez dans **Mes équipements** (ou **Réseau → DHCP** selon le modèle de Livebox).
         
-    - Sélectionnez **`miniia`**, activez l'option d'**IP fixe / bail statique** et vérifiez qu'il est bien associé à **`192.168.1.46`**, puis enregistrez.
+    - Sélectionnez **`<HOSTNAME>`**, activez l'option d'**IP fixe / bail statique** et vérifiez qu'il est bien associé à **`<IP_HOST>`**, puis enregistrez.
         
-    - _Vérification :_ `miniia` apparaît avec la mention IP statique / fixe dans la liste DHCP.
+    - _Vérification :_ `<HOSTNAME>` apparaît avec la mention IP statique / fixe dans la liste DHCP.
         
 3. **Créez les règles de redirection (NAT/PAT)**
     
@@ -458,7 +458,7 @@ Pour ouvrir et rediriger uniquement les ports **80** et **443** vers **`miniia`*
             
         - **Protocole :** `TCP`
             
-        - **Équipement / IP de destination :** `miniia` (`192.168.1.46`)
+        - **Équipement / IP de destination :** `<HOSTNAME>` (`<IP_HOST>`)
             
     - Créez une seconde règle pour **HTTPS** :
         
@@ -470,16 +470,16 @@ Pour ouvrir et rediriger uniquement les ports **80** et **443** vers **`miniia`*
             
         - **Protocole :** `TCP`
             
-        - **Équipement / IP de destination :** `miniia` (`192.168.1.46`)
+        - **Équipement / IP de destination :** `<HOSTNAME>` (`<IP_HOST>`)
             
     - Cliquez sur **Ajouter / Enregistrer** pour chaque règle.
         
-    - _Vérification :_ le tableau NAT/PAT affiche bien ces **deux seules lignes** pointant vers `miniia` (`192.168.1.46`), et aucun autre port (`22`, `9090`, `3000`, `8731`) n'y figure.
+    - _Vérification :_ le tableau NAT/PAT affiche bien ces **deux seules lignes** pointant vers `<HOSTNAME>` (`<IP_HOST>`), et aucun autre port (`22`, `9090`, `3000`, `8731`) n'y figure.
         
 
 ### II.2 Vérifier `firewalld` et les ports privilégiés sur Fedora
 
-Si les étapes **I.1** et **I.3** ont déjà été appliquées, vérifiez simplement depuis `jack` que le pare-feu et le paramètre système sont bien actifs :
+Si les étapes **I.1** et **I.3** ont déjà été appliquées, vérifiez simplement depuis `<USER>` que le pare-feu et le paramètre système sont bien actifs :
 
 ```shell
 sudo firewall-cmd --list-services
@@ -493,7 +493,7 @@ La sortie doit afficher **`http`** et **`https`** dans la liste des services aut
 Depuis un **Pixel 8 en 4G/5G** (Wi-Fi désactivé et Tailscale coupé), ouvrez [https://mondomaine.fr](https://mondomaine.fr) (en remplaçant par le vrai nom de domaine) dans le navigateur : si la page répond avec un certificat HTTPS valide, c'est que la chaîne **Livebox → `firewalld` → Caddy** fonctionne correctement.
 
 ### II.4 Explications détaillées
-Pour visualiser l'architecture mise en place sur `miniia`, la meilleure analogie est celle d'un **immeuble de bureaux avec un accueil et un service de sécurité**.
+Pour visualiser l'architecture mise en place sur `<HOSTNAME>`, la meilleure analogie est celle d'un **immeuble de bureaux avec un accueil et un service de sécurité**.
 
 #### II.4.1 Le schéma global
 
@@ -502,7 +502,7 @@ Internet / Wi-Fi local
          │
          ▼  (Ports 80 et 443)
 ┌────────────────────────────────────────────────────────┐
-│  Serveur Fedora (miniia - 192.168.1.46)                │
+│  Serveur Fedora (<HOSTNAME> - <IP_HOST>)                │
 │                                                        │
 │  ┌────────────────── Réseau privé : web_net ────────┐  │
 │  │                                                  │  │
@@ -536,7 +536,7 @@ Internet / Wi-Fi local
     
 - **Le réseau virtuel (`web_net`)** est une _ligne téléphonique interne_. Seuls `caddy` et `crowdsec` y sont branchés : `caddy` peut appeler `http://crowdsec:8080` sans que CrowdSec soit exposé sur le réseau Wi-Fi ou sur Internet.
     
-- **Les volumes (`./site`, `./caddy_data`, `caddy_logs`, etc.)** sont des _tiroirs persistants_ posés sur le disque dur de `miniia`. C'est ce qui survit quand on détruit ou met à jour un conteneur.
+- **Les volumes (`./site`, `./caddy_data`, `caddy_logs`, etc.)** sont des _tiroirs persistants_ posés sur le disque dur de `<HOSTNAME>`. C'est ce qui survit quand on détruit ou met à jour un conteneur.
     
 
 #### II.4.3 Le rôle de chaque acteur
@@ -545,7 +545,7 @@ Internet / Wi-Fi local
     
     - Il reçoit les visiteurs.
         
-    - Il gère automatiquement les certificats HTTPS (le cadenas vert via Let's Encrypt) dès que le domaine pointera vers `miniia`.
+    - Il gère automatiquement les certificats HTTPS (le cadenas vert via Let's Encrypt) dès que le domaine pointera vers `<HOSTNAME>`.
         
     - Il distribue les fichiers de `./site` (l'`index.html`) — et plus tard, il pourra aussi servir de _reverse proxy_ pour rediriger des sous-domaines vers les autres applications (qBittorrent, etc.).
         
@@ -593,4 +593,159 @@ Chaque étape corrigée correspondait à un maillon de cette chaîne :
     
 - **Clé API `.env`** : c'est le badge d'accès qui prouve à CrowdSec que la demande de la liste des bannis vient bien de Caddy.
     
-- **Erreurs `acme_client` (Let's Encrypt)** : tant que `miniia` est sur le Wi-Fi et que la Livebox ne renvoie pas encore les ports `80`/`443` vers `192.168.1.46`, Caddy ne peut pas prouver à Let's Encrypt qu'il est bien propriétaire de `mondomaine.fr`.
+- **Erreurs `acme_client` (Let's Encrypt)** : tant que `<HOSTNAME>` est sur le Wi-Fi et que la Livebox ne renvoie pas encore les ports `80`/`443` vers `<IP_HOST>`, Caddy ne peut pas prouver à Let's Encrypt qu'il est bien propriétaire de `mondomaine.fr`.
+
+---
+
+## III. Protéger l'accès par authentification Google (`oauth2-proxy` & cookie)
+
+Pour restreindre l'accès à la page d'accueil des services (`./site/index.html`) sans jamais exposer la liste des conteneurs aux visiteurs non connectés, on place le service **`oauth2-proxy`** derrière **Caddy** sur le réseau privé `web_net`.
+
+### III.1 Principe de fonctionnement
+
+1. **Vérification du cookie (`forward_auth`) :** à chaque requête, Caddy interroge `oauth2-proxy:4180/oauth2/auth` en interne pour vérifier la présence d'un cookie de session chiffré valide (`_miniia_auth`).
+2. **Absence de cookie (`401`) :** Caddy sert la page publique `./public/login.html` affichant un grand smiley, le message **« MiniIA est vivant ! »** et un bouton **Connexion** (`/oauth2/start?rd=/`).
+3. **Identification Google :** le visiteur s'authentifie via Google OAuth 2.0. Si son adresse e-mail figure dans la liste blanche `allowed-emails.txt`, `oauth2-proxy` délivre le cookie de session (`HttpOnly`, `Secure`, `SameSite=Lax`, valable 7 jours) et redirige vers `/`.
+4. **Accès autorisé :** Caddy sert la page protégée `./site/index.html` (liste Bootstrap des services Podman), avec l'adresse e-mail connectée et un bouton **Déconnexion** (`/oauth2/sign_out?rd=/`).
+
+> **Prérequis Google OAuth 2.0 :** Google impose un **nom de domaine en HTTPS** (ex. `https://mondomaine.fr`) pour l'URI de redirection ; une IP locale brute (`<IP_HOST>`) n'est pas acceptée en production.
+
+---
+
+### III.2 Créer les identifiants OAuth 2.0 chez Google
+
+1. Rendez-vous sur [Google Cloud Console](https://console.cloud.google.com/) → **APIs & Services → Credentials**.
+2. Créez un **OAuth 2.0 Client ID** de type **Web application**.
+3. Dans **Authorized redirect URIs**, ajoutez :
+   ```text
+   https://mondomaine.fr/oauth2/callback
+   ```
+4. Notez le **Client ID** et le **Client Secret**.
+
+---
+
+### III.3 Préparer les fichiers sur `<HOSTNAME>` (en tant que `apps`)
+
+Créez le dossier `public` pour la page de connexion et copiez les fichiers HTML (`web/index.html` et `web/login.html` du dépôt) :
+
+```shell
+mkdir -p ~/stacks/web/public
+```
+
+- Placez la page des services dans `~/stacks/web/site/index.html`.
+- Placez la page d'attente non authentifiée (« MiniIA est vivant ! ») dans `~/stacks/web/public/login.html`.
+
+Créez la liste blanche des comptes Google autorisés (`~/stacks/web/allowed-emails.txt`) :
+
+```shell
+cat <<'EOF' > ~/stacks/web/allowed-emails.txt
+ton.email@gmail.com
+EOF
+```
+
+Générez la clé secrète de chiffrement du cookie (32 octets encodés en base64 URL-safe) :
+
+```shell
+python3 -c 'import os,base64; print(base64.urlsafe_b64encode(os.urandom(32)).decode())'
+```
+
+Ajoutez les variables OAuth2 dans `~/stacks/web/.env` :
+
+```ini
+CROWDSEC_API_KEY=ta_cle_api_ici
+OAUTH2_PROXY_CLIENT_ID=1234567890-xxxxxxxxxxxxxxxx.apps.googleusercontent.com
+OAUTH2_PROXY_CLIENT_SECRET=GOCSPX-xxxxxxxxxxxxxxxxxxxxxxxx
+OAUTH2_PROXY_COOKIE_SECRET=cle_generee_ci_dessus
+```
+
+---
+
+### III.4 Mettre à jour `compose.yml` et `Caddyfile`
+
+#### 1. Dans `~/stacks/web/compose.yml`
+
+- Ajoutez le montage de `./public` dans les `volumes:` du service **`caddy`** :
+  ```yaml
+  - ./public:/srv/public:ro,Z
+  ```
+- Ajoutez le service **`oauth2-proxy`** sous `services:` :
+  ```yaml
+  oauth2-proxy:
+    image: quay.io/oauth2-proxy/oauth2-proxy:v7.6.0
+    container_name: oauth2-proxy
+    environment:
+      - OAUTH2_PROXY_PROVIDER=google
+      - OAUTH2_PROXY_CLIENT_ID=${OAUTH2_PROXY_CLIENT_ID}
+      - OAUTH2_PROXY_CLIENT_SECRET=${OAUTH2_PROXY_CLIENT_SECRET}
+      - OAUTH2_PROXY_COOKIE_SECRET=${OAUTH2_PROXY_COOKIE_SECRET}
+      - OAUTH2_PROXY_REDIRECT_URL=https://mondomaine.fr/oauth2/callback
+      - OAUTH2_PROXY_COOKIE_NAME=_miniia_auth
+      - OAUTH2_PROXY_COOKIE_SECURE=true
+      - OAUTH2_PROXY_COOKIE_HTTPONLY=true
+      - OAUTH2_PROXY_COOKIE_SAMESITE=lax
+      - OAUTH2_PROXY_COOKIE_EXPIRE=168h
+      - OAUTH2_PROXY_COOKIE_REFRESH=1h
+      - OAUTH2_PROXY_HTTP_ADDRESS=0.0.0.0:4180
+      - OAUTH2_PROXY_REVERSE_PROXY=true
+      - OAUTH2_PROXY_SET_XAUTHREQUEST=true
+      - OAUTH2_PROXY_SKIP_PROVIDER_BUTTON=true
+      - OAUTH2_PROXY_AUTHENTICATED_EMAILS_FILE=/etc/oauth2-proxy/allowed-emails.txt
+    volumes:
+      - ./allowed-emails.txt:/etc/oauth2-proxy/allowed-emails.txt:ro,Z
+    networks:
+      - web_net
+    restart: unless-stopped
+  ```
+
+#### 2. Dans `~/stacks/web/Caddyfile`
+
+Remplacez le bloc `route` par celui-ci (voir aussi [web/Caddyfile](../../web/Caddyfile)) :
+
+```caddy
+    route {
+        crowdsec
+
+        # Endpoints OAuth2 (login, callback Google, userinfo, sign_out)
+        handle /oauth2/* {
+            reverse_proxy oauth2-proxy:4180 {
+                header_up X-Real-IP {remote_host}
+                header_up X-Forwarded-Uri {uri}
+            }
+        }
+
+        # Vérification du cookie sur toutes les autres requêtes
+        handle {
+            forward_auth oauth2-proxy:4180 {
+                uri /oauth2/auth
+                header_up X-Real-IP {remote_host}
+                copy_headers X-Auth-Request-User X-Auth-Request-Email
+
+                @error status 401
+                handle_response @error {
+                    rewrite * /login.html
+                    root * /srv/public
+                    file_server
+                }
+            }
+
+            root * /srv/site
+            file_server
+        }
+    }
+```
+
+---
+
+### III.5 Démarrer et vérifier
+
+```shell
+cd ~/stacks/web
+podman-compose up -d
+podman ps
+```
+
+_Vérifications :_
+1. `podman ps` affiche `caddy`, `crowdsec` et `oauth2-proxy` avec le statut `Up`.
+2. En navigation privée sur `https://mondomaine.fr`, la page **« MiniIA est vivant ! »** s'affiche avec le smiley et le bouton **Connexion**.
+3. Après connexion avec un compte autorisé dans `allowed-emails.txt`, le cookie `_miniia_auth` est créé dans le navigateur et la liste des services Podman s'affiche.
+4. Cliquer sur **Déconnexion** (`/oauth2/sign_out?rd=/`) supprime le cookie et ramène sur la page **« MiniIA est vivant ! »**.

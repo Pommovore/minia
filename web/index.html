@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Podman — Services miniia (owner 1001)</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --cockpit-bg: #f0f0f0;
+      --cockpit-header: #151515;
+      --cockpit-border: #d2d2d2;
+      --cockpit-blue: #0066cc;
+      --cockpit-blue-hover: #004080;
+      --cockpit-green: #3e8635;
+      --cockpit-text: #151515;
+      --cockpit-muted: #6a6e73;
+    }
+
+    body {
+      background-color: var(--cockpit-bg);
+      color: var(--cockpit-text);
+      font-family: "Red Hat Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* Barre supérieure style Cockpit */
+    .cockpit-navbar {
+      background-color: var(--cockpit-header);
+      border-bottom: 2px solid var(--cockpit-blue);
+    }
+
+    .cockpit-navbar .navbar-brand {
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .cockpit-breadcrumb {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--cockpit-border);
+      font-size: 0.875rem;
+    }
+
+    .cockpit-card {
+      background-color: #ffffff;
+      border: 1px solid var(--cockpit-border);
+      border-radius: 3px;
+      box-shadow: 0 1px 2px rgba(3, 3, 3, 0.06);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--cockpit-green);
+      margin-right: 6px;
+    }
+
+    .table-cockpit thead th {
+      background-color: #fafafa;
+      border-bottom: 1px solid var(--cockpit-border);
+      color: var(--cockpit-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 0.75rem 1rem;
+    }
+
+    .table-cockpit tbody td {
+      padding: 0.85rem 1rem;
+      vertical-align: middle;
+      border-bottom: 1px solid #ededed;
+    }
+
+    .table-cockpit tbody tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .service-link {
+      color: var(--cockpit-blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .service-link:hover {
+      color: var(--cockpit-blue-hover);
+      text-decoration: underline;
+    }
+
+    .mono-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+
+    .port-badge {
+      background-color: #f0f4f8;
+      color: #1f2937;
+      border: 1px solid #d5dfe9;
+      font-weight: 500;
+    }
+
+    .btn-cockpit {
+      background-color: var(--cockpit-blue);
+      border-color: var(--cockpit-blue);
+      color: #ffffff;
+    }
+
+    .btn-cockpit:hover {
+      background-color: var(--cockpit-blue-hover);
+      border-color: var(--cockpit-blue-hover);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <!-- Masthead Cockpit -->
+  <nav class="navbar navbar-expand-lg navbar-dark cockpit-navbar px-3 py-2">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <i class="bi bi-boxes text-info"></i>
+        <span>miniia — Podman</span>
+      </a>
+      <div class="d-flex flex-wrap align-items-center gap-2 ms-auto">
+        <span class="badge text-bg-dark border border-secondary mono-code">
+          <i class="bi bi-hdd-network me-1"></i><IP_HOST>
+        </span>
+        <span class="badge text-bg-dark border border-secondary mono-code">
+          <i class="bi bi-person me-1"></i>owner=1001 (apps)
+        </span>
+        <a
+          href="https://<IP_HOST>:9090/podman#/?container=all&owner=1001"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-sm btn-outline-light"
+        >
+          <i class="bi bi-speedometer2 me-1"></i>Cockpit Podman
+        </a>
+        <div id="authUserBox" class="d-none align-items-center gap-2">
+          <span class="badge text-bg-secondary mono-code" id="authUserEmail"></span>
+          <a href="/oauth2/sign_out?rd=/" class="btn btn-sm btn-outline-danger" title="Se déconnecter">
+            <i class="bi bi-box-arrow-right me-1"></i>Déconnexion
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Fil d'Ariane -->
+  <div class="cockpit-breadcrumb px-3 py-2">
+    <div class="container-fluid d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><span class="text-muted">miniia</span></li>
+          <li class="breadcrumb-item"><span class="text-muted">Conteneurs Podman</span></li>
+          <li class="breadcrumb-item active fw-semibold" aria-current="page">Services déployés</li>
+        </ol>
+      </nav>
+      <span class="text-muted small">
+        Source : <code>podman ps</code> (utilisateur <code>apps</code>)
+      </span>
+    </div>
+  </div>
+
+  <!-- Contenu principal -->
+  <main class="container-fluid px-3 px-md-4 py-4">
+    <!-- Cartes de résumé -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="cockpit-card p-3 h-100">
+          <div class="text-muted small text-uppercase fw-semibold">Conteneurs</div>
+          <div class="fs-3 fw-bold mt-1" id="stat-total">8</div>
+          <div class="small text-muted">Stack complète</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="cockpit-card p-3 h-100">
+          <div class="text-muted small text-uppercase fw-semibold">Actifs</div>
+          <div class="fs-3 fw-bold mt-1 text-success">
+            <span class="status-dot"></span><span id="stat-running">8</span>
+          </div>
+          <div class="small text-muted">Statut Up</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="cockpit-card p-3 h-100">
+          <div class="text-muted small text-uppercase fw-semibold">Liens directs</div>
+          <div class="fs-3 fw-bold mt-1 text-primary" id="stat-linked">7</div>
+          <div class="small text-muted">Interfaces Web / API</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="cockpit-card p-3 h-100">
+          <div class="text-muted small text-uppercase fw-semibold">Hôte LAN</div>
+          <div class="fs-5 fw-bold mt-2 mono-code"><IP_HOST></div>
+          <div class="small text-muted">Fedora Server</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carte principale liste des conteneurs -->
+    <div class="cockpit-card">
+      <!-- Barre d'outils -->
+      <div class="p-3 border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <h1 class="h5 mb-0 fw-semibold me-2">Conteneurs</h1>
+          <div class="input-group input-group-sm" style="width: 260px;">
+            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+            <input
+              type="search"
+              id="searchInput"
+              class="form-control"
+              placeholder="Filtrer par nom, image ou port..."
+              aria-label="Filtrer les conteneurs"
+            />
+          </div>
+          <select id="categoryFilter" class="form-select form-select-sm" style="width: auto;">
+            <option value="all">Toutes les catégories</option>
+            <option value="IA">IA & LLM</option>
+            <option value="Web & Sécurité">Web & Sécurité</option>
+            <option value="Automatisation & Domotique">Automatisation & Domotique</option>
+            <option value="Dev & Téléchargement">Dev & Téléchargement</option>
+          </select>
+        </div>
+
+        <div class="btn-group btn-group-sm" role="group" aria-label="Mode d'affichage">
+          <button type="button" class="btn btn-outline-secondary active" id="btnTableView">
+            <i class="bi bi-table me-1"></i>Tableau
+          </button>
+          <button type="button" class="btn btn-outline-secondary" id="btnCardView">
+            <i class="bi bi-grid-3x3-gap me-1"></i>Cartes
+          </button>
+        </div>
+      </div>
+
+      <!-- Vue Tableau (style Cockpit Podman) -->
+      <div id="tableView" class="table-responsive">
+        <table class="table table-cockpit mb-0">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Image</th>
+              <th>Ports</th>
+              <th>État</th>
+              <th class="text-end">Accès</th>
+            </tr>
+          </thead>
+          <tbody id="servicesTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Vue Cartes -->
+      <div id="cardView" class="p-3 d-none">
+        <div class="row g-3" id="servicesCardGrid"></div>
+      </div>
+
+      <!-- État vide -->
+      <div id="emptyState" class="p-4 text-center text-muted d-none">
+        <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+        Aucun service ne correspond à votre filtre.
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const SERVICES = [
+      {
+        name: "halogen-flash-server",
+        id: "f343325db223",
+        category: "IA",
+        description: "Serveur d'inférence LLM local (API compatible OpenAI)",
+        image: "ghcr.io/peonist-ai/halogen-flash-server:0.23.9",
+        ports: ["<IP_HOST>:8731->8731/tcp"],
+        status: "Up About an hour",
+        url: "http://<IP_HOST>:8731/v1/models",
+        urlLabel: "http://<IP_HOST>:8731",
+        icon: "bi-cpu"
+      },
+      {
+        name: "open-webui",
+        id: "78e9de5444ee",
+        category: "IA",
+        description: "Interface de chat conversationnel IA",
+        image: "ghcr.io/open-webui/open-webui:main",
+        ports: ["0.0.0.0:3000->8080/tcp"],
+        status: "Up About an hour",
+        url: "http://<IP_HOST>:3000",
+        urlLabel: "http://<IP_HOST>:3000",
+        icon: "bi-chat-dots"
+      },
+      {
+        name: "n8n",
+        id: "979477c14b93",
+        category: "Automatisation & Domotique",
+        description: "Orchestrateur de workflows et automatisations",
+        image: "ghcr.io/n8n-io/n8n:latest",
+        ports: ["0.0.0.0:5678->5678/tcp"],
+        status: "Up About an hour",
+        url: "http://<IP_HOST>:5678",
+        urlLabel: "http://<IP_HOST>:5678",
+        icon: "bi-diagram-3"
+      },
+      {
+        name: "homeassistant",
+        id: "0e4a2b0f4005",
+        category: "Automatisation & Domotique",
+        description: "Plateforme domotique centrale",
+        image: "ghcr.io/home-assistant/home-assistant:stable",
+        ports: ["0.0.0.0:8123->8123/tcp"],
+        status: "Up About an hour",
+        url: "http://<IP_HOST>:8123",
+        urlLabel: "http://<IP_HOST>:8123",
+        icon: "bi-house-gear"
+      },
+      {
+        name: "forgejo",
+        id: "6ae9b1c63837",
+        category: "Dev & Téléchargement",
+        description: "Forge Git personnelle (HTTP 3001 / SSH 2222)",
+        image: "codeberg.org/forgejo/forgejo:10",
+        ports: ["0.0.0.0:3001->3000/tcp", "0.0.0.0:2222->22/tcp"],
+        status: "Up About an hour",
+        url: "http://<IP_HOST>:3001",
+        urlLabel: "http://<IP_HOST>:3001",
+        icon: "bi-git"
+      },
+      {
+        name: "qbittorrent",
+        id: "8605fcc8960f",
+        category: "Dev & Téléchargement",
+        description: "Client BitTorrent avec interface Web",
+        image: "lscr.io/linuxserver/qbittorrent:latest",
+        ports: ["<IP_HOST>:8080->8080/tcp", "0.0.0.0:6881->6881/tcp", "0.0.0.0:6881->6881/udp"],
+        status: "Up About an hour",
+        url: "http://<IP_HOST>:8080",
+        urlLabel: "http://<IP_HOST>:8080",
+        icon: "bi-cloud-arrow-down"
+      },
+      {
+        name: "caddy",
+        id: "8cdb3e6cdd88",
+        category: "Web & Sécurité",
+        description: "Serveur Web & Reverse Proxy avec module CrowdSec",
+        image: "localhost/caddy-crowdsec:latest",
+        ports: ["0.0.0.0:80->80/tcp", "0.0.0.0:443->443/tcp", "0.0.0.0:443->443/udp", "2019/tcp"],
+        status: "Up About an hour",
+        url: "http://<IP_HOST>",
+        urlLabel: "http://<IP_HOST>",
+        icon: "bi-globe2"
+      },
+      {
+        name: "crowdsec",
+        id: "c1fbf44db48e",
+        category: "Web & Sécurité",
+        description: "Moteur de sécurité & LAPI interne (sans port exposé)",
+        image: "docker.io/crowdsecurity/crowdsec:latest",
+        ports: [],
+        status: "Up About an hour",
+        url: null,
+        urlLabel: "Réseau interne uniquement",
+        icon: "bi-shield-lock"
+      }
+    ];
+
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const tableBody = document.getElementById("servicesTableBody");
+    const cardGrid = document.getElementById("servicesCardGrid");
+    const tableView = document.getElementById("tableView");
+    const cardView = document.getElementById("cardView");
+    const emptyState = document.getElementById("emptyState");
+    const btnTableView = document.getElementById("btnTableView");
+    const btnCardView = document.getElementById("btnCardView");
+
+    function renderPorts(ports) {
+      if (!ports.length) {
+        return '<span class="text-muted small fst-italic">Aucun port exposé</span>';
+      }
+      return ports
+        .map((p) => `<span class="badge port-badge mono-code me-1 mb-1">${p}</span>`)
+        .join("");
+    }
+
+    function renderAction(service) {
+      if (!service.url) {
+        return '<span class="badge text-bg-secondary"><i class="bi bi-lock me-1"></i>Interne</span>';
+      }
+      return `
+        <a href="${service.url}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-cockpit">
+          Ouvrir <i class="bi bi-box-arrow-up-right ms-1"></i>
+        </a>
+      `;
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const cat = categoryFilter.value;
+
+      const filtered = SERVICES.filter((s) => {
+        const matchesCat = cat === "all" || s.category === cat;
+        const haystack = `${s.name} ${s.image} ${s.description} ${s.ports.join(" ")}`.toLowerCase();
+        const matchesQuery = !q || haystack.includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      emptyState.classList.toggle("d-none", filtered.length > 0);
+
+      tableBody.innerHTML = filtered
+        .map((s) => {
+          const nameHtml = s.url
+            ? `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="service-link">${s.name}</a>`
+            : `<span class="fw-semibold">${s.name}</span>`;
+          return `
+            <tr>
+              <td>
+                <div class="d-flex align-items-start gap-2">
+                  <i class="bi ${s.icon} fs-5 text-secondary mt-1"></i>
+                  <div>
+                    <div>${nameHtml}</div>
+                    <div class="text-muted small">${s.description}</div>
+                    <div class="mono-code text-muted" style="font-size: 0.74rem;">ID: ${s.id}</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="mono-code text-body-secondary">${s.image}</span></td>
+              <td>${renderPorts(s.ports)}</td>
+              <td>
+                <span class="d-inline-flex align-items-center small fw-semibold text-success">
+                  <span class="status-dot"></span>${s.status}
+                </span>
+              </td>
+              <td class="text-end">${renderAction(s)}</td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      cardGrid.innerHTML = filtered
+        .map((s) => {
+          const titleHtml = s.url
+            ? `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="service-link fs-6">${s.name}</a>`
+            : `<span class="fw-semibold fs-6">${s.name}</span>`;
+          return `
+            <div class="col-12 col-md-6 col-xl-4">
+              <div class="cockpit-card p-3 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div class="d-flex align-items-center gap-2">
+                      <i class="bi ${s.icon} fs-5 text-primary"></i>
+                      ${titleHtml}
+                    </div>
+                    <span class="badge text-bg-light border text-success">
+                      <span class="status-dot"></span>Up
+                    </span>
+                  </div>
+                  <p class="text-muted small mb-2">${s.description}</p>
+                  <div class="mono-code text-body-secondary mb-2 text-truncate" title="${s.image}">
+                    ${s.image}
+                  </div>
+                  <div class="mb-3">${renderPorts(s.ports)}</div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                  <span class="mono-code text-muted small">${s.urlLabel}</span>
+                  ${renderAction(s)}
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    btnTableView.addEventListener("click", () => {
+      tableView.classList.remove("d-none");
+      cardView.classList.add("d-none");
+      btnTableView.classList.add("active");
+      btnCardView.classList.remove("active");
+    });
+
+    btnCardView.addEventListener("click", () => {
+      tableView.classList.add("d-none");
+      cardView.classList.remove("d-none");
+      btnCardView.classList.add("active");
+      btnTableView.classList.remove("active");
+    });
+
+    searchInput.addEventListener("input", render);
+    categoryFilter.addEventListener("change", render);
+
+    // Affiche l'utilisateur Google connecté lorsque la page est servie derrière oauth2-proxy
+    if (window.location.protocol.startsWith("http")) {
+      fetch("/oauth2/userinfo", { credentials: "same-origin" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && data.email) {
+            document.getElementById("authUserEmail").textContent = data.email;
+            const box = document.getElementById("authUserBox");
+            box.classList.remove("d-none");
+            box.classList.add("d-flex");
+          }
+        })
+        .catch(() => {});
+    }
+
+    render();
+  </script>
+</body>
+</html>

@@ -35,7 +35,7 @@ sudo dnf install -y podman-compose
 ### Étape 1 : Augmenter la limite mémoire GPU (GTT) dans Fedora Server
 
 Maintenant que le BIOS est réglé au minimum (`512M` / `1G`), indiquez au noyau Linux (`kernel 7.3.9`) qu'il a le droit d'allouer une grande partie des 128 Go à l'iGPU Radeon 8060S via GTT (par défaut Fedora limite souvent autour de ~64 à 92 Go).
-Depuis le compte administrateur (`jack` avec `sudo`), lancez :
+Depuis le compte administrateur (`<USER>` avec `sudo`), lancez :
 
 ```shell
 # Définit le plafond GTT à ~110 Go (exprimé en pages de 4 Ko : 110 * 1024 * 1024 / 4 = 28835840)
@@ -101,7 +101,7 @@ services:
         hard: -1
     ports:
       # Port officiel 8731, exposé sur l'IP LAN (remplacer par 127.0.0.1 si accès uniquement local/conteneurs)
-      - "192.168.1.46:8731:8731"
+      - "<IP_HOST>:8731:8731"
     volumes:
       # Lecture-écriture (:Z) obligatoire le temps du téléchargement
       - ./models:/models:Z
@@ -138,7 +138,7 @@ _Vérification :_
 3. Une fois prêt, testez l'API compatible OpenAI :
 
    ```shell
-   curl http://192.168.1.46:8731/v1/models
+   curl http://<IP_HOST>:8731/v1/models
    ```
 
    Une réponse JSON listant le modèle actif doit s'afficher.
@@ -147,7 +147,7 @@ _Vérification :_
 
 - **Pour `Open WebUI`, `n8n` et `Home Assistant` (24/7) :** dans leur fichier `compose.yml`, ajoutez simplement `ai_internal` comme réseau externe (`external: true`). Ils pourront ainsi joindre le serveur IA à l'adresse `http://halogen-flash-server:8731/v1` **sans jamais passer par le réseau local ni Internet**.
     
-- **Pour l'agent de dev (OpenCode / Roo Code depuis un autre PC) :** n'ouvrez **jamais** le port `8731` sur la box Internet. En cas de développement depuis un PC principal sur le réseau local, utilisez `http://192.168.1.46:8731/v1` (en ayant ouvert `8731/tcp` dans `firewalld`, voir **Annexe III**), ou passez par un tunnel SSH (`ssh -L 8731:127.0.0.1:8731 jack@192.168.1.46`).
+- **Pour l'agent de dev (OpenCode / Roo Code depuis un autre PC) :** n'ouvrez **jamais** le port `8731` sur la box Internet. En cas de développement depuis un PC principal sur le réseau local, utilisez `http://<IP_HOST>:8731/v1` (en ayant ouvert `8731/tcp` dans `firewalld`, voir **Annexe III**), ou passez par un tunnel SSH (`ssh -L 8731:127.0.0.1:8731 <USER>@<IP_HOST>`).
 
 *(Une fois le modèle téléchargé, vous pouvez verrouiller le conteneur en mode hors-ligne en suivant les réglages de l'**Annexe II** : passage de `./models:/models:ro,Z` et retrait de `HALOGEN_DOWNLOAD`.)*
 
@@ -179,10 +179,10 @@ podman-compose down
 exit
 ```
 
-_Vérification :_ l'invite de commande doit revenir sur `jack@miniia:~$` (le compte administrateur).
+_Vérification :_ l'invite de commande doit revenir sur `<USER>@<HOSTNAME>:~$` (le compte administrateur).
 ### 2. Vérifier l'espace libre disponible sur le SSD
 
-Depuis **`jack`** (avec `sudo`), vérifiez la taille actuelle de `/` et l'espace libre dans LVM :
+Depuis **`<USER>`** (avec `sudo`), vérifiez la taille actuelle de `/` et l'espace libre dans LVM :
 
 ```shell
 df -h /
@@ -276,13 +276,13 @@ _Vérification :_ Le conteneur doit dépasser l'étape `preparing weights` sans 
 **3. Vérifiez que le serveur répond :** Test API.
 
 ```shell
-curl http://192.168.1.46:8731/health
-curl http://192.168.1.46:8731/v1/models
+curl http://<IP_HOST>:8731/health
+curl http://<IP_HOST>:8731/v1/models
 ```
 
 _Vérification :_ Les deux commandes renvoient une réponse JSON valide avec la version `0.23.9` et le modèle actif.
 
-_(Si jamais le `segfault` dans `libhsa-runtime64.so.1` persiste malgré tout, vérifiez les refus SELinux avec `sudo ausearch -m avc -ts recent` depuis `jack`.)_
+_(Si jamais le `segfault` dans `libhsa-runtime64.so.1` persiste malgré tout, vérifiez les refus SELinux avec `sudo ausearch -m avc -ts recent` depuis `<USER>`.)_
 
 ## III. Firewall
 
@@ -290,12 +290,12 @@ Si le test `curl` échoue depuis un autre PC avec une réponse quasi instantané
 
 Voici comment identifier et débloquer cela en 2 étapes :
 
-1. **Vérifiez que le serveur répond bien en local sur `miniia`** Connecté sur `miniia` (en `jack` ou `apps`), testez :
+1. **Vérifiez que le serveur répond bien en local sur `<HOSTNAME>`** Connecté sur `<HOSTNAME>` (en `<USER>` ou `apps`), testez :
     ```shell
-    curl http://192.168.1.46:8731/health
+    curl http://<IP_HOST>:8731/health
     ```
     _Vérification :_ si cette commande renvoie du JSON (`"version": "0.23.9"`), le serveur fonctionne parfaitement et c'est bien le pare-feu qui bloque `madgamer2`. Si elle échoue aussi, vérifiez `podman ps` et `podman logs --tail 20 halogen-flash-server` en tant que `apps`.
-2. **Ouvrez le port `8731/tcp` dans le pare-feu Fedora** Sur `miniia`, en tant que `jack` :
+2. **Ouvrez le port `8731/tcp` dans le pare-feu Fedora** Sur `<HOSTNAME>`, en tant que `<USER>` :
     ```shell
     sudo firewall-cmd --permanent --add-port=8731/tcp
     sudo firewall-cmd --reload
@@ -303,7 +303,7 @@ Voici comment identifier et débloquer cela en 2 étapes :
     _Vérification :_ lancez `sudo firewall-cmd --list-ports` — `8731/tcp` doit apparaître dans la liste.
 3. **Retestez depuis `madgamer2`**
     ```shell
-    curl http://192.168.1.46:8731/health
+    curl http://<IP_HOST>:8731/health
     ```
     _Vérification :_ la réponse JSON de `halogen-flash-server` doit maintenant être reçue.
 

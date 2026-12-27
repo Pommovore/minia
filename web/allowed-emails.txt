@@ -1,0 +1,2 @@
+# Un email Google autorisé par ligne (supprimer ces commentaires si besoin, ou laisser les #)
+ton.email@gmail.com

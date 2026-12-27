@@ -11,16 +11,16 @@ Contrairement à une interface de chat classique comme **Open WebUI** (qui répo
 
 ---
 
-## II. Exemples concrets d'utilisation sur `miniia`
+## II. Exemples concrets d'utilisation sur `<HOSTNAME>`
 
 1. **Assistant personnel privé sur Telegram / Discord (connecté à Halogen)**
-   - Depuis votre téléphone en déplacement, vous lui envoyez un message sur Telegram ou Discord : il répond en s'appuyant sur `halogen-qwen3.8-flash-next`, se souvient de vos projets/préférences d'une semaine sur l'autre, et garde l'ensemble des données et de l'historique sur `miniia`.
+   - Depuis votre téléphone en déplacement, vous lui envoyez un message sur Telegram ou Discord : il répond en s'appuyant sur `halogen-qwen3.8-flash-next`, se souvient de vos projets/préférences d'une semaine sur l'autre, et garde l'ensemble des données et de l'historique sur `<HOSTNAME>`.
 2. **Veille et synthèses automatisées (`cron` + _skills_)**
    - Vous lui demandez une fois : _« Chaque matin à 8h, récupère les actualités de telle source / tel flux RSS, résume les points clés en français et envoie-les-moi sur Discord »_. Hermes programme la tâche récurrente, mémorise la procédure sous forme de _skill_ et exécute la veille tout seul.
 
 ---
 
-## III. Installation sur `miniia` via Podman (en tant que `apps`)
+## III. Installation sur `<HOSTNAME>` via Podman (en tant que `apps`)
 
 _(Prérequis : `halogen-flash-server` et le réseau `ai_internal` doivent déjà être actifs — voir [P2 Halogen-flash-server](P2%20Halogen-flash-server.md).)_
 
@@ -85,7 +85,7 @@ EOF
 _Points clés :_
 - `./data:/opt/data:Z` : persiste la configuration, la base SQLite (`state.db`), la mémoire et les _skills_ avec le label SELinux `:Z`.
 - `ai_internal` (`external: true`) : permet à Hermes de joindre `http://halogen-flash-server:8731/v1` en circuit fermé sans exposer de port sur le réseau local.
-- *(Optionnel : si vous activez le tableau de bord / API locale d'Hermes sur le port `8642`, ajoutez `ports: ["8642:8642"]` et ouvrez `8642/tcp` dans `firewalld` en tant que `jack`.)*
+- *(Optionnel : si vous activez le tableau de bord / API locale d'Hermes sur le port `8642`, ajoutez `ports: ["8642:8642"]` et ouvrez `8642/tcp` dans `firewalld` en tant que `<USER>`.)*
 
 ### III.4 Démarrer et vérifier
 
@@ -97,7 +97,7 @@ podman logs -f hermes-agent
 
 _Vérification :_ `podman ps` affiche `hermes-agent` avec le statut `Up` (appuyez sur `Ctrl + C` pour quitter les logs).
 
-Pour tester directement en ligne de commande depuis `miniia` :
+Pour tester directement en ligne de commande depuis `<HOSTNAME>` :
 
 ```shell
 podman exec -it hermes-agent hermes chat
@@ -159,7 +159,7 @@ Par sécurité (_fail-closed_), Hermes refuse par défaut de répondre aux utili
 
 ---
 
-## Annexe : Différences entre `n8n` (P4) et `Hermes Agent` (P9)
+## Annexe A : Différences entre `n8n` (P4) et `Hermes Agent` (P9)
 
 Bien que **n8n** ([P4 n8n et Home Assistant](P4%20n8n%20%20et%20%20Home%20Assistant.md)) et **Hermes Agent** utilisent tous les deux `halogen-flash-server` en local, ils répondent à deux logiques très différentes :
 
@@ -169,11 +169,117 @@ Bien que **n8n** ([P4 n8n et Home Assistant](P4%20n8n%20%20et%20%20Home%20Assist
 | **Mémoire & apprentissage** | Sans mémoire à long terme par défaut (chaque exécution est indépendante, sauf ajout explicite d'une base). | **Mémoire persistante native** (faits, préférences, historique) et création de **_skills_** réutilisables au fil du temps. |
 | **Contrôle et sécurité** | **Prévisible et encadré** : impossible qu'il sorte du scénario prévu (ex. préparer un brouillon de mail sans jamais l'envoyer). | **Plus libre / exploratoire** : exécute des commandes dans son conteneur isolé et adapte son comportement, donc moins strict qu'un workflow figé. |
 | **Intégrations fortes** | Des centaines de connecteurs prêts à l'emploi : **Home Assistant**, IMAP/Gmail, calendriers, bases de données, Instagram, WhatsApp, webhooks HTTP. | Messageries conversationnelles (**Telegram, Discord, Slack, WhatsApp**), terminal/fichiers, recherche web, tâches `cron`. |
-| **Interface principale** | Éditeur visuel web (`http://192.168.1.46:5678`). | Chat via messagerie (Telegram/Discord) ou terminal (`hermes chat`). |
+| **Interface principale** | Éditeur visuel web (`http://<IP_HOST>:5678`). | Chat via messagerie (Telegram/Discord) ou terminal (`hermes chat`). |
 
 ### Quand choisir l'un, l'autre, ou les deux ?
 
 - **Choisissez `n8n`** pour les **automatisations fiables et répétitives** liées à vos applications et à la maison : alerte caméra Home Assistant → résumé IA → notification Discord, ou tri des mails entrants avec création de brouillons.
 - **Choisissez `Hermes Agent`** comme **assistant personnel autonome** avec mémoire à long terme, capable de mener des recherches, d'exécuter des tâches ponctuelles ou de gérer une veille personnalisée depuis Telegram/Discord.
 - **Les deux ensemble :** ils sont complémentaires sur `ai_internal` — vous pouvez par exemple demander à **Hermes** d'appeler un **webhook `n8n`** pour déclencher une action domotique ou envoyer un message de façon strictement encadrée par `n8n`.
+
+---
+
+## Annexe B : Configuration effective déployée sur `<HOSTNAME>` (`<IP_HOST>`)
+
+Cette section récapitule l'ensemble des réglages réellement en place sur `<HOSTNAME>` (utilisateur `apps`, réseau Ethernet `eno1`).
+
+### 1. Stack Podman (`~/stacks/hermes/compose.yml`)
+
+```yaml
+services:
+  hermes:
+    image: docker.io/nousresearch/hermes-agent:latest
+    container_name: hermes-agent
+    command: ["gateway", "run"]
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - HERMES_UID=1000
+      - HERMES_GID=1000
+      - TZ=Europe/Paris
+    ports:
+      - "9120:9120"
+    volumes:
+      - ./data:/opt/data:Z
+      - "./scans:/opt/data/home/Documents/Scans classés:Z"
+    networks:
+      - ai_internal
+    restart: unless-stopped
+
+networks:
+  ai_internal:
+    external: true
+    name: ai_internal
+```
+
+* **Redémarrage automatique :** assuré par `restart: unless-stopped` + `Linger=yes` et `podman-restart.service` côté `apps`.
+* **Dossier de scans accessible sur l'hôte :** `./scans` (`~/stacks/hermes/scans/`) est monté sur `/opt/data/home/Documents/Scans classés` dans le conteneur (permissions `755`/`644`, UID `1000:1000` mappé sur `590823`), ce qui rend les PDF classés et fichiers (`Journal.md`, `.deadlines.json`, `.processed.json`) directement lisibles côté `apps`.
+
+### 2. Modèle IA local (`~/stacks/hermes/data/config.yaml`)
+
+```yaml
+model:
+  default: "halogen-qwen3.8-flash-next"
+  provider: "custom"
+  api_key: "sk-local"
+  base_url: "http://halogen-flash-server:8731/v1"
+```
+
+### 3. Interface Web (`hermes webapp` sur le port `9120`)
+
+* **URL :** `http://<IP_HOST>:9120`
+* **Réglages dans `config.yaml` :**
+  ```yaml
+  webapp:
+    enabled: true
+    host: "0.0.0.0"
+    port: 9120
+  ```
+* **Authentification locale (`dashboard.basic_auth`) :** obligatoire dès que l'écoute dépasse `127.0.0.1` — identifiant `admin`, mot de passe défini via `podman exec -it hermes-agent hermes webapp password`.
+* **Pare-feu (`firewalld`) :** port `9120/tcp` ouvert sur `<HOSTNAME>`.
+
+### 4. Passerelle Discord
+
+* **Bot :** `Hermes MiniIA#3713` (avec **Message Content Intent** activé).
+* **Contrôle d'accès :** allowlist configurée via `podman exec -it hermes-agent hermes gateway setup` (`@pommovore` + User ID autorisé, *Home Channel* configuré).
+* **Commandes enregistrées :** slash-command `/skill` synchronisée automatiquement avec les *skills* disponibles.
+
+### 5. Intégrations Google directes via MCP (sans passer par Nous Research)
+
+Les deux intégrations Google utilisent **votre propre projet Google Cloud** (type *Application de bureau*) et des tokens OAuth stockés localement dans `/opt/data/gdrive/` (`~/stacks/hermes/data/gdrive/`), sans utiliser le bouton *Connect* du portail Nous Research :
+
+* **Identifiants OAuth partagés :** `/opt/data/gdrive/gcp-oauth.keys.json` (APIs activées : **Google Drive API** et **Google Calendar API**).
+* **Tokens locaux (`chmod 600`, propriétaire `hermes:hermes`) :**
+  * Drive : `/opt/data/gdrive/.gdrive-server-credentials.json`
+  * Calendar : `/opt/data/gdrive/gcal-tokens.json` (format multi-comptes sous la clé `"normal"`)
+* **Déclaration dans `/opt/data/config.yaml` :**
+  ```yaml
+  mcp_servers:
+    gdrive:
+      command: npx
+      args: ["-y", "@isaacphi/mcp-gdrive"]
+      env:
+        GDRIVE_CREDS_DIR: "/opt/data/gdrive"
+        CLIENT_ID: "<CLIENT_ID>"
+        CLIENT_SECRET: "<CLIENT_SECRET>"
+    gcal:
+      command: npx
+      args: ["-y", "@cocal/google-calendar-mcp"]
+      env:
+        GOOGLE_OAUTH_CREDENTIALS: "/opt/data/gdrive/gcp-oauth.keys.json"
+        GOOGLE_CALENDAR_MCP_TOKEN_PATH: "/opt/data/gdrive/gcal-tokens.json"
+  ```
+* **Outils exposés :**
+  * **`gdrive` (6 outils) :** `gdrive_search`, `gdrive_read_file`, `gsheets_read`, `gsheets_update_cell`, `list_resources`, `read_resource`.
+  * **`gcal` (17 outils) :** `create_event`, `create_events`, `update_event`, `delete_event`, `list_calendars`, `list_events`, `get_event`, `search_events`, `get_freebusy`, `respond_to_event`, `get_current_time`, etc.
+
+### 6. Horloge système sur `<HOSTNAME>`
+
+Pour garantir l'exactitude des tâches `cron`, des rappels et de la validation TLS/OAuth, l'horloge de `<HOSTNAME>` a été passée en UTC matériel avec synchronisation NTP active (`<USER>`) :
+
+```shell
+sudo timedatectl set-local-rtc 0
+sudo timedatectl set-ntp true
+```
+
 
