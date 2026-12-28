@@ -25,6 +25,7 @@ nav:
       - P7 Serveur Torrent: Installation/P7 Serveur Torrent.md
       - P8 Serveur Git: Installation/P8 serveur Git.md
       - P9 Hermes: Installation/P9 Hermes.md
+      - P10 Wiki (Wiki.js): Installation/P10 Wiki.md
   - Maintenance:
       - P0 Check de l'état du serveur: Maintenance/P0 Check de l'état du serveur.md
       - P1 Maintenir Fedora: Maintenance/P1 Maintenir Fedora.md

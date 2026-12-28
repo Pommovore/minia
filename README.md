@@ -19,6 +19,7 @@ Le serveur héberge plusieurs services en conteneurs Podman (mode _rootless_), c
 | **Caddy** + **CrowdSec** + **oauth2-proxy** | Reverse proxy HTTPS, blocage des attaques et portail des services protégé par Google OAuth2 + cookie |
 | **Gluetun** + **qBittorrent** | Torrent sortant exclusivement par VPN WireGuard (_kill-switch_) |
 | **Forgejo** | Serveur Git léger avec interface web et miroirs GitHub |
+| **Wiki.js** | Wiki personnel Markdown (+ PostgreSQL), exposé sur `:8443` derrière Caddy + Google OAuth2 |
 | **Tailscale** / **WireGuard** | Accès distant sans exposition de ports sur la box |
 
 L'architecture privilégie la sécurité : aucun port d'administration exposé sur Internet, SELinux actif, conteneurs non-privilégiés en lecture seule quand c'est possible, accès distants uniquement via VPN.
@@ -38,7 +39,8 @@ docs/
 │   ├── P6 VPN                    Tailscale vs WireGuard, subnet router
 │   ├── P7 Serveur Torrent        Gluetun + qBittorrent (avec ou sans VPN)
 │   ├── P8 serveur Git            Forgejo, reverse proxy Caddy et miroirs GitHub
-│   └── P9 Hermes                 Agent IA autonome, passerelle Discord, comparatif n8n
+│   ├── P9 Hermes                 Agent IA autonome, passerelle Discord, comparatif n8n
+│   └── P10 Wiki                  Wiki.js + PostgreSQL derrière Caddy (:8443) + Google OAuth2
 └── Maintenance/
     ├── P0 Check de l'état du serveur  Commandes de diagnostic et santé système/conteneurs
     ├── P1 Maintenir Fedora            Mises à jour de Fedora, correctifs automatiques

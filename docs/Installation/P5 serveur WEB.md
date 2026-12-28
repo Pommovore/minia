@@ -749,3 +749,49 @@ _Vérifications :_
 2. En navigation privée sur `https://mondomaine.fr`, la page **« MiniIA est vivant ! »** s'affiche avec le smiley et le bouton **Connexion**.
 3. Après connexion avec un compte autorisé dans `allowed-emails.txt`, le cookie `_miniia_auth` est créé dans le navigateur et la liste des services Podman s'affiche.
 4. Cliquer sur **Déconnexion** (`/oauth2/sign_out?rd=/`) supprime le cookie et ramène sur la page **« MiniIA est vivant ! »**.
+
+---
+
+## Annexe : Architecture d'accès à distance (Portail Web + VPN Tailscale)
+
+Plutôt que d'exposer chaque application derrière un reverse proxy public (ce qui pose des problèmes de sécurité pour **Cockpit** ou de compatibilité de sous-dossiers `/xxx/` pour **Open WebUI** ou **Home Assistant** avec un nom DDNS sans sous-domaines), l'architecture retenue sépare **l'accès public authentifié** et **l'accès privé par VPN**.
+
+### 1. Schéma d'ensemble
+
+```mermaid
+flowchart LR
+    U["Client distant (PC / Mobile)"]
+    U -- "HTTPS :443 / :8443" --> B["Livebox"]
+    B --> C["Caddy (CrowdSec + Google OAuth2)"]
+    C -- ":443" --> P["Portail (site/index.html)"]
+    C -- ":8443" --> W["Wiki.js"]
+    U -. "Tunnel VPN Tailscale (tailscale0 / trusted)" .-> T["<HOSTNAME> (100.93.127.19)"]
+    P -. "Liens vers 100.93.127.19:PORT" .-> T
+    T --> S["Cockpit :9090, Hermes :9120, Open WebUI :3000,<br/>Forgejo :3001, n8n :5678, HA :8123,<br/>qBittorrent :8080, Halogen :8731, TRELLIS.2 :8188"]
+```
+
+### 2. Répartition des flux
+
+* **Exposés sur Internet (derrière Caddy + CrowdSec + Google OAuth2) :**
+  * `https://minimoi.mynetgear.com` (`443`) → Portail Web (`~/stacks/web/site/index.html`).
+  * `https://minimoi.mynetgear.com:8443` (`8443`) → **Wiki.js** (voir [P10 Wiki](P10%20Wiki.md)).
+* **Accessibles uniquement via Tailscale (`100.93.127.19`) ou LAN (`<IP_HOST>`) :**
+  * Tous les conteneurs écoutent sur `0.0.0.0`, et l'interface `tailscale0` est placée dans la zone `trusted` de `firewalld` (voir [P6 VPN Tailscale vs WireGuard](P6%20VPN%20Tailscale%20vs%20WireGuard.md)) :
+
+| Service | Port | Accès distant (Tailscale) | Accès LAN |
+| :--- | :--- | :--- | :--- |
+| **Cockpit (Fedora)** | `9090` | `https://100.93.127.19:9090` | `https://<IP_HOST>:9090` |
+| **Hermes Webapp** | `9120` | `http://100.93.127.19:9120` | `http://<IP_HOST>:9120` |
+| **Open WebUI** | `3000` | `http://100.93.127.19:3000` | `http://<IP_HOST>:3000` |
+| **Forgejo (Git)** | `3001` | `http://100.93.127.19:3001` | `http://<IP_HOST>:3001` |
+| **n8n** | `5678` | `http://100.93.127.19:5678` | `http://<IP_HOST>:5678` |
+| **Home Assistant** | `8123` | `http://100.93.127.19:8123` | `http://<IP_HOST>:8123` |
+| **qBittorrent** | `8080` | `http://100.93.127.19:8080` | `http://<IP_HOST>:8080` |
+| **Halogen Flash Server** | `8731` | `http://100.93.127.19:8731` | `http://<IP_HOST>:8731` |
+| **TRELLIS.2 (ComfyUI)** | `8188` | `http://100.93.127.19:8188` | `http://<IP_HOST>:8188` |
+
+### 3. Redirection dynamique dans le portail (`~/stacks/web/site/index.html`)
+
+* La barre de navigation du portail intègre un sélecteur **Tailscale (`100.93.127.19`) / LAN (`<IP_HOST>`)** mémorisé dans le navigateur (`localStorage`).
+* Par défaut, lorsque le portail est ouvert depuis `https://minimoi.mynetgear.com`, tous les liens des cartes (et le bouton **Cockpit Podman**) pointent automatiquement vers l'IP Tailscale **`100.93.127.19`** : il suffit que le client ait Tailscale actif pour ouvrir chaque service directement dans le navigateur.
+

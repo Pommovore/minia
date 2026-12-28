@@ -282,4 +282,25 @@ sudo timedatectl set-local-rtc 0
 sudo timedatectl set-ntp true
 ```
 
+### 7. Module Vision (`halogen-flash-server` + `vision_analyze`)
+
+1. **Côté `halogen-flash-server` (`~/stacks/ai/compose.yml`) :**
+   Le fichier vision `qwen38-flash-next-vision.hgn` n'est chargé que si la variable suivante est définie :
+   ```yaml
+   environment:
+     - HALOGEN_VISION_TOWER=/models/qwen38-flash-next-vision.hgn
+   ```
+   Redémarrer `~/stacks/ai` (`podman-compose up -d`) puis vérifier que `/health` retourne `"vision":{"enabled":true}`.
+
+2. **Côté Hermes (`/opt/data/config.yaml`) :**
+   ```shell
+   podman exec hermes-agent hermes config set auxiliary.vision.provider custom
+   podman exec hermes-agent hermes config set auxiliary.vision.base_url http://halogen-flash-server:8731/v1
+   podman exec hermes-agent hermes config set auxiliary.vision.api_key sk-local
+   podman exec hermes-agent hermes config set auxiliary.vision.model halogen-qwen3.8-flash-next
+   podman exec hermes-agent hermes config set auxiliary.vision.timeout 60
+   ```
+   *(La clé est stockée dans `.env` sous `AUXILIARY_VISION_API_KEY`.)* Redémarrer ensuite `hermes-agent` (`cd ~/stacks/hermes && podman-compose restart`).
+
+
 
