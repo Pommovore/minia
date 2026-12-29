@@ -42,6 +42,14 @@ _Vérification :_ `pwd` affiche `/home/apps/stacks/git`.
 
 ### II.3 Créer le fichier `~/stacks/git/compose.yml`
 
+Créez d'abord le réseau interne partagé avec Hermes (voir section VI) s'il n'existe pas encore :
+
+```shell
+podman network create --internal forgejo_internal
+```
+
+Puis créez `~/stacks/git/compose.yml` :
+
 ```shell
 cat <<'EOF' > ~/stacks/git/compose.yml
 services:
@@ -57,12 +65,22 @@ services:
       - "2222:22"     # Git SSH
     volumes:
       - ./data:/data:Z
+    networks:
+      - default
+      - forgejo_internal
     restart: unless-stopped
+
+networks:
+  default:
+  forgejo_internal:
+    external: true
+    name: forgejo_internal
 EOF
 ```
 
 _Points clés :_
 - `./data:/data:Z` : stocke les dépôts Git, la base SQLite et la configuration (`app.ini`) de façon persistante, avec le label SELinux `:Z` indispensable sur Fedora.
+- `forgejo_internal` (`external: true`) : réseau interne permettant à `hermes-agent` de joindre Forgejo sur `http://forgejo:3000` en circuit fermé.
 - `USER_UID=1000` / `USER_GID=1000` : correspond à l'utilisateur interne `git` dans le conteneur (mappé proprement sur `apps` par Podman _rootless_).
 
 ### II.4 Démarrer Forgejo
@@ -170,4 +188,62 @@ Utile pour travailler en priorité sur votre serveur local `<HOSTNAME>` tout en 
    - **Mot de passe / Jeton :** le PAT généré sur GitHub
    - **Intervalle de synchronisation :** ex. `8h` ou `24h` (et cochez **Synchroniser lors du push** si vous voulez aussi une mise à jour immédiate après chaque `git push`).
 5. Cliquez sur **Ajouter un miroir push** (un bouton **Synchroniser maintenant** permet de tester immédiatement).
+
+---
+
+## VI. Annexe : Donner accès à Forgejo à l'agent IA Hermes
+
+Pour permettre à **Hermes Agent** ([P9 Hermes](P9%20Hermes.md)) de cloner, créer des branches et pousser du code sur Forgejo sans lui donner les droits d'administration, créez un **compte dédié limité aux dépôts concernés** et authentifiez-le par **jeton d'accès (PAT)**.
+
+### VI.1 Créer un compte dédié `hermes-bot`
+
+En tant que `apps` sur `<HOSTNAME>` :
+
+```shell
+podman exec -it --user git forgejo forgejo admin user create \
+  --username hermes-bot \
+  --email hermes@local.lan \
+  --password "<MOT_DE_PASSE_FORT>" \
+  --must-change-password=false
+```
+
+_(L'option `--user git` est indispensable : Forgejo refuse d'exécuter sa CLI en `root`.)_
+
+Ensuite, dans l'interface web Forgejo (avec votre compte administrateur) :
+1. Créez le dépôt du projet.
+2. Dans **Paramètres du dépôt → Collaborateurs**, ajoutez `hermes-bot` avec le droit **Écriture** (*Write*).
+3. _(Recommandé)_ Dans **Paramètres du dépôt → Branches**, protégez la branche `main` pour limiter `hermes-bot` aux branches de développement et aux _Pull Requests_.
+
+### VI.2 Générer un jeton d'accès (PAT)
+
+1. Connectez-vous à Forgejo avec le compte `hermes-bot`.
+2. Ouvrez **Paramètres → Applications → Générer un nouveau jeton**.
+3. Cochez uniquement les permissions nécessaires (ex. `write:repository`, et `write:issue` si l'agent doit gérer des tickets ou _Pull Requests_ via l'API).
+4. Copiez le jeton généré.
+
+### VI.3 Configurer le réseau et Git côté `hermes-agent`
+
+1. **Accès réseau (circuit fermé via `forgejo_internal`) :**
+   - Créez le réseau interne Podman (s'il n'existe pas déjà) en tant que `apps` :
+     ```shell
+     podman network create --internal forgejo_internal
+     ```
+   - Vérifiez que `forgejo_internal` est bien déclaré en réseau externe (`external: true`) dans `~/stacks/git/compose.yml` (section II.3) et dans `~/stacks/hermes/compose.yml` ([P9 Hermes](P9%20Hermes.md)), puis redémarrez les deux stacks (`podman-compose up -d`). Hermes joindra alors Forgejo sur `http://forgejo:3000`.
+2. **Stockage du jeton :** déclarez `FORGEJO_URL=http://forgejo:3000` et `FORGEJO_TOKEN=<TON_JETON>` dans un fichier `.env` (`chmod 600`) référencé par `~/stacks/hermes/compose.yml` (via `env_file: [.env]`).
+3. **Configuration Git dans le conteneur `hermes-agent` (en tant que `--user hermes`, UID `1000`) :**
+
+```shell
+podman exec -it --user hermes hermes-agent sh -c '
+  git config --global user.name "hermes-bot" &&
+  git config --global user.email "hermes@local.lan" &&
+  git config --global credential.helper "store --file=/opt/data/.git-credentials" &&
+  printf "http://hermes-bot:%s@forgejo:3000\n" "$FORGEJO_TOKEN" > /opt/data/.git-credentials &&
+  chmod 600 /opt/data/.git-credentials
+'
+```
+
+_(L'option `--user hermes` est indispensable : le processus `hermes` tourne sous l'UID `1000` et ne pourrait pas lire un `.git-credentials` créé par `root` en `600`, ni le `.gitconfig` de `/root`.)_
+
+_Vérification :_ depuis `hermes-agent`, `git ls-remote http://forgejo:3000/<utilisateur>/<depot>.git` doit répondre sans erreur d'authentification.
+
 

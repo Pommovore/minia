@@ -73,18 +73,23 @@ services:
       - ./data:/opt/data:Z
     networks:
       - ai_internal
+      - forgejo_internal
     restart: unless-stopped
 
 networks:
   ai_internal:
     external: true
     name: ai_internal
+  forgejo_internal:
+    external: true
+    name: forgejo_internal
 EOF
 ```
 
 _Points clés :_
 - `./data:/opt/data:Z` : persiste la configuration, la base SQLite (`state.db`), la mémoire et les _skills_ avec le label SELinux `:Z`.
 - `ai_internal` (`external: true`) : permet à Hermes de joindre `http://halogen-flash-server:8731/v1` en circuit fermé sans exposer de port sur le réseau local.
+- `forgejo_internal` (`external: true`) : réseau interne optionnel créé dans [P8 serveur Git](P8%20serveur%20Git.md) (`podman network create --internal forgejo_internal`) pour permettre à Hermes de joindre Forgejo sur `http://forgejo:3000` en circuit fermé.
 - *(Optionnel : si vous activez le tableau de bord / API locale d'Hermes sur le port `8642`, ajoutez `ports: ["8642:8642"]` et ouvrez `8642/tcp` dans `firewalld` en tant que `<USER>`.)*
 
 ### III.4 Démarrer et vérifier
